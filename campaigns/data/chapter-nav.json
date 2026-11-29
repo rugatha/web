@@ -667,7 +667,7 @@
       "url": "/campaigns/pages/rugatha-wilds/wilds-c05/"
     },
     "prev-chapter": "wilds-c05-chpt05",
-    "next-chapter": null
+    "next-chapter": "wilds-c06-chpt01"
   },
   "brown-c01-chpt01": {
     "story-arc": {
@@ -843,6 +843,14 @@
       "url": "/campaigns/pages/rugatha-plus/plus-c08/"
     },
     "prev-chapter": "plus-c08-chpt04",
+    "next-chapter": null
+  },
+  "wilds-c06-chpt01": {
+    "story-arc": {
+      "id": "wilds-c06",
+      "url": "/campaigns/pages/rugatha-wilds/wilds-c06/"
+    },
+    "prev-chapter": "wilds-c05-chpt06",
     "next-chapter": null
   }
 }

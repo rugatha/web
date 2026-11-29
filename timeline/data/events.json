@@ -536,7 +536,7 @@
     "tag": "rugatha-wilds",
     "date": "15049.05.20",
     "descZh": "中途之家來到雷亞的老家萊斯諾，被馬萊雅將軍脅迫到克萊芬做間諜。\n雷亞師父的老友拉維與雷亞在克萊芬相見。",
-    "descEn": "The Halfway Home came to Leah's hometown of Leisnor and were coerced by General Maliya into spying in Clyphen.\nLeah met her master's old friend Ravi in Clyphen."
+    "descEn": "The Halfway Home came to Leah's hometown of Leisnor and were coerced by General Maliya into spying in Clyphen.\nLeah met her Shifu's old friend Ravi in Clyphen."
   },
   {
     "type": "event",
@@ -577,6 +577,16 @@
     "date": "15049.05.22",
     "descZh": "雷亞在林中的白色小教堂讀到父母留下的信，並第一次到兩人的墓前致意。\n瑪萊雅將軍率軍包圍並摧毀教堂，柳俠馬許現身救走中途之家，將眾人帶往風拂山丘。",
     "descEn": "At a small white chapel in the woods, Leah read the letter left by her parents and visited their grave for the first time.\nGeneral Maliya surrounded and destroyed the chapel with her army, but Marsh the Willow appeared, rescued the Halfway Home, and brought them to the Windblown Hills."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
+    "titleZh": "重返風拂山丘",
+    "titleEn": "Home Again in the Windblown Hills",
+    "tag": "rugatha-wilds",
+    "date": "15049.05.22",
+    "descZh": "中途之家在柳俠馬許的小屋落腳，雷亞回到仍維持原樣的房間。瑪莉貝爾因疲憊與發燒休養，由拉比與鑰照顧。\n夜裡，馬許以蜥蜴人形態聽雷亞分享冒險，肯定他的進步，並表示相信他終有一天會超越自己。",
+    "descEn": "The Halfway Home took shelter at Marsh the Willow’s cabin, where Leah found her room unchanged. Exhausted and feverish, Maribel rested under Ravi and Kaname’s care.\nThat night, Marsh took a lizardfolk form, listened to Leah’s adventures, acknowledged her progress, and said he believed she would one day surpass him."
   },
   {
     "type": "event",

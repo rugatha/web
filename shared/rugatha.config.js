@@ -340,8 +340,7 @@
       label: "Where the Willow Drifts",
       title: "Where the Willow Drifts 柳絮因風起",
       level: 3,
-      parent: "wilds",
-      noLink: true
+      parent: "wilds"
     },
 
     // ===== Rugatha Brown =====
@@ -957,6 +956,14 @@
       }
     ],
 
+    "wilds-c06": [
+      {
+        id: "wilds-c06-chpt01",
+        title: "Chapter 1: Make Yourself at Home",
+        url: "../wilds-c06/chpt01.html"
+      }
+    ],
+
     "brown-c01": [
       {
         id: "brown-c01-chpt01",
@@ -1070,6 +1077,7 @@
     ]
   };
   const chapterImages = {
+    "wilds-c06-chpt01": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fwilds%2Fc06%2Fchapter-01%2Fthumb-bc050693.webp?alt=media",
     "rugatha-c01-chpt01": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Frugatha%2Fc01%2Fchapter-01%2Fthumb-cd2af9c3.webp?alt=media",
     "rugatha-c01-chpt02": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Frugatha%2Fc01%2Fchapter-02%2Fthumb-ecf376a5.webp?alt=media",
     "rugatha-c01-chpt03": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Frugatha%2Fc01%2Fchapter-03%2Fthumb-7095633e.webp?alt=media",
@@ -1260,7 +1268,7 @@
     "wilds-c03": "../rugatha-wilds/wilds-c03/",
     "wilds-c04": "../rugatha-wilds/wilds-c04/",
     "wilds-c05": "../rugatha-wilds/wilds-c05/",
-    "wilds-c06": null,
+    "wilds-c06": "../rugatha-wilds/wilds-c06/",
     "brown-c01": "../rugatha-brown/brown-c01/",
     "brown-c02": "../rugatha-brown/brown-c02/",
     "legends-os01": "../rugatha-legends/legends-os01/",

@@ -6836,6 +6836,51 @@
           "cacheControl": "public, max-age=31536000, immutable"
         }
       }
+    },
+    {
+      "source": "campaigns/chapter-banners/wilds-c06-chpt01.jpg",
+      "id": "wilds-c06-chpt01-7bbd64ec7c",
+      "category": "chapters",
+      "entityIds": [
+        "wilds-c06-chpt01"
+      ],
+      "original": {
+        "bytes": 306841,
+        "sha256": "4a532bbbd4a00d77eb619fb67130a023eabd714d40686ea24b88da57b2c41d36",
+        "width": 2752,
+        "height": 2064,
+        "archive": {
+          "object": "image-originals/chapters/wilds/c06/chapter-01/original-4a532bbb.jpg",
+          "sha256": "4a532bbbd4a00d77eb619fb67130a023eabd714d40686ea24b88da57b2c41d36",
+          "bytes": 306841,
+          "contentType": "image/jpeg",
+          "cacheControl": "private, no-store",
+          "storageClass": "STANDARD",
+          "generation": "1795944591509535"
+        }
+      },
+      "variants": {
+        "thumb": {
+          "object": "public-images/chapters/wilds/c06/chapter-01/thumb-bc050693.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fwilds%2Fc06%2Fchapter-01%2Fthumb-bc050693.webp?alt=media",
+          "sha256": "bc050693a32335f09979168a8acdb19577778009653bc676a3a0821ea6a261ca",
+          "bytes": 19198,
+          "width": 480,
+          "height": 360,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "reading": {
+          "object": "public-images/chapters/wilds/c06/chapter-01/reading-3fda4922.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fwilds%2Fc06%2Fchapter-01%2Freading-3fda4922.webp?alt=media",
+          "sha256": "3fda49221de8c6d35600d899e00f8424fcc3b9fbb0cac506904b9e2b48b01b14",
+          "bytes": 91306,
+          "width": 1600,
+          "height": 1200,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
     }
   ]
 }

@@ -3940,8 +3940,8 @@
     "imageThumb": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fnpcs%2Fmaribel-muddlewick%2Fthumb-5a520ec7.webp?alt=media",
     "status": "alive",
     "gender": "female",
-    "descZh": "本年度競爭土城「春天精靈」的女孩之一，但輸給了佩妮・蘋果木。他原本想透過擔任春天精靈，來和「聽說存在」的山賊進行談判，為土城謀取較為公平的利益。\n父母外出旅行兩年以上都還沒回到土城來。\n在與瑪莉貝爾相處後，冒險者們發現他廚藝精湛、飽讀詩書，且有足夠的獨立生活能力。\n後來瑪莉貝爾離開土城，加入阿龍等人組成的冒險團「中途之家」。他在萊斯諾被瑪萊雅將軍脅迫前往克萊芬當間諜，並在克萊芬市長辯論會中目睹皮尼歐教授遭槍殺。\n教授之死讓瑪莉貝爾受到極大衝擊。他偷走行兇的槍械，緊抓著它不放，並開始研究槍械與立德上尉留下的通訊裝置。\n在白色小教堂，他為雷亞父母獻上以魔法召出的白花。瑪萊雅將軍的軍隊襲擊時，瑪莉貝爾全力保護同伴，並握住鑰的手，將自己的精力不斷傳給他。",
-    "descEn": "A girl who ran for Mudtown's Spirit of Spring that year, but lost to Penny Applewood. She wanted to become the Spirit of Spring so she could negotiate with the rumored bandits and win fairer terms for Mudtown.\nHer parents had been traveling for more than two years and had not returned to Mudtown.\nAfter spending time with Maribel, the adventurers found her to be an excellent cook, well-read, and capable of living independently.\nMaribel later left Mudtown and joined Al-lon's adventuring group, the Halfway Home. In Leisnor, General Maliya coerced the group into spying in Clyphen, where Maribel witnessed Professor Peneo's assassination during the mayoral debate.\nThe professor's death deeply shook Maribel. She stole the murder weapon, clung to it, and began studying both the gun and the communication device Captain Reid left behind.\nAt the white chapel, she conjured white flowers to place at the grave of Leah's parents. When General Maliya's forces attacked, Maribel fought to protect her companions and gripped Kaname's hand, continuously pouring her own vitality into her.",
+    "descZh": "本年度競爭土城「春天精靈」的女孩之一，但輸給了佩妮・蘋果木。他原本想透過擔任春天精靈，來和「聽說存在」的山賊進行談判，為土城謀取較為公平的利益。\n父母外出旅行兩年以上都還沒回到土城來。\n在與瑪莉貝爾相處後，冒險者們發現他廚藝精湛、飽讀詩書，且有足夠的獨立生活能力。\n後來瑪莉貝爾離開土城，加入阿龍等人組成的冒險團「中途之家」。他在萊斯諾被瑪萊雅將軍脅迫前往克萊芬當間諜，並在克萊芬市長辯論會中目睹皮尼歐教授遭槍殺。\n教授之死讓瑪莉貝爾受到極大衝擊。他偷走行兇的槍械，緊抓著它不放，並開始研究槍械與立德上尉留下的通訊裝置。\n在白色小教堂，他為雷亞父母獻上以魔法召出的白花。瑪萊雅將軍的軍隊襲擊時，瑪莉貝爾全力保護同伴，並握住鑰的手，將自己的精力不斷傳給他。\n抵達風拂山丘的馬許小屋後，瑪莉貝爾因疲憊而睡去，醒來時被拉比發現發燒。他仍擔心自己太晚加入、貢獻不夠，最後在拉比勸說下休息。他讓拉比閱讀記有夥伴印象的日記，並坦言思念阿龍；鑰也持續照顧他。",
+    "descEn": "A girl who ran for Mudtown's Spirit of Spring that year, but lost to Penny Applewood. She wanted to become the Spirit of Spring so she could negotiate with the rumored bandits and win fairer terms for Mudtown.\nHer parents had been traveling for more than two years and had not returned to Mudtown.\nAfter spending time with Maribel, the adventurers found her to be an excellent cook, well-read, and capable of living independently.\nMaribel later left Mudtown and joined Al-lon's adventuring group, the Halfway Home. In Leisnor, General Maliya coerced the group into spying in Clyphen, where Maribel witnessed Professor Peneo's assassination during the mayoral debate.\nThe professor's death deeply shook Maribel. She stole the murder weapon, clung to it, and began studying both the gun and the communication device Captain Reid left behind.\nAt the white chapel, she conjured white flowers to place at the grave of Leah's parents. When General Maliya's forces attacked, Maribel fought to protect her companions and gripped Kaname's hand, continuously pouring her own vitality into her.\nAfter reaching Marsh’s cabin in the Windblown Hills, Maribel fell asleep from exhaustion, and Ravi discovered that she had a fever when she woke. She worried that she had joined too late and had not contributed enough, but finally agreed to rest after Ravi’s persuasion. She let him read her diary, which recorded her impressions of her companions, and admitted that she missed Al-lon. Kaname continued to care for her as well.",
     "related": [
       "Penny_Applewood"
     ],
@@ -3963,13 +3963,15 @@
       "Mudtown",
       "Rathanad",
       "Leisnor",
-      "Clyphen"
+      "Clyphen",
+      "Windblown Hills"
     ],
     "locationZh": [
       "土城",
       "拉撒拿",
       "萊斯諾",
-      "克萊芬"
+      "克萊芬",
+      "風拂山丘"
     ],
     "qaZh": {
       "Q": "夜裡，你看見平常安靜的瑪莉貝爾在窗邊低聲啜泣。",
@@ -7456,8 +7458,8 @@
     "imageThumb": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fnpcs%2Fmarsh-the-willow%2Fthumb-b48d6538.webp?alt=media",
     "status": "alive",
     "gender": "male",
-    "descZh": "雷亞的師父，居住在風拂山丘。馬許神情慵懶、略顯不耐，卻擁有連瑪萊雅將軍都十分忌憚的強大力量。\n多年前，馬許與拉比曾在林中的白色小教堂為雷亞的父母阿哈努・席弗斯頓與克萊芬的蕾絲塔證婚，也為他們埋葬；雷亞也自小在他的指導下於風拂山丘修煉。\n瑪萊雅將軍率軍摧毀小教堂並包圍中途之家時，馬許撕開一道通往風拂山丘的黑暗裂縫現身。他輕易擊飛試圖追趕的士兵，將雷亞與同伴們帶離戰場，並要他們回去繼續修煉。",
-    "descEn": "The master of Leah, Marsh lives in the Windblown Hills. He carries himself with a lazy, faintly irritated air, yet possesses power formidable enough to make even General Maliya extremely wary.\nYears ago, Marsh and Ravi officiated the wedding of Leah's parents, Ahanu Silverstone and Lesta of Clyphen, at the small white chapel in the woods, and also buried them. Leah also trained under Marsh in the Windblown Hills from childhood.\nWhen General Maliya's army destroyed the chapel and surrounded the Halfway Home, Marsh appeared through a dark fissure leading to the Windblown Hills. He effortlessly knocked away a pursuing soldier, brought Leah and her companions out of the battle, and ordered them to return with him for more training.",
+    "descZh": "雷亞的師父，居住在風拂山丘。馬許神情慵懶、略顯不耐，卻擁有連瑪萊雅將軍都十分忌憚的強大力量。\n多年前，馬許與拉比曾在林中的白色小教堂為雷亞的父母阿哈努・席弗斯頓與克萊芬的蕾絲塔證婚，也為他們埋葬；雷亞也自小在他的指導下於風拂山丘修煉。\n瑪萊雅將軍率軍摧毀小教堂並包圍中途之家時，馬許撕開一道通往風拂山丘的黑暗裂縫現身。他輕易擊飛試圖追趕的士兵，將雷亞與同伴們帶離戰場，並要他們回去繼續修煉。\n馬許帶中途之家回到小屋，讓眾人當自己家並準備晚餐。他保留了雷亞離家前的房間，也養著兩隻觀賞雞，並照顧林中的花圃。晚餐後，他與羅羅在屋外喝酒、談花；夜裡又以蜥蜴人形態與雷亞談心，肯定他的成長，並表示相信雷亞終有一天能超越自己。",
+    "descEn": "Leah’s Shifu, Marsh lives in the Windblown Hills. He carries himself with a lazy, faintly irritated air, yet possesses power formidable enough to make even General Maliya extremely wary.\nYears ago, Marsh and Ravi officiated the wedding of Leah's parents, Ahanu Silverstone and Lesta of Clyphen, at the small white chapel in the woods, and also buried them. Leah also trained under Marsh in the Windblown Hills from childhood.\nWhen General Maliya's army destroyed the chapel and surrounded the Halfway Home, Marsh appeared through a dark fissure leading to the Windblown Hills. He effortlessly knocked away a pursuing soldier, brought Leah and her companions out of the battle, and ordered them to return with him for more training.\nMarsh brought the Halfway Home to his cabin, told them to make themselves at home, and left dinner to them. He had kept Leah’s room as she had left it, kept two ornamental pet chickens, and tended a flower bed in the woods. After dinner he drank outside with Roel and talked about flowers. That night, in lizardfolk form, he listened to Leah’s adventures, acknowledged her growth, and said he believed she would one day surpass him.",
     "related": [],
     "nameEn": "Marsh the Willow",
     "nameZh": "柳俠馬許",

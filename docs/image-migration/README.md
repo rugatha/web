@@ -1,5 +1,7 @@
 # 公開圖片遷移紀錄
 
+2026-11-29：Wilds c06 第一章章節圖已發布 480px 縮圖與 1600px 閱讀版至新 hash 路徑，匿名下載、checksum、Content-Type、快取標頭與 CORS 驗證通過。完整 JPG 原圖已私人備份並核對 generation；本機原圖副本已清理。章節正文、主圖與社群預覽使用閱讀版，章節列表使用縮圖；Story Arc 維持原本封面。現用清單見 `campaign-current.json`，單張紀錄見 `wilds-c06-chpt01.json`。網站來源已更新，正式頁面仍由 GitHub Pages 工作流程發布。
+
 2026-11-25：新增並依作者要求修改 Plus c08 第五章章節圖：六位不同造型的長老（含第四章的 Tiara）、外貌多元的僧人、對應席位的叉子，以及更寬廣的木構寺院；再校正全體僧人的視線與住持／長老的人物比例，並移除長老席兩側共四位額外僧人。480px 縮圖與 1600px 閱讀版已發布至新 hash 路徑，並通過匿名下載、checksum、快取標頭與 CORS 驗證；完整原圖已私人備份並核對 generation。現用清單見 `campaign-current.json`，單張紀錄見 `plus-c08-chpt05-final.json`。網站引用已更新；正式發布透過 GitHub Pages 工作流程進行。
 
 2026-11-06 最新批次：除根目錄 `assets/` 與 `campaigns/campaign-logos/` 外，其餘 164 張網站圖片已保存公開原尺寸副本與私人完整原圖，更新動態引用並清理地端。純本機工作素材、測試 fixture 與生成提示檔保留，完成的驗收截圖清理。現用清單見 [site-current.json](site-current.json)，最新範圍、驗收及正式發布紀錄見 [site-migration-2026-11-06.md](site-migration-2026-11-06.md)。以下是歷次作業紀錄，發布狀態以最新紀錄為準。
