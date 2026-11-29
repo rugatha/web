@@ -99,8 +99,8 @@
       page: "./pages/rugatha-wilds/index.html",
       image: campaignPng("logo_RWilds.png"),
       accent: "#DCE3E7",
-      nextSession_zh: "2026/11/28",
-      nextSession_en: "2026/11/28"
+      nextSession_zh: "TBD",
+      nextSession_en: "TBD"
     },
     {
       name: "Rugatha Veil",
