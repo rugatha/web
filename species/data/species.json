@@ -201,6 +201,21 @@
       "humanoid"
     ]
   },
+  "gnome": {
+    "name": {
+      "zh": "地侏",
+      "en": "Gnome"
+    },
+    "subspecies": {},
+    "desc": {
+      "zh": "地侏身材矮小，通常有著尖耳朵、明亮的眼睛與豐富的表情。他們的壽命可達數百年，卻往往仍像孩子般，對周遭的一切充滿好奇。\n他們喜愛探索、鑽研與創造，能為了一個新點子投入大量時間。有些地侏擅長幻術與小戲法，有些則熱衷於工藝、煉金術或精巧的機械裝置。\n地侏也喜歡說笑話、猜謎與惡作劇，常用出人意料的把戲逗弄朋友。不過，這些玩笑多半出於善意，比起讓人受傷，他們更樂於看見驚訝之後的笑容。",
+      "en": "Gnomes are small in stature, typically with pointed ears, bright eyes, and expressive faces. They can live for centuries, yet often retain a childlike curiosity about everything around them.\nThey love exploring, studying, and creating, and may devote a great deal of time to a single new idea. Some gnomes have a talent for illusions and minor magical tricks, while others are drawn to crafts, alchemy, or intricate mechanical devices.\nGnomes also enjoy jokes, riddles, and practical jokes, often teasing their friends with unexpected tricks. These pranks are usually good-natured: they would much rather see surprise turn into a smile than cause anyone harm."
+    },
+    "portrait": "assets/portrait/gnome-action.png",
+    "creature-type": [
+      "humanoid"
+    ]
+  },
   "halfling": {
     "name": {
       "zh": "半身人",

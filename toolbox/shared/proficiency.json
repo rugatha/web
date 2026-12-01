@@ -39,7 +39,7 @@
       },
       {
         "id": "elf",
-        "name_zh": "精靈",
+        "name_zh": "妖精",
         "name_en": "Elf",
         "pro_skill_zh": [
           "觀察"
@@ -49,7 +49,7 @@
         ],
         "pro_lan_zh": [
           "通用語",
-          "精靈語"
+          "妖精語"
         ],
         "pro_lan_en": [
           "Common",
@@ -79,7 +79,7 @@
       },
       {
         "id": "half-elf",
-        "name_zh": "半精靈",
+        "name_zh": "半妖精",
         "name_en": "Half-Elf",
         "pro_skill_zh": [
           "兩項自選"
@@ -89,7 +89,7 @@
         ],
         "pro_lan_zh": [
           "通用語",
-          "精靈語",
+          "妖精語",
           "以及一種自選語言"
         ],
         "pro_lan_en": [],

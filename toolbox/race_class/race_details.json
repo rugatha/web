@@ -48,18 +48,18 @@
   {
     "id": "elf",
     "en": "Elf",
-    "zh": "精靈",
+    "zh": "妖精",
     "note": {
       "basic_zh": "敏捷+2",
       "basic_en": "DEX+2",
-      "details_zh": "• 體型：中型\n• 速度：30 呎\n• 黑暗視覺：60 呎\n• 熟練感知（觀察）技能\n• 對抗魅惑的豁免具有優勢，且魔法無法使你入睡\n• 無須睡眠；每日冥想 4 小時即可獲得等同人類睡眠 8 小時的休息效果，此狀態稱為「出神」（Trance）\n• 語言：通用語、精靈語",
+      "details_zh": "• 體型：中型\n• 速度：30 呎\n• 黑暗視覺：60 呎\n• 熟練感知（觀察）技能\n• 對抗魅惑的豁免具有優勢，且魔法無法使你入睡\n• 無須睡眠；每日冥想 4 小時即可獲得等同人類睡眠 8 小時的休息效果，此狀態稱為「出神」（Trance）\n• 語言：通用語、妖精語",
       "details_en": "• Size: Medium\n• Speed: 30 feet\n• Darkvision: 60 feet\n• Proficiency in Perception\n• Advantage on saving throws against being charmed; magic cannot put you to sleep\n• You do not need to sleep. Four hours of daily meditation, called a trance, grants the same benefit a human receives from eight hours of sleep\n• Languages: Common and Elvish"
     },
     "subraces": [
       {
         "id": "high-elf",
         "en": "High Elf",
-        "zh": "高等精靈",
+        "zh": "高等妖精",
         "note": {
           "basic_zh": "智力+1",
           "basic_en": "INT+1",
@@ -70,7 +70,7 @@
       {
         "id": "wood-elf",
         "en": "Wood Elf",
-        "zh": "木精靈",
+        "zh": "木妖精",
         "note": {
           "basic_zh": "感知+1",
           "basic_en": "WIS+1",
@@ -81,7 +81,7 @@
       {
         "id": "drow",
         "en": "Drow",
-        "zh": "黑暗精靈",
+        "zh": "黑暗妖精",
         "note": {
           "basic_zh": "魅力+1",
           "basic_en": "CHA+1",
@@ -129,11 +129,11 @@
   {
     "id": "half-elf",
     "en": "Half-Elf",
-    "zh": "半精靈",
+    "zh": "半妖精",
     "note": {
       "basic_zh": "魅力+2\n選二能力各+1",
       "basic_en": "CHA+2\nChoose 2 Abilities Each +1",
-      "details_zh": "• 體型：中型\n• 速度：30 呎\n• 黑暗視覺：60 呎\n• 精靈血統：對抗魅惑的豁免具有優勢，且魔法無法使你入睡\n• 技能多才：熟練兩項自選技能\n• 語言：通用語、精靈語，以及一種自選語言",
+      "details_zh": "• 體型：中型\n• 速度：30 呎\n• 黑暗視覺：60 呎\n• 妖精血統：對抗魅惑的豁免具有優勢，且魔法無法使你入睡\n• 技能多才：熟練兩項自選技能\n• 語言：通用語、妖精語，以及一種自選語言",
       "details_en": "• Size: Medium\n• Speed: 30 feet\n• Darkvision: 60 feet\n• Fey Ancestry: Advantage on saving throws against being charmed; magic cannot put you to sleep\n• Skill Versatility: Gain proficiency in two skills of your choice\n• Languages: Common, Elvish, and one additional language of your choice"
     }
   },
@@ -177,7 +177,7 @@
         "note": {
           "basic_zh": "體魄+1",
           "basic_en": "CON+1",
-          "details_zh": "• 對抗中毒的豁免具有優勢，且對毒性傷害具有抗性",
+          "details_zh": "• 對抗中毒的豁免具有優勢，且對毒素傷害具有抗性",
           "details_en": "• Advantage on saving throws against poison and resistance to poison damage"
         }
       }

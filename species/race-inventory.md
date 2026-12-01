@@ -18,6 +18,8 @@
 
 ## 本輪納入 species.json
 
+- 2026-12-01 應使用者要求加入 `gnome`（地侏／Gnome），依現有分類表標記為 `humanoid`。後續依使用者要求，參考 [5etools 繁體版地侏資料](https://5etools.wayneh.tw/races.html#地侏_phb)，以一般地侏形象試填中文介紹，涵蓋好奇、長壽、幻術、工藝與善意的惡作劇；英文介紹已依確認的中文內容補齊。未加入 Rugatha 專屬的起源、聚落或歷史。肖像為正在以小戲法惡作劇的地侏概念示意。
+
 - 最初依下方章節證據收錄 19 個 ID：`satyr`、`centaur`、`fairy`、`orc`、`fishfolk`、`frogfolk`、`werewolf`、`mimic`、`gargoyle`、`sphinx`、`bach-tahn`、`zombie`、`skeleton`、`lich`、`bone-golem`、`snakefolk`、`wraith`、`specter`、`quasit`。這是網頁導覽所需的「種類」條目，包含獸化、不死狀態與構裝造物，並不宣稱全部都是可繁衍的生物學種族。後續依使用者指定，`bone-golem` 列為 `skeleton` 的亞種並移除獨立圖片。章節另有猩猩獸人記載，但目前 species.json 與圖庫沒有該條目。
 - 應使用者要求另增 `harengon`（兔人）；目前 [章節資料](../campaigns/data/chapter-content.json) 與 PC／NPC 種族欄位都沒有兔人登場紀錄。外形概念參考 [D&D Beyond 的 Harengon 介紹](https://www.dndbeyond.com/posts/1074-new-d-d-race-get-a-sneak-peek-at-harengons-from)，不把該書背景直接當作 Rugatha 設定。
 - 應使用者要求新增 `deepling`（深淵人），分類為 Humanoid。依據 [Legends OS09 章節](../campaigns/data/chapters/legends-os09.json)：多為遭帶入深淵的人類，偶有其他物種，久居後逐漸失去理智並轉化；不能像深淵原生生物那樣自由往返兩界。章節未描述固定外貌，異化人形肖像只是概念示意；目前不製作三視圖。該章英文稱 Deepfolk，網頁名稱依本次指定採 Deepling。
