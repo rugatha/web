@@ -812,11 +812,51 @@
     "type": "event",
     "era": "new-dranison",
     "tag": "rugatha-plus",
+    "date": "15051.05.19",
+    "titleZh": "冒險者抵達封鎖中的尖頂寺",
+    "titleEn": "The Adventurers Enter the Sealed Peak Temple",
+    "descZh": "冒險者透過傳送陣抵達尖頂寺外，在入口遭遇封鎖。瑪莉修女出示羅賓遜主教的諭令，薩梅爾暗中施法，眾人終於獲准入寺。",
+    "descEn": "The teleportation circle brought the adventurers outside the sealed Peak Temple. Sister Mari presented Bishop Robinson's decree, and Samael secretly used magic, helping the party secure admission."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
+    "tag": "rugatha-plus",
     "date": "15051.05.20",
     "titleZh": "尖頂寺啟動閉門儀式",
     "titleEn": "Peak Temple Begins the Rite of Seclusion",
     "descZh": "龍恩與塔爾莫在尖頂寺尋找巫妖的眼睛，襲擊僧人製造恐慌。寺內已有五名僧人遇害、三名失蹤、四名精神恍惚。\n住持與長老開始閉門儀式，加強魔法屏障；暗中協助龍恩的蒂雅菈長老透露住持另有尋眼計畫，卻受詛咒限制而無法說明。",
     "descEn": "Ron and Tar'Mo attacked monks while searching Peak Temple for the lich's eye, spreading panic. Five monks had been killed, three were missing, and four were dazed.\nThe abbot and elders began a rite of seclusion to strengthen the magical barrier. Elder Tiara, secretly assisting Ron, revealed that the abbot had another plan to find the eye, but a curse prevented her from explaining it."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
+    "tag": "rugatha-plus",
+    "date": "15051.05.20",
+    "titleZh": "龍恩殺死塔爾莫",
+    "titleEn": "Ron Kills Tar'Mo",
+    "descZh": "龍恩以拉索斯經文施法殺死師兄塔爾莫，命蒂雅菈長老繼續尋找巫妖之眼。他對師兄之死已無羞愧或罪惡感。",
+    "descEn": "Ron invoked Laxthos scripture to kill his senior Tar'Mo and ordered Elder Tiara to continue searching for the lich's eye. He felt neither shame nor guilt over his senior's death."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
+    "tag": "rugatha-plus",
+    "date": "15051.05.20",
+    "titleZh": "冒險者與尖頂寺住持合作",
+    "titleEn": "The Adventurers Join Forces with the Abbot",
+    "descZh": "冒險者與蘿琳在尖頂寺會面，向住持說明龍恩取得巫妖手臂後失控、殺死茜卓博士等經歷。眾人答應協助阻止龍恩，並受邀參加翌日全寺午宴。",
+    "descEn": "The adventurers reunited with Roline at Peak Temple and told the abbot about Ron acquiring the lich arm, losing control, and killing Dr. Chandra. They agreed to help stop Ron and were invited to the following day's temple-wide luncheon."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
+    "tag": "rugatha-plus",
+    "date": "15051.05.21",
+    "titleZh": "尖頂寺的挖眼命令",
+    "titleEn": "The Order to Gouge Out Eyes at Peak Temple",
+    "descZh": "住持為找出被「宿主轉移術」藏匿的巫妖之眼，在全寺午宴後命令僧人以叉子挖出雙眼、放在桌前，盤點完成前不得離開。冒險者、瑪莉修女與蘿琳在場見證。",
+    "descEn": "To find the lich's eye hidden by the Migrating Host Spell, the abbot ordered the monks after the temple-wide luncheon to gouge out both eyes with their forks and place them on the tables. No one could leave until the count was complete. The adventurers, Sister Mari, and Roline witnessed the order."
   },
   {
     "type": "event",

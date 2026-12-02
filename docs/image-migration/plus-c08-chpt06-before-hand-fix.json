@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "batch": "all",
+  "bucket": "rugatha-87e15.firebasestorage.app",
+  "encoder": "1.6.0\nlibsharpyuv: 0.4.2",
+  "variants": {
+    "thumb": {
+      "maxEdge": 480,
+      "quality": 82
+    },
+    "reading": {
+      "maxEdge": 1600,
+      "quality": 85
+    }
+  },
+  "images": [
+    {
+      "source": "campaigns/chapter-banners/plus-c08-chpt06.png",
+      "id": "plus-c08-chpt06-a503af84f7",
+      "category": "chapters",
+      "entityIds": [
+        "plus-c08-chpt06"
+      ],
+      "original": {
+        "bytes": 2187936,
+        "sha256": "4d79f7de55a33907ee6cfef4d640dff34ef2638524bf41cef7034a6a1325d344",
+        "width": 1672,
+        "height": 941,
+        "archive": {
+          "object": "image-originals/chapters/plus/c08/chapter-06/original-4d79f7de.png",
+          "sha256": "4d79f7de55a33907ee6cfef4d640dff34ef2638524bf41cef7034a6a1325d344",
+          "bytes": 2187936,
+          "contentType": "image/png",
+          "cacheControl": "private, no-store",
+          "storageClass": "STANDARD",
+          "generation": "1796229492616596"
+        }
+      },
+      "variants": {
+        "thumb": {
+          "object": "public-images/chapters/plus/c08/chapter-06/thumb-cd16c54a.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-06%2Fthumb-cd16c54a.webp?alt=media",
+          "sha256": "cd16c54a1d926b7c2c162258b841569e1e79ba191a9279b94603254a5a1ad4d9",
+          "bytes": 14754,
+          "width": 480,
+          "height": 270,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "reading": {
+          "object": "public-images/chapters/plus/c08/chapter-06/reading-3ac300cb.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-06%2Freading-3ac300cb.webp?alt=media",
+          "sha256": "3ac300cb33c0cc9a6ab7684d6bd084923b5e1a930bf43e3994d98a104209d483",
+          "bytes": 109766,
+          "width": 1600,
+          "height": 900,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    }
+  ]
+}

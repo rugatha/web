@@ -663,6 +663,11 @@
         id: "plus-c08-chpt05",
         title: "Chapter 5: The Mind's Eye",
         url: "../plus-c08/chpt05.html"
+      },
+      {
+        id: "plus-c08-chpt06",
+        title: "Chapter 6: Eye of the Lich",
+        url: "../plus-c08/chpt06.html"
       }
     ],
     "lite-c05": [
@@ -1112,6 +1117,7 @@
     "plus-c07-chpt03": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc07%2Fchapter-03%2Fthumb-ccbde3b1.webp?alt=media",
     "plus-c07-chpt04": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc07%2Fchapter-04%2Fthumb-9d98857b.webp?alt=media",
     "plus-c08-chpt01": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-01%2Fthumb-638bd2ad.webp?alt=media",
+    "plus-c08-chpt06": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-06%2Fthumb-94a87d89.webp?alt=media",
     "plus-c08-chpt05": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-05%2Fthumb-71bf8392.webp?alt=media",
     "plus-c08-chpt04": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-04%2Fthumb-2d912d2e.webp?alt=media",
     "plus-c08-chpt03": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-03%2Fthumb-9a9d6eaf.webp?alt=media",

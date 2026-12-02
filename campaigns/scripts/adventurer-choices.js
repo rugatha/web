@@ -217,7 +217,7 @@ async function start() {
   }
   if (!/^[\w-]+\/[\w-]+$/.test(config.chapterKey)) throw new Error('章節 key 格式錯誤');
   for (const question of config.questions) {
-    if (!config.groups[question.group] || ![4, 5].includes(question.options.length) || !/^[\w-]+$/.test(question.id)) throw new Error('題目設定錯誤');
+    if (!config.groups[question.group] || ![3, 4, 5].includes(question.options.length) || !/^[\w-]+$/.test(question.id)) throw new Error('題目設定錯誤');
   }
   if (!window.RUGATHA_FIREBASE_CONFIG || window.RUGATHA_FEATURE_FLAGS?.firebaseEnabled === false) throw new Error('Firebase 尚未啟用');
   const app = getApps()[0] || initializeApp(window.RUGATHA_FIREBASE_CONFIG);

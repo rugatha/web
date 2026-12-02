@@ -843,7 +843,7 @@
       "url": "/campaigns/pages/rugatha-plus/plus-c08/"
     },
     "prev-chapter": "plus-c08-chpt04",
-    "next-chapter": null
+    "next-chapter": "plus-c08-chpt06"
   },
   "wilds-c06-chpt01": {
     "story-arc": {
@@ -851,6 +851,14 @@
       "url": "/campaigns/pages/rugatha-wilds/wilds-c06/"
     },
     "prev-chapter": "wilds-c05-chpt06",
+    "next-chapter": null
+  },
+  "plus-c08-chpt06": {
+    "story-arc": {
+      "id": "plus-c08",
+      "url": "/campaigns/pages/rugatha-plus/plus-c08/"
+    },
+    "prev-chapter": "plus-c08-chpt05",
     "next-chapter": null
   }
 }

@@ -10096,7 +10096,7 @@
         }
       ]
     },
-    "lock": 1
+    "lock": 0
   },
   "wilds-c06-chpt01": {
     "source": "campaigns/pages/rugatha-wilds/wilds-c06/chpt01.html",
@@ -10231,5 +10231,182 @@
         }
       ]
     }
+  },
+  "plus-c08-chpt06": {
+    "source": "campaigns/pages/rugatha-plus/plus-c08/chpt06.html",
+    "title": "Chapter 6: Eye of the Lich",
+    "tagline": "A Place Called Home",
+    "date": "15051.05.21",
+    "image": {
+      "src": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-06%2Freading-24e0c1a2.webp?alt=media",
+      "alt": "Ron holds the pale green lich's eye with his withered right hand in a shadowy storeroom at Peak Temple"
+    },
+    "content": {
+      "zh": [
+        {
+          "date": "15051.05.21",
+          "paragraphs": [
+            "尖頂寺宴會廳旁一處不顯眼的角落，龍恩靜靜看著眼前的慘劇上演。師兄弟姐妹們如服從的傀儡般，不帶一絲情感的將手中的叉子叉向其中一眼，拔出，然後另一眼。多少對眼球排列在眾僧的桌前，不見滾動。",
+            "「住持，你在做什麼？」龍恩聽見一聲熟悉的聲響，在他印象中，喜利一直都是十分冷靜的。「不需要做到這樣吧？」",
+            "「等一下，就沒有別的方法了嗎？」那群稱呼他為夥伴的傢伙，也被邀請來參加這場午宴了嗎？米多莉啊，正義究竟是什麼？",
+            "「那些都是你的弟子⋯⋯難道你不把他們當人看嗎？」住持的領口被波揪起，波的青筋冒出。真是衝動的年輕人啊，龍恩想。",
+            "「不是啊！發瘋啦！」薩梅爾拾起弓，做好準備。「很怪啦，我有種武鬥大會事件的既視感，我們要不要先移動到方便戰鬥的位置？」武鬥大會⋯⋯好像沒有很久以前的事呢，總感覺像是上輩子一般。",
+            "YHWH 偷偷拿出個袋子，身邊浮出一個幽影般的手。這傢伙肯定要耍些什麼把戲，龍恩想。",
+            "龍恩的視線移回宴會廳內。眾長老們已從包廂慢慢走了下來，一人拿著一個巨大的麻布袋，分別從不同角落出發，將眼球一對一對拿起，檢視一番，然後放入布袋中。這樣收完，也要個半小時跑不掉吧。反正蒂雅菈他們會把正確的眼球挑出來吧，也不用馬上介入，等待就好。",
+            "可能甚至半天都不用。"
+          ]
+        },
+        {
+          "date": "15051.05.21",
+          "paragraphs": [
+            "「事已至此，就算我死了，也不會出現扭轉的。」住持靜靜說著，輕輕將波舉向他的劍按了下去。「這已經是能阻止你們朋友最好的方法了。」",
+            "現場一片寧靜死寂，只有長老們的腳步聲。安靜得十分詭異。",
+            "「也許你們剛來這裡，不懂尖頂寺的風格。」住持看向冒險者們。「僧人們很清楚我的抉擇都是為了尖頂寺，甚至以這次的事件，為了世界。」",
+            "薩梅爾露出了詫異的表情，搭在弓箭上的手微微顫抖。",
+            "「現在，長老們只要找出那隻眼睛，剩下的就簡單了。」",
+            "「但⋯⋯眼球被拔除以後，『眼睛』不是就不會寄宿在裡面了嗎？」喜利想起先前住持向冒險者們簡單說明的原理。「你這樣做豈不是---」",
+            "「在眼球脫離眼眶的一個時辰內，『眼睛』還不會馬上轉移，這就是為何我要長老們趕緊去檢查的原因。如果沒檢查到，剩下的人選也剩下不多了。」住持嚥了一口口水。「那也不會那麼麻煩了。」",
+            "YHWH 在一旁微微一笑。「多姆尼爾，這齣戲，你還覺得有趣吧？」YHWH 的手輕輕碰向胸前的墜飾。「雖然我們只是看戲的，但已經很久沒有這麼有趣的事情發生了。」",
+            "「我敢說，他們一定不會在那些人當中找到『眼睛』。」多姆尼爾的笑聲在 YHWH 腦中迴盪。「叛徒一定藏在那群長老當中。」",
+            "「到時候等龍恩為了拿走眼睛而出現，我可以再好好為我的師父報仇。」YHWH 握緊了拳。"
+          ]
+        },
+        {
+          "date": "15051.05.21",
+          "paragraphs": [
+            "「所以說⋯⋯『眼睛』不在裡面？」住持的聽堂內，除了住持的聲音外，一片死寂。「我們有這麼多僧人，結果都不在裡面？」",
+            "「我們有按照住持的吩咐，按照眼球的外型去檢查了。」德里昂長老低著頭。「我相信眾長老們都不會疏忽的，對吧？」",
+            "「該不會，你單純是希望把眼睛留在你和眾長老間，比較好處理吧？」李福長老瞪大了雙眼。「尖頂寺竟然選出你這種人當住持，太不像樣了！」",
+            "「而、而且，不是沒有共鳴器嗎？」培亞長老詢問。「會不會根本不準啊？」",
+            "「我自有我的方法⋯⋯」住持低聲說道。",
+            "「阿所以現在是要怎樣？」紐芬長老大吼道。「你現在是要挖了我們所有人的眼珠嗎？還是那群外地來的冒險者，你也要把他們拉進來一起挖眼珠？」",
+            "「他們才剛來不久，『眼睛』是不會寄宿到他們身上的。」住持抬起頭。「在設了結界後，只有在這裡待超過一個月以上的人，才是『眼睛』認可的宿主。」",
+            "「那你是不是白白犧牲了待不到一個月的菜鳥僧人？」李福長老大力搖頭。「我的天啊，達納爾，你真有夠莽撞的。」",
+            "「住持大人，不好意思，我可以先去外面休息一下嗎？」蒂雅菈長老輕輕舉起手。「按照之前的輪班，應該---」",
+            "「還管什麼輪班啊？」紐芬長老大力拍打桌子。「多少年輕的僧人丟了眼睛，你還在管自己累不累？」",
+            "「沒事，蒂雅菈，你先去休息一會兒吧。」住持站起身來。「大家都累了，先讓情緒平穩一下。」",
+            "「要是蒂雅菈是那巫妖的走狗，那該怎麼辦？」李福長老眼睛死盯著蒂雅菈。「你該不會想讓好不容易到手的眼睛直接白白送到巫妖手上吧？」",
+            "「那就找個人跟著吧？」紐芬長老帶著狐疑的眼神掃視了一圈。「你的小狗德里昂的話，你總可以吧？」紐芬長老看向住持。",
+            "「⋯⋯請不要這樣叫他。」住持嘆了一口氣。「德里昂長老，就麻煩你陪著蒂雅菈長老放風吧。辛苦你了。」德里昂長老行了禮，便與蒂雅菈長老一同走出廳堂。"
+          ]
+        },
+        {
+          "paragraphs": [
+            "廳堂門外的另一側，蒂雅菈與德里昂鬆了一口氣。",
+            "「要不是紐芬站出來，計劃可能就破功了。」蒂雅菈拍了拍德里昂的肩膀。",
+            "「是啊，有他在，一切安心多了。」德里昂微笑。「師姐，真辛苦你了，要你扮演這個被懷疑的角色。」",
+            "「不會的。」蒂雅菈憐憫地看著德里昂。「重點是，你拿到『眼睛』了，對吧？」",
+            "德里昂東張西望，確保附近沒有閒雜人等後，從袈裟內襯小心翼翼地掏出了某樣東西。手掌張開，是一顆帶有淺綠色瞳孔的眼球。瞳孔如有意識般地轉動。",
+            "「這東西真厲害⋯⋯」蒂雅菈盯著眼球看。「⋯⋯所以說，裝上這顆眼球，就能獲得巫妖的偉大力量是嗎？」",
+            "「蒂雅菈！不要再盯著它看了。」德里昂搖晃師姐的肩膀。「要忍住，不要被他誘惑了。我們得趕快把它送到巫妖大人那裡去。」",
+            "「等等，附近有人。」蒂雅菈機靈地將「眼睛」藏了起來。「看起來是個新來的僧人，你看，連『心眼』都還不太會用。」",
+            "德里昂望向轉角處，一名年輕的僧人雙手扶著附近的牆壁，無助地沿著牆緣摸索。德里昂朝著僧人伸出手---",
+            "「用不著吧。」蒂雅菈將手輕輕壓住德里昂的手。「他距離這麼遠，看不見，又聽不清楚我們說的話。」",
+            "「抱歉了師姐。」德里昂沒有回頭。「塔爾莫吩咐過，不可以出任何差錯。這一切都是為了偉大的巫妖大人。」",
+            "一束光芒照亮在年輕僧人的眼前。",
+            "但在他死前，他什麼也沒能看見。"
+          ]
+        },
+        {
+          "paragraphs": [
+            "倉庫的門被推開。龍恩睜開雙眼。蒂雅菈顫抖的身軀映入他的眼前。",
+            "「眼睛找到了嗎？」龍恩看著蒂雅菈將另一名長老推入門內。「他是你的同夥嗎？」",
+            "「偉大的巫妖大人！」德里昂跪了下來，並從袈裟內掏出了龍恩盼望已久的最後的寶物。德里昂小心翼翼地將眼睛捧到了龍恩身前。",
+            "「很好，你們可以退下了。」龍恩用他的巫妖之手，輕輕拾起那顆眼球，綠色的瞳孔仍靈動地轉著。",
+            "蒂雅菈拍了拍德里昂的肩。兩人向龍恩行禮後，朝著倉庫門口走去。臨走前，蒂雅菈瞥見了黑暗中一雙駭人的眼神。",
+            "「巫妖大人，那是---」",
+            "「被你看見了嗎？」龍恩冷冷地說。",
+            "霎時間，一個人影跳了出來，壓住了顫抖的蒂雅菈。",
+            "「看見了，就不得留活口了。」龍恩看向腿軟的德里昂。「反正你們已經沒有利用價值了，本來就預計會把你們處理掉而已，早晚的問題。」",
+            "尖叫聲與拉索斯的經文，成了兩名長老生前聽見的最後聲音，而龍恩的兩指，則是他們看見的最後景象。",
+            "直到他們再次睜開雙眼。",
+            "看著最後一項寶物，龍恩的眼窩隱隱發癢。距離成為完全的巫妖，只剩下最後一步了。"
+          ]
+        }
+      ],
+      "en": [
+        {
+          "date": "15051.05.21",
+          "paragraphs": [
+            "In an inconspicuous corner beside Peak Temple's refectory, Ron quietly watched the tragedy unfold. Like obedient puppets, his fellow monks drove their forks into one eye, pulled it out, then did the same to the other, without a trace of emotion. Pair after pair of eyeballs lay motionless on the tables before them.",
+            "“Abbot, what are you doing?” Ron heard a familiar voice. In his memory, Siri had always been remarkably calm. “Surely you don't have to go this far?”",
+            "“Wait! Is there no other way?” Had those people who called him their companion been invited to this luncheon too? Ah, Midori. What was justice, really?",
+            "“Those are your disciples... Don't you see them as people?” Beau seized the abbot by the collar, veins standing out on her skin. What an impulsive youngster, Ron thought.",
+            "“No! This is insane!” Samael picked up his bow, readying himself. “This is seriously wrong. It's giving me déjà vu from the tournament. Should we move somewhere better suited to a fight?” The tournament... It hadn't been that long ago, had it? Somehow it felt like another lifetime.",
+            "YHWH discreetly took out a bag, and a spectral hand appeared beside him. That fellow was surely up to something, Ron thought.",
+            "Ron turned his gaze back to the refectory. The elders had slowly descended from their private dining box. Each carried a huge burlap sack. Starting from different corners, they picked up the eyes pair by pair, inspected them, and dropped them into their sacks. Collecting them all would take at least half an hour. Tiara and the others would pick out the right eye anyway. There was no need to intervene just yet. All he had to do was wait.",
+            "It might not even take half a day."
+          ]
+        },
+        {
+          "date": "15051.05.21",
+          "paragraphs": [
+            "“Things have come this far. Even killing me won't undo them.” The abbot spoke quietly, gently pressing down the sword Beau held toward him. “This is already our best way of stopping your friend.”",
+            "A deathly stillness hung over the hall, broken only by the elders' footsteps. The silence was deeply unsettling.",
+            "“Perhaps you're unfamiliar with Peak Temple's ways, having only just arrived.” The abbot looked at the adventurers. “The monks know that every decision I make is for the good of Peak Temple. In this instance, it is even for the good of the world.”",
+            "Samael looked aghast. The hand resting on his bow trembled slightly.",
+            "“Now the elders need only find that eye. The rest will be simple.”",
+            "“But... once an eyeball is removed, doesn't the ‘eye’ stop inhabiting it?” Siri recalled the abbot's earlier explanation to the adventurers. “Doesn't that make this—”",
+            "“For one hour after an eyeball leaves its socket, the ‘eye’ does not immediately transfer. That is why I told the elders to inspect them quickly. If they don't find it, there won't be many candidates left.” The abbot swallowed. “Then it won't be quite so troublesome.”",
+            "YHWH smiled faintly at the side. “Domneil, are you still enjoying this little show?” His hand brushed the pendant on his chest. “We're only spectators, but it's been a long time since anything this entertaining happened.”",
+            "“I guarantee they won't find the ‘eye’ among those people.” Domneil's laughter echoed inside YHWH's head. “The traitor must be hiding among the elders.”",
+            "“When Ron shows up to take the eye, I can finally avenge my mentor properly.” YHWH clenched his fist."
+          ]
+        },
+        {
+          "date": "15051.05.21",
+          "paragraphs": [
+            "“So... the ‘eye’ wasn't among them?” In the abbot's hall, no sound could be heard but his voice. “We have so many monks, and it wasn't in any of them?”",
+            "“We followed your instructions and inspected the eyeballs according to their appearance.” Elder Derion bowed his head. “I'm sure none of the elders overlooked anything. Isn't that right?”",
+            "“Don't tell me you simply wanted to keep the eye among yourself and the elders to make it easier to manage?” Elder Leef's eyes widened. “To think Peak Temple chose someone like you as its abbot. Disgraceful!”",
+            "“And... and don't we lack the resonator?” Elder Peya asked. “What if the inspection isn't accurate at all?”",
+            "“I have my own methods...” the abbot murmured.",
+            "“So what now?” Elder Newfen bellowed. “Are you going to gouge out all our eyes? Or drag those adventurers from outside into this and gouge theirs out too?”",
+            "“They only arrived recently. The ‘eye’ won't inhabit them.” The abbot raised his head. “Once the barrier was erected, only people who had been here for over a month qualified as hosts recognized by the ‘eye.’”",
+            "“So you sacrificed the novices who haven't even been here a month for nothing?” Elder Leef shook his head hard. “Good heavens, Danar. You really are reckless.”",
+            "“Abbot, forgive me, but may I step outside for a rest?” Elder Tiara raised her hand gently. “According to our previous rotation, it should—”",
+            "“Who cares about the rotation now?” Elder Newfen slammed the table. “So many young monks have lost their eyes, and all you care about is whether you're tired?”",
+            "“It's all right, Tiara. Go and rest a while.” The abbot stood. “Everyone is tired. Let's give ourselves time to calm down.”",
+            "“And what if Tiara is that lich's lackey?” Elder Leef stared straight at her. “Surely you don't intend to hand the eye we've worked so hard to obtain straight over to the lich?”",
+            "“Then have someone follow her?” Elder Newfen swept a suspicious gaze around the room. “Your little lapdog Derion should be acceptable, shouldn't he?” He looked at the abbot.",
+            "“...Please don't call him that.” The abbot sighed. “Elder Derion, would you accompany Elder Tiara while she gets some air? Thank you.” Derion bowed, then left the hall with Tiara."
+          ]
+        },
+        {
+          "paragraphs": [
+            "On the other side of the doors, Tiara and Derion breathed a sigh of relief.",
+            "“If Newfen hadn't spoken up, the plan might have fallen apart.” Tiara patted Derion's shoulder.",
+            "“Yes. Having him there makes everything so much more reassuring.” Derion smiled. “I'm sorry, senior sister. It must be hard to play the one under suspicion.”",
+            "“It's all right.” Tiara looked at Derion with compassion. “What matters is that you got the ‘eye,’ correct?”",
+            "Derion looked around to make sure no one was nearby, then carefully drew something from the lining of his robes. He opened his palm to reveal an eyeball with a pale green iris. Its pupil moved as though possessed of a mind of its own.",
+            "“What an extraordinary thing...” Tiara stared at the eyeball. “...So if you put this eye in, you gain the lich's magnificent power?”",
+            "“Tiara! Stop staring at it.” Derion shook his senior sister's shoulders. “You have to resist. Don't let him tempt you. We must take it to the great lich at once.”",
+            "“Wait. Someone's nearby.” Tiara deftly concealed the ‘eye.’ “Looks like a new monk. See? He hasn't even learned to use the ‘Mind's Eye’ properly yet.”",
+            "Derion looked toward the corner. A young monk had both hands against the nearby wall, helplessly feeling his way along it. Derion extended a hand toward him—",
+            "“There's no need, is there?” Tiara gently pressed Derion's hand down. “He's so far away. He can't see, and he can't hear what we're saying clearly either.”",
+            "“I'm sorry, senior sister.” Derion did not turn back. “Tar'Mo told us we must leave no room for error. This is all for the great lich.”",
+            "A beam of light shone before the young monk's eyes.",
+            "But before he died, he saw nothing at all."
+          ]
+        },
+        {
+          "paragraphs": [
+            "The storeroom door opened. Ron opened his eyes. Tiara's trembling figure came into view.",
+            "“Have you found the eye?” Ron watched Tiara push another elder inside. “Is he your accomplice?”",
+            "“O great lich!” Derion fell to his knees and drew from his robes the final relic Ron had awaited for so long. Carefully, he held the eye out before Ron.",
+            "“Very good. You may leave.” With his lich hand, Ron gently picked up the eyeball. Its green pupil still darted about.",
+            "Tiara patted Derion's shoulder. The two bowed to Ron and headed toward the storeroom door. Just before leaving, Tiara glimpsed a terrifying pair of eyes in the darkness.",
+            "“My lord lich, that is—”",
+            "“So you saw it?” Ron said coldly.",
+            "In an instant, a figure leaped out and pinned the trembling Tiara down.",
+            "“Now that you've seen it, I can't let you live.” Ron looked at Derion, whose legs were giving way. “You've outlived your usefulness anyway. I intended to dispose of you all along. It was only a matter of when.”",
+            "Screams and the scriptures of Laxthos were the last sounds the two elders heard in life. Ron's two fingers were the last sight they saw.",
+            "Until they opened their eyes again.",
+            "As Ron gazed at the final relic, a faint itch stirred in his eye socket. Only one step remained before he became a complete lich."
+          ]
+        }
+      ]
+    },
+    "lock": 1
   }
 }

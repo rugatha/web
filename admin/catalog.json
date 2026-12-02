@@ -237,7 +237,7 @@
         {
           "id": "plus-c08",
           "title": "名為家的地方",
-          "chapters": 4,
+          "chapters": 6,
           "chapterList": [
             {
               "id": "plus-c08-chpt01",
@@ -258,6 +258,16 @@
               "id": "plus-c08-chpt04",
               "title": "第四章：閉門儀式",
               "url": "/campaigns/pages/rugatha-plus/plus-c08/chpt04.html"
+            },
+            {
+              "id": "plus-c08-chpt05",
+              "title": "第五章：心眼",
+              "url": "/campaigns/pages/rugatha-plus/plus-c08/chpt05.html"
+            },
+            {
+              "id": "plus-c08-chpt06",
+              "title": "第六章：巫妖之眼",
+              "url": "/campaigns/pages/rugatha-plus/plus-c08/chpt06.html"
             }
           ],
           "url": "/campaigns/pages/rugatha-plus/plus-c08/"
@@ -640,6 +650,19 @@
             }
           ],
           "url": "/campaigns/pages/rugatha-wilds/wilds-c05/"
+        },
+        {
+          "id": "wilds-c06",
+          "title": "柳絮因風起",
+          "chapters": 1,
+          "chapterList": [
+            {
+              "id": "wilds-c06-chpt01",
+              "title": "第一章：當自己家就好",
+              "url": "/campaigns/pages/rugatha-wilds/wilds-c06/chpt01.html"
+            }
+          ],
+          "url": "/campaigns/pages/rugatha-wilds/wilds-c06/"
         }
       ]
     },
