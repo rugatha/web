@@ -66,7 +66,7 @@ export function renderNotification(info, source, template) {
       row('地點', escape(config.location) + (config.locationNote ? `<br>${muted(config.locationNote)}` : '')),
       row('費用', `每人 NT$ ${escape(config.fee.toLocaleString('en-US', { maximumFractionDigits: 20 }))}`),
       row('人數', `${config.minPlayers}–${config.maxPlayers} 人，名額以報名頁為準`),
-      row('角色創建', config.characterCreation === true ? '包含角色創建教學' : config.characterCreation === false ? '不包含角色創建教學' : '請參閱報名頁說明'),
+      row('角色創建', config.characterCreation === true ? '包含角色創建教學' : config.characterCreation === false ? '不包含創角教學，使用預設角色卡' : '請參閱報名頁說明'),
       row('報名截止', `${escape(config.deadline.slice(0, 10).replaceAll('-', '/'))}　23:59（台灣時間）<br>${muted('額滿將提前停止受理')}`, true),
     ];
     values = {

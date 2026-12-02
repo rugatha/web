@@ -99,7 +99,7 @@ const details = [
   ['冒險地點', [config.location || '待公告', config.locationNote].filter(Boolean).join(' · ')],
   ['玩家人數', positiveInt(config.minPlayers) && positiveInt(config.maxPlayers) ? `${config.minPlayers}–${config.maxPlayers} 人` : '待公告'],
   ['活動費用', `NT$ ${config.fee}／人（團務費＋場地費）`],
-  ['創角教學', config.characterCreation === null ? '待公告' : config.characterCreation ? '包含創角教學' : '不包含創角教學'],
+  ['創角教學', config.characterCreation === null ? '待公告' : config.characterCreation ? '包含創角教學' : '不包含創角教學，使用預設角色卡'],
   ['報名截止', validDate(config.deadline) ? `${formatDate(config.deadline)}，或額滿為止` : '待公告，或額滿為止'],
 ];
 details.forEach(([key, value]) => addDetail($('event-details'), key, value));

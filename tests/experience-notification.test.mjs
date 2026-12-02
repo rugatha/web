@@ -27,7 +27,7 @@ test('changing the JSON updates all event fields, cross-day dates, campaign, ban
   const html = renderNotification(changed, source, template);
   const banners = JSON.parse(readFileSync('docs/image-migration/campaign-current.json', 'utf8'));
   const banner = banners.images.find(image => image.source === 'campaigns/campaign-banners/exp-e02.png').variants.reading.url;
-  for (const value of ['2027 年 1 月', '2027/01/09', '19:00', '2027/01/10', '01:30', '2027/01/08', '23:59', '新的 DM', '新竹', '新場地', 'NT$ 1,250.5', '2–6 人', '不包含角色創建教學', 'experience_2027-01-dragon', banner, '陣陣龍鳴不時從洞穴傳出', 'Echoes of the Dragon’s Roar']) assert.ok(html.includes(value), value);
+  for (const value of ['2027 年 1 月', '2027/01/09', '19:00', '2027/01/10', '01:30', '2027/01/08', '23:59', '新的 DM', '新竹', '新場地', 'NT$ 1,250.5', '2–6 人', '不包含創角教學，使用預設角色卡', 'experience_2027-01-dragon', banner, '陣陣龍鳴不時從洞穴傳出', 'Echoes of the Dragon’s Roar']) assert.ok(html.includes(value), value);
   assert.doesNotMatch(html, /洛林精神|exp-e03\.jpeg|2026-11-lorin/);
 });
 
