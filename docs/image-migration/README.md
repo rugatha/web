@@ -1,6 +1,6 @@
 # 公開圖片遷移紀錄
 
-2026-12-03 更新：《尋找亞伊爾》海報已產生並發布縮圖與閱讀版，私人原稿亦已備份；checksum、公開匿名下載、CORS、immutable 快取及原稿匿名拒絕驗證通過。清單見 [體驗團海報 manifest](experience-yair-2026-12-03.json)。體驗團介紹、報名頁、首頁行事曆及分享圖片引用已在本機更新，尚未部署網站；使用者提供的 `assets/TheSearchForYair.jpg` 保留在本機，未加入版本控制。
+2026-12-03 更新：《尋找亞伊爾》海報已產生並發布縮圖與閱讀版，私人原稿亦已備份；checksum、公開匿名下載、CORS、immutable 快取及原稿匿名拒絕驗證通過。清單見 [體驗團海報 manifest](experience-yair-2026-12-03.json)。體驗團介紹、報名頁、首頁行事曆及分享圖片引用已在本機更新，尚未部署網站；已重新讀回驗證全部三個雲端物件後，移除地端 `assets/TheSearchForYair.jpg`；網站執行檔已無地端引用，並同步加入 Git 忽略與部署打包排除規則。
 
 2026-11-29：Wilds c06 第一章章節圖已發布 480px 縮圖與 1600px 閱讀版至新 hash 路徑，匿名下載、checksum、Content-Type、快取標頭與 CORS 驗證通過。完整 JPG 原圖已私人備份並核對 generation；本機原圖副本已清理。章節正文、主圖與社群預覽使用閱讀版，章節列表使用縮圖；Story Arc 維持原本封面。現用清單見 `campaign-current.json`，單張紀錄見 `wilds-c06-chpt01.json`。網站來源已更新，正式頁面仍由 GitHub Pages 工作流程發布。
 

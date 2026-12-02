@@ -10,7 +10,7 @@
   "maxPlayers": 5,
   "fee": 500,
   "deadline": "2027-01-09",
-  "characterCreation": true,
+  "characterCreation": false,
   "startDate": "2027-01-16",
   "startTime": "12:00",
   "endDate": "2027-01-16",

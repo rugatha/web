@@ -26,6 +26,8 @@ for (const file of new Set(files)) {
   const parts = file.split('/');
   const allowed = parts.length === 1 ? publicRootFiles.has(file) : publicDirectories.has(parts[0]);
   if (!allowed || parts.some(part => part.startsWith('.') || ['tests', '__tests__', '__pycache__'].includes(part))) continue;
+  // The Yair original is archived in Storage; exclude it even if tracked again.
+  if (file === 'assets/TheSearchForYair.jpg') continue;
   if (file.startsWith('shared/scripts/') || /(?:\.(?:test|spec)\.[cm]?js|\.(?:md|py|pyc|log))$/i.test(file)) continue;
   // git ls-files also includes tracked paths removed in an uncommitted cleanup.
   if (!existsSync(resolve(root, file))) continue;

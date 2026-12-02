@@ -394,3 +394,6 @@ test-results/
 # Deity originals archived in docs/image-migration/deity-art-2026-11-16.json.
 /deities/images/spider-religion-v2.png
 /deities/images/king-knicol-v3.png
+
+# Yair poster original is archived in docs/image-migration/experience-yair-2026-12-03.json.
+/assets/TheSearchForYair.jpg
