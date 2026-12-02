@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "batch": "all",
+  "bucket": "rugatha-87e15.firebasestorage.app",
+  "encoder": "1.6.0\nlibsharpyuv: 0.4.2",
+  "variants": {
+    "thumb": {
+      "maxEdge": 480,
+      "quality": 82
+    },
+    "reading": {
+      "maxEdge": 1600,
+      "quality": 85
+    }
+  },
+  "images": [
+    {
+      "source": "assets/TheSearchForYair.jpg",
+      "id": "exp-e04",
+      "category": "arcs",
+      "entityIds": [
+        "TheSearchForYair"
+      ],
+      "original": {
+        "bytes": 194572,
+        "sha256": "65971a45f10af353409a0eda9b5ee621311de9d343499f576ae300c347d1f613",
+        "width": 1754,
+        "height": 2480,
+        "archive": {
+          "object": "image-originals/arcs/exp/e04/original-65971a45.jpg",
+          "generation": "1796232208305993",
+          "sha256": "65971a45f10af353409a0eda9b5ee621311de9d343499f576ae300c347d1f613",
+          "bytes": 194572,
+          "contentType": "image/jpeg",
+          "cacheControl": "private, no-store",
+          "storageClass": "STANDARD",
+          "anonymousStatus": 403
+        }
+      },
+      "variants": {
+        "thumb": {
+          "object": "public-images/arcs/exp/e04/thumb-7781274b.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Fexp%2Fe04%2Fthumb-7781274b.webp?alt=media",
+          "sha256": "7781274b25a5870bc0e1ba9e501814aa3ba6af327cad81499aa5b257cb55d55f",
+          "bytes": 7174,
+          "width": 339,
+          "height": 480,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "reading": {
+          "object": "public-images/arcs/exp/e04/reading-0a7d679b.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Fexp%2Fe04%2Freading-0a7d679b.webp?alt=media",
+          "sha256": "0a7d679b19cb4728646b37973a3d18b6194132efa9800feffe5ca9dc28916d2c",
+          "bytes": 34442,
+          "width": 1132,
+          "height": 1600,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
+    }
+  ],
+  "publication": {
+    "verifiedAt": "2026-12-02T17:24:04.798Z",
+    "publicImages": 2,
+    "privateOriginals": 1,
+    "checks": [
+      "admin read-back checksum",
+      "anonymous public checksum",
+      "CORS",
+      "immutable cache headers",
+      "private original anonymous denial"
+    ]
+  }
+}

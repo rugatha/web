@@ -1,10 +1,10 @@
 [
   {
     "title": {
-      "zh": "12月體驗團 《洛林精神》報名",
-      "en": "\"The Spirit of Lorin\" Registration"
+      "zh": "1月體驗團 《尋找亞伊爾》報名",
+      "en": "\"The Search for Yair\" Registration"
     },
-    "date": "2026-12-01",
+    "date": "2027-01-09",
     "category": {
       "zh": "體驗團",
       "en": "Beginner-Friendly\nOne-Shot"
@@ -20,20 +20,20 @@
   },
   {
     "title": {
-      "zh": "12月體驗團 《洛林精神》",
-      "en": "December One-Shot \"The Spirit of Lorin\""
+      "zh": "1月體驗團 《尋找亞伊爾》",
+      "en": "January One-Shot \"The Search for Yair\""
     },
-    "date": "2026-12-05",
+    "date": "2027-01-16",
     "category": {
       "zh": "體驗團",
       "en": "Beginner-Friendly\nOne-Shot"
     },
     "link": "/experience/index.html",
     "note": {
-      "zh": "報名截止 2026/12/01 23:59 (GMT+8)",
-      "en": "Registration closes on December 1st, 2026, at 11:59 PM (GMT+8)"
+      "zh": "報名截止 2027/1/9 23:59 (GMT+8)",
+      "en": "Registration closes on January 9th, 2027, at 11:59 PM (GMT+8)"
     },
-    "image": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Fexp%2Fe03%2Freading-bdf253cf.webp?alt=media",
+    "image": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Fexp%2Fe04%2Freading-0a7d679b.webp?alt=media",
     "isTransparent": false,
     "deadline": false
   },
@@ -42,7 +42,7 @@
       "zh": "Rugatha Wilds S23",
       "en": "Rugatha Wilds S23"
     },
-    "date": "2027-01-??",
+    "date": "2027-01-09",
     "category": {
       "zh": "長團",
       "en": "Campaign"

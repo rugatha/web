@@ -1,5 +1,7 @@
 # 公開圖片遷移紀錄
 
+2026-12-03 更新：《尋找亞伊爾》海報已產生並發布縮圖與閱讀版，私人原稿亦已備份；checksum、公開匿名下載、CORS、immutable 快取及原稿匿名拒絕驗證通過。清單見 [體驗團海報 manifest](experience-yair-2026-12-03.json)。體驗團介紹、報名頁、首頁行事曆及分享圖片引用已在本機更新，尚未部署網站；使用者提供的 `assets/TheSearchForYair.jpg` 保留在本機，未加入版本控制。
+
 2026-11-29：Wilds c06 第一章章節圖已發布 480px 縮圖與 1600px 閱讀版至新 hash 路徑，匿名下載、checksum、Content-Type、快取標頭與 CORS 驗證通過。完整 JPG 原圖已私人備份並核對 generation；本機原圖副本已清理。章節正文、主圖與社群預覽使用閱讀版，章節列表使用縮圖；Story Arc 維持原本封面。現用清單見 `campaign-current.json`，單張紀錄見 `wilds-c06-chpt01.json`。網站來源已更新，正式頁面仍由 GitHub Pages 工作流程發布。
 
 2026-11-25：新增並依作者要求修改 Plus c08 第五章章節圖：六位不同造型的長老（含第四章的 Tiara）、外貌多元的僧人、對應席位的叉子，以及更寬廣的木構寺院；再校正全體僧人的視線與住持／長老的人物比例，並移除長老席兩側共四位額外僧人。480px 縮圖與 1600px 閱讀版已發布至新 hash 路徑，並通過匿名下載、checksum、快取標頭與 CORS 驗證；完整原圖已私人備份並核對 generation。現用清單見 `campaign-current.json`，單張紀錄見 `plus-c08-chpt05-final.json`。網站引用已更新；正式發布透過 GitHub Pages 工作流程進行。

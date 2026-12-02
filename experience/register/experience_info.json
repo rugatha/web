@@ -1,18 +1,18 @@
 {
   "active": "y",
-  "eventId": "2026-12-lorin",
-  "scriptName": "洛林精神",
-  "scriptEnglishName": "The Spirit of Lorin",
+  "eventId": "2027-1-yair",
+  "scriptName": "尋找亞伊爾",
+  "scriptEnglishName": "The Search for Yair",
   "dm": "威辰",
-  "location": "台北公館",
+  "location": "台北東門",
   "locationNote": "報名成功後，將另行告知",
   "minPlayers": 4,
   "maxPlayers": 5,
   "fee": 500,
-  "deadline": "2026-12-01",
+  "deadline": "2027-01-09",
   "characterCreation": true,
-  "startDate": "2026-12-05",
-  "startTime": "13:00",
-  "endDate": "2026-12-05",
-  "endTime": "17:30"
+  "startDate": "2027-01-16",
+  "startTime": "12:00",
+  "endDate": "2027-01-16",
+  "endTime": "16:30"
 }
