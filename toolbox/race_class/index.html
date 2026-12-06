@@ -236,7 +236,6 @@
       height: 48px;
       display: block;
       object-fit: contain;
-      filter: brightness(0.68);
     }
 
     .option-copy {
@@ -322,7 +321,6 @@
       height: 28px;
       display: block;
       object-fit: contain;
-      filter: brightness(0.68);
     }
 
     .subrace-name {
@@ -711,6 +709,48 @@
     let dataLoadError = null;
 
     const normalizeLanguage = (language) => language === "en" ? "en" : "zh";
+    const emblemStorageUrl = "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/";
+    const emblemObjects = {
+      "class-barbarian": "class-barbarian-3e58abb54c/image-84a2d3ac.png",
+      "class-bard": "class-bard-827bf68daa/image-9d6f2536.png",
+      "class-cleric": "class-cleric-cfa2e282f5/image-fb000341.png",
+      "class-druid": "class-druid-a7cc3a92ed/image-d56e3bcf.png",
+      "class-fighter": "class-fighter-faf444205d/image-49c261c9.png",
+      "class-monk": "class-monk-39d6fc3746/image-54e4f789.png",
+      "class-paladin": "class-paladin-e63f1a6bd1/image-1cf29535.png",
+      "class-ranger": "class-ranger-d19e035b5f/image-789bbf07.png",
+      "class-rogue": "class-rogue-5f9d8b96eb/image-442f8ab5.png",
+      "class-sorcerer": "class-sorcerer-d9a1b65a78/image-8caad71b.png",
+      "class-warlock": "class-warlock-eada35ad3c/image-a2e96d0d.png",
+      "class-wizard": "class-wizard-f5fd6892de/image-af627d6d.png",
+      "race-dragonborn": "race-dragonborn-f1a26824a4/image-a0731fb7.png",
+      "race-dwarf": "race-dwarf-ffc4756bb0/image-76648c06.png",
+      "race-elf": "race-elf-b008a0c3e2/image-e8de0924.png",
+      "race-gnome": "race-gnome-7982bcf973/image-d64d4e57.png",
+      "race-half-elf": "race-half-elf-d6a9822e02/image-38a11c59.png",
+      "race-half-orc": "race-half-orc-b8a342f909/image-6f2f5a7f.png",
+      "race-halfling": "race-halfling-566c9c43da/image-bb742d6e.png",
+      "race-human": "race-human-ce351b66d5/image-7bccb687.png",
+      "race-tiefling": "race-tiefling-a9c4d464e0/image-99a436d9.png",
+      "subrace-drow": "subrace-drow-0b8e2385e0/image-8e2f81d8.png",
+      "subrace-forest-gnome": "subrace-forest-gnome-7e52b80960/image-776d6718.png",
+      "subrace-high-elf": "subrace-high-elf-45954c457d/image-b7c8eec4.png",
+      "subrace-hill-dwarf": "subrace-hill-dwarf-76be64779d/image-b4ee85a3.png",
+      "subrace-lightfoot": "subrace-lightfoot-5d8feacbf9/image-a5173f86.png",
+      "subrace-mountain-dwarf": "subrace-mountain-dwarf-137075591b/image-f9bf21d1.png",
+      "subrace-rock-gnome": "subrace-rock-gnome-4d6687fd41/image-997371ef.png",
+      "subrace-stout": "subrace-stout-dc51910b82/image-ea7d17a7.png",
+      "subrace-variant-human": "subrace-variant-human-7170e8f24a/image-683a082a.png",
+      "subrace-wood-elf": "subrace-wood-elf-a6ff7bf844/image-ea0063fd.png",
+    };
+
+    const emblemSrc = (kind, id) => {
+      const object = emblemObjects[`${kind}-${id}`];
+      return object
+        ? `${emblemStorageUrl}${encodeURIComponent("public-images/site/race-class/" + object)}?alt=media`
+        : "../../assets/logo/rugatha-icon-192.png";
+    };
+
     const escapeHTML = (value) => String(value)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -1153,7 +1193,7 @@
         card.setAttribute("aria-disabled", String(!isAuthenticated));
         card.innerHTML = `
           <span class="option-mark" aria-hidden="true">
-            <img src="../../assets/logo/D&D_logo.png" alt="">
+            <img src="${emblemSrc(mode, item.id)}" alt="">
           </span>
           <span class="option-copy">
             <span class="option-name">${escapeHTML(label)}</span>
@@ -1208,7 +1248,7 @@
             if (!subraceDetailsNote.isEmpty) subraceCard.setAttribute("aria-controls", subraceDetailsId);
             subraceCard.innerHTML = `
               <span class="subrace-mark" aria-hidden="true">
-                <img src="../../assets/logo/D&D_logo.png" alt="">
+                <img src="${emblemSrc("subrace", subrace.id)}" alt="">
               </span>
               <span class="subrace-name">${escapeHTML(subraceLabel)}</span>
               <span class="note-box${subraceNote.isEmpty ? " is-empty" : ""}">${escapeHTML(subraceNote.text)}</span>

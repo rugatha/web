@@ -81,6 +81,16 @@ test('full-resolution site images retain bounded offline caching and validate th
   assert.equal([...wrongType.stores.values()][0].size, 0);
 });
 
+test('race and class emblems remain available offline after moving to Storage', async () => {
+  const emblem = `${base}${encodeURIComponent('public-images/site/race-class/race-halfling-0123456789/image-1234abcd.png')}?alt=media`;
+  const w = worker({ contentType: 'image/png' });
+  assert.equal((await w.fetch(emblem)).ok, true);
+  w.offline(true);
+  assert.equal((await w.fetch(emblem)).ok, true);
+  assert.equal(w.calls, 1);
+  assert.equal(await w.fetch(emblem + '&token=secret'), undefined);
+});
+
 test('public images are cache-first and available offline; private or token URLs bypass cache', async () => {
   const w = worker();
   assert.equal((await w.fetch(url(1))).ok, true);

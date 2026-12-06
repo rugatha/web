@@ -1,0 +1,734 @@
+{
+  "schemaVersion": 1,
+  "batch": "race-class-emblems-2026-12-06",
+  "bucket": "rugatha-87e15.firebasestorage.app",
+  "policy": "Preserve original dimensions, formats and exact bytes; no resizing or lossy recompression.",
+  "images": [
+    {
+      "source": "toolbox/race_class/assets/class-barbarian.png",
+      "collection": "race-class",
+      "id": "class-barbarian-3e58abb54c",
+      "bytes": 9901,
+      "sha256": "84a2d3acbeddba3989311e0b3519f89381161efe3d8fb1039d05d1e914214851",
+      "public": {
+        "object": "public-images/site/race-class/class-barbarian-3e58abb54c/image-84a2d3ac.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-barbarian-3e58abb54c%2Fimage-84a2d3ac.png?alt=media",
+        "generation": "1796554621689814"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-barbarian-3e58abb54c/original-84a2d3ac.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554617961934"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-bard.png",
+      "collection": "race-class",
+      "id": "class-bard-827bf68daa",
+      "bytes": 11425,
+      "sha256": "9d6f25366ba237b35063989c1f556865273918c029adb0d0a956198c5c9aed43",
+      "public": {
+        "object": "public-images/site/race-class/class-bard-827bf68daa/image-9d6f2536.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-bard-827bf68daa%2Fimage-9d6f2536.png?alt=media",
+        "generation": "1796554621576004"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-bard-827bf68daa/original-9d6f2536.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554617756076"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-cleric.png",
+      "collection": "race-class",
+      "id": "class-cleric-cfa2e282f5",
+      "bytes": 9307,
+      "sha256": "fb00034130aa63165861ade7505f84d20f1ec05633c7a6d287d8e6b804cc4d73",
+      "public": {
+        "object": "public-images/site/race-class/class-cleric-cfa2e282f5/image-fb000341.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-cleric-cfa2e282f5%2Fimage-fb000341.png?alt=media",
+        "generation": "1796554622576031"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-cleric-cfa2e282f5/original-fb000341.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554618627132"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-druid.png",
+      "collection": "race-class",
+      "id": "class-druid-a7cc3a92ed",
+      "bytes": 10821,
+      "sha256": "d56e3bcf8a85ab7f4bfe309f3068b0edf11566f6c9522c211cd2e571d09609b7",
+      "public": {
+        "object": "public-images/site/race-class/class-druid-a7cc3a92ed/image-d56e3bcf.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-druid-a7cc3a92ed%2Fimage-d56e3bcf.png?alt=media",
+        "generation": "1796554622396704"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-druid-a7cc3a92ed/original-d56e3bcf.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554618563318"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-fighter.png",
+      "collection": "race-class",
+      "id": "class-fighter-faf444205d",
+      "bytes": 10493,
+      "sha256": "49c261c9cca9d8056c149df63fdd2947299708203d524f541db0df0bb5727259",
+      "public": {
+        "object": "public-images/site/race-class/class-fighter-faf444205d/image-49c261c9.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-fighter-faf444205d%2Fimage-49c261c9.png?alt=media",
+        "generation": "1796554629150948"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-fighter-faf444205d/original-49c261c9.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554626325428"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-monk.png",
+      "collection": "race-class",
+      "id": "class-monk-39d6fc3746",
+      "bytes": 10755,
+      "sha256": "54e4f789b76ee4367f9fb9d3e6f25e738f259c31e614bb8c2e3e960626a07b60",
+      "public": {
+        "object": "public-images/site/race-class/class-monk-39d6fc3746/image-54e4f789.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-monk-39d6fc3746%2Fimage-54e4f789.png?alt=media",
+        "generation": "1796554630241670"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-monk-39d6fc3746/original-54e4f789.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554627082116"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-paladin.png",
+      "collection": "race-class",
+      "id": "class-paladin-e63f1a6bd1",
+      "bytes": 10237,
+      "sha256": "1cf295352db7b4c63162f5e8d2e37dc61ed3d57ce75472f43fa578122915196b",
+      "public": {
+        "object": "public-images/site/race-class/class-paladin-e63f1a6bd1/image-1cf29535.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-paladin-e63f1a6bd1%2Fimage-1cf29535.png?alt=media",
+        "generation": "1796554630223607"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-paladin-e63f1a6bd1/original-1cf29535.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554626625816"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-ranger.png",
+      "collection": "race-class",
+      "id": "class-ranger-d19e035b5f",
+      "bytes": 10349,
+      "sha256": "789bbf0757bff9f1ca691866f8102975ddbd8a11e9ed018a38ed7c621fad1887",
+      "public": {
+        "object": "public-images/site/race-class/class-ranger-d19e035b5f/image-789bbf07.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-ranger-d19e035b5f%2Fimage-789bbf07.png?alt=media",
+        "generation": "1796554630443848"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-ranger-d19e035b5f/original-789bbf07.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554627173418"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-rogue.png",
+      "collection": "race-class",
+      "id": "class-rogue-5f9d8b96eb",
+      "bytes": 10303,
+      "sha256": "442f8ab583bf51ee00090149eca81188c10abb80cefb2abf1277d431f1726d90",
+      "public": {
+        "object": "public-images/site/race-class/class-rogue-5f9d8b96eb/image-442f8ab5.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-rogue-5f9d8b96eb%2Fimage-442f8ab5.png?alt=media",
+        "generation": "1796554632616190"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-rogue-5f9d8b96eb/original-442f8ab5.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554631133905"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-sorcerer.png",
+      "collection": "race-class",
+      "id": "class-sorcerer-d9a1b65a78",
+      "bytes": 10534,
+      "sha256": "8caad71b890115b5d257077d80c44804e57058624d506ea6111d3e258c9b8f68",
+      "public": {
+        "object": "public-images/site/race-class/class-sorcerer-d9a1b65a78/image-8caad71b.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-sorcerer-d9a1b65a78%2Fimage-8caad71b.png?alt=media",
+        "generation": "1796554633132088"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-sorcerer-d9a1b65a78/original-8caad71b.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554631919136"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-warlock.png",
+      "collection": "race-class",
+      "id": "class-warlock-eada35ad3c",
+      "bytes": 10873,
+      "sha256": "a2e96d0d4ce009d82f9b82961ad64d878e07fd1efcbca65e550c1cc888dedfc2",
+      "public": {
+        "object": "public-images/site/race-class/class-warlock-eada35ad3c/image-a2e96d0d.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-warlock-eada35ad3c%2Fimage-a2e96d0d.png?alt=media",
+        "generation": "1796554635908778"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-warlock-eada35ad3c/original-a2e96d0d.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554632907661"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/class-wizard.png",
+      "collection": "race-class",
+      "id": "class-wizard-f5fd6892de",
+      "bytes": 11003,
+      "sha256": "af627d6dad0755bf30974f7e179159673736cdd0abbc0344619f22c1d153a3eb",
+      "public": {
+        "object": "public-images/site/race-class/class-wizard-f5fd6892de/image-af627d6d.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fclass-wizard-f5fd6892de%2Fimage-af627d6d.png?alt=media",
+        "generation": "1796554636948876"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/class-wizard-f5fd6892de/original-af627d6d.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554633149930"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-dragonborn.png",
+      "collection": "race-class",
+      "id": "race-dragonborn-f1a26824a4",
+      "bytes": 10310,
+      "sha256": "a0731fb7271a250a6fd1daf93252ab11793b3260906f8814be4cd899512f5525",
+      "public": {
+        "object": "public-images/site/race-class/race-dragonborn-f1a26824a4/image-a0731fb7.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-dragonborn-f1a26824a4%2Fimage-a0731fb7.png?alt=media",
+        "generation": "1796554637875539"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-dragonborn-f1a26824a4/original-a0731fb7.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554635012224"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-dwarf.png",
+      "collection": "race-class",
+      "id": "race-dwarf-ffc4756bb0",
+      "bytes": 10559,
+      "sha256": "76648c06792eae5ddf62e0096afd60092f125a9fc0962d104155204eaeae3e5a",
+      "public": {
+        "object": "public-images/site/race-class/race-dwarf-ffc4756bb0/image-76648c06.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-dwarf-ffc4756bb0%2Fimage-76648c06.png?alt=media",
+        "generation": "1796554639718646"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-dwarf-ffc4756bb0/original-76648c06.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554636866372"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-elf.png",
+      "collection": "race-class",
+      "id": "race-elf-b008a0c3e2",
+      "bytes": 11376,
+      "sha256": "e8de0924ef987968f69e24e16cc6c33c7d2e1fd7b9acff6f785a4a938875a804",
+      "public": {
+        "object": "public-images/site/race-class/race-elf-b008a0c3e2/image-e8de0924.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-elf-b008a0c3e2%2Fimage-e8de0924.png?alt=media",
+        "generation": "1796554642721042"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-elf-b008a0c3e2/original-e8de0924.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554639294914"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-gnome.png",
+      "collection": "race-class",
+      "id": "race-gnome-7982bcf973",
+      "bytes": 10833,
+      "sha256": "d64d4e57097d3bc2e2df4264ee4110ebbc4c758fb2396a48b2930abc57e32a4f",
+      "public": {
+        "object": "public-images/site/race-class/race-gnome-7982bcf973/image-d64d4e57.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-gnome-7982bcf973%2Fimage-d64d4e57.png?alt=media",
+        "generation": "1796554644057596"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-gnome-7982bcf973/original-d64d4e57.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554641162003"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-half-elf.png",
+      "collection": "race-class",
+      "id": "race-half-elf-d6a9822e02",
+      "bytes": 10634,
+      "sha256": "38a11c5946241bc9d7b9e060267a6a684cd6d6988d3eb497990ca6e1be8048ed",
+      "public": {
+        "object": "public-images/site/race-class/race-half-elf-d6a9822e02/image-38a11c59.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-half-elf-d6a9822e02%2Fimage-38a11c59.png?alt=media",
+        "generation": "1796554645040615"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-half-elf-d6a9822e02/original-38a11c59.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554641370031"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-half-orc.png",
+      "collection": "race-class",
+      "id": "race-half-orc-b8a342f909",
+      "bytes": 11032,
+      "sha256": "6f2f5a7ffe2698dc9a539a6085c31aa1cd4e56d5e5e01e341f19dedb25787962",
+      "public": {
+        "object": "public-images/site/race-class/race-half-orc-b8a342f909/image-6f2f5a7f.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-half-orc-b8a342f909%2Fimage-6f2f5a7f.png?alt=media",
+        "generation": "1796554647163465"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-half-orc-b8a342f909/original-6f2f5a7f.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554643777924"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-halfling.png",
+      "collection": "race-class",
+      "id": "race-halfling-566c9c43da",
+      "bytes": 11412,
+      "sha256": "bb742d6ef5815477302939bf48b675e9e0de3668d2b019d21aaa9116860d6d1e",
+      "public": {
+        "object": "public-images/site/race-class/race-halfling-566c9c43da/image-bb742d6e.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-halfling-566c9c43da%2Fimage-bb742d6e.png?alt=media",
+        "generation": "1796554649078482"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-halfling-566c9c43da/original-bb742d6e.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554646100488"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-human.png",
+      "collection": "race-class",
+      "id": "race-human-ce351b66d5",
+      "bytes": 9971,
+      "sha256": "7bccb6875b4e1b34899173f17318b328c019c8103ffdae75e6cb0f9893a888fe",
+      "public": {
+        "object": "public-images/site/race-class/race-human-ce351b66d5/image-7bccb687.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-human-ce351b66d5%2Fimage-7bccb687.png?alt=media",
+        "generation": "1796554651115297"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-human-ce351b66d5/original-7bccb687.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554648251597"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/race-tiefling.png",
+      "collection": "race-class",
+      "id": "race-tiefling-a9c4d464e0",
+      "bytes": 10862,
+      "sha256": "99a436d96930a1b630aeb68b32dc3b033952eccb6ae9e669044a6e65b1c8819a",
+      "public": {
+        "object": "public-images/site/race-class/race-tiefling-a9c4d464e0/image-99a436d9.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Frace-tiefling-a9c4d464e0%2Fimage-99a436d9.png?alt=media",
+        "generation": "1796554651357196"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/race-tiefling-a9c4d464e0/original-99a436d9.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554648599701"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-drow.png",
+      "collection": "race-class",
+      "id": "subrace-drow-0b8e2385e0",
+      "bytes": 10311,
+      "sha256": "8e2f81d81b05ceadf59b12931ba3c0389cacd345cedfd6014dddc0caa0c18e96",
+      "public": {
+        "object": "public-images/site/race-class/subrace-drow-0b8e2385e0/image-8e2f81d8.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-drow-0b8e2385e0%2Fimage-8e2f81d8.png?alt=media",
+        "generation": "1796554651895400"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-drow-0b8e2385e0/original-8e2f81d8.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554650222496"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-forest-gnome.png",
+      "collection": "race-class",
+      "id": "subrace-forest-gnome-7e52b80960",
+      "bytes": 9411,
+      "sha256": "776d6718ad43b5657b7891fda58216a0fc92d214ed9391aecf9afb897f9d3ef9",
+      "public": {
+        "object": "public-images/site/race-class/subrace-forest-gnome-7e52b80960/image-776d6718.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-forest-gnome-7e52b80960%2Fimage-776d6718.png?alt=media",
+        "generation": "1796554653227951"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-forest-gnome-7e52b80960/original-776d6718.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554651828953"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-high-elf.png",
+      "collection": "race-class",
+      "id": "subrace-high-elf-45954c457d",
+      "bytes": 10113,
+      "sha256": "b7c8eec4d2389112a5ab2f0fac2ae458e0ce00b19475736a024985ef9066bfbb",
+      "public": {
+        "object": "public-images/site/race-class/subrace-high-elf-45954c457d/image-b7c8eec4.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-high-elf-45954c457d%2Fimage-b7c8eec4.png?alt=media",
+        "generation": "1796554654687209"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-high-elf-45954c457d/original-b7c8eec4.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554653001324"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-hill-dwarf.png",
+      "collection": "race-class",
+      "id": "subrace-hill-dwarf-76be64779d",
+      "bytes": 9753,
+      "sha256": "b4ee85a3f7ce440bd1e942309dc32278c9238b97dee070486f3d97911d4a973c",
+      "public": {
+        "object": "public-images/site/race-class/subrace-hill-dwarf-76be64779d/image-b4ee85a3.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-hill-dwarf-76be64779d%2Fimage-b4ee85a3.png?alt=media",
+        "generation": "1796554656730149"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-hill-dwarf-76be64779d/original-b4ee85a3.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554653628379"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-lightfoot.png",
+      "collection": "race-class",
+      "id": "subrace-lightfoot-5d8feacbf9",
+      "bytes": 10296,
+      "sha256": "a5173f8645f3ee2b8c42ee2d61b5c8c1547a9378463f362bc5b88c7cd3aac62d",
+      "public": {
+        "object": "public-images/site/race-class/subrace-lightfoot-5d8feacbf9/image-a5173f86.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-lightfoot-5d8feacbf9%2Fimage-a5173f86.png?alt=media",
+        "generation": "1796554657215210"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-lightfoot-5d8feacbf9/original-a5173f86.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554653874427"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-mountain-dwarf.png",
+      "collection": "race-class",
+      "id": "subrace-mountain-dwarf-137075591b",
+      "bytes": 10049,
+      "sha256": "f9bf21d175630c41201cdde6fe75c26e50a6a7c832c5a3f2dc4a292b84067aaf",
+      "public": {
+        "object": "public-images/site/race-class/subrace-mountain-dwarf-137075591b/image-f9bf21d1.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-mountain-dwarf-137075591b%2Fimage-f9bf21d1.png?alt=media",
+        "generation": "1796554658774031"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-mountain-dwarf-137075591b/original-f9bf21d1.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554655803001"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-rock-gnome.png",
+      "collection": "race-class",
+      "id": "subrace-rock-gnome-4d6687fd41",
+      "bytes": 10723,
+      "sha256": "997371ef394998bda11358d717e5648ebe529f529d28e24269e886e049bd4875",
+      "public": {
+        "object": "public-images/site/race-class/subrace-rock-gnome-4d6687fd41/image-997371ef.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-rock-gnome-4d6687fd41%2Fimage-997371ef.png?alt=media",
+        "generation": "1796554661318892"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-rock-gnome-4d6687fd41/original-997371ef.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554657883693"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-stout.png",
+      "collection": "race-class",
+      "id": "subrace-stout-dc51910b82",
+      "bytes": 10382,
+      "sha256": "ea7d17a7a0f0b47024b010c57f151246968d3035ca23bfe937d60d4f6e7108d6",
+      "public": {
+        "object": "public-images/site/race-class/subrace-stout-dc51910b82/image-ea7d17a7.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-stout-dc51910b82%2Fimage-ea7d17a7.png?alt=media",
+        "generation": "1796554662648156"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-stout-dc51910b82/original-ea7d17a7.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554659790450"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-variant-human.png",
+      "collection": "race-class",
+      "id": "subrace-variant-human-7170e8f24a",
+      "bytes": 10223,
+      "sha256": "683a082a221617c2d003e91a1764532d1e566aaeae0d092fa4a9532c14d73173",
+      "public": {
+        "object": "public-images/site/race-class/subrace-variant-human-7170e8f24a/image-683a082a.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-variant-human-7170e8f24a%2Fimage-683a082a.png?alt=media",
+        "generation": "1796554662865604"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-variant-human-7170e8f24a/original-683a082a.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554660850003"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    },
+    {
+      "source": "toolbox/race_class/assets/subrace-wood-elf.png",
+      "collection": "race-class",
+      "id": "subrace-wood-elf-a6ff7bf844",
+      "bytes": 10925,
+      "sha256": "ea0063fd69c7b6acaca61c2c6a7727bd1d1a1dbe27fb57d731bfb74cb30dea43",
+      "public": {
+        "object": "public-images/site/race-class/subrace-wood-elf-a6ff7bf844/image-ea0063fd.png",
+        "contentType": "image/png",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fsite%2Frace-class%2Fsubrace-wood-elf-a6ff7bf844%2Fimage-ea0063fd.png?alt=media",
+        "generation": "1796554664069032"
+      },
+      "archive": {
+        "object": "image-originals/site/race-class/subrace-wood-elf-a6ff7bf844/original-ea0063fd.png",
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1796554662439384"
+      },
+      "width": 144,
+      "height": 144,
+      "format": "png"
+    }
+  ],
+  "publication": {
+    "verifiedAt": "2026-12-06T10:57:45.162Z",
+    "publicImages": 31,
+    "privateOriginals": 31,
+    "checks": [
+      "IAM read-back checksum",
+      "anonymous public checksum",
+      "CORS",
+      "immutable cache headers",
+      "private anonymous denial",
+      "no download tokens"
+    ]
+  }
+}

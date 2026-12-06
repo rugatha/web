@@ -12,7 +12,8 @@ export const collections = {
   'pc/pics_by_players/': 'pc-player-art', 'pc/assets/': 'pc-cards',
   'deities/images/': 'deities', 'emperors/gallery/': 'emperors',
   'about-us/assets/': 'about', 'map/assets/': 'maps',
-  'member/assets/': 'member', 'npc/npc_page/assets/': 'npc-backgrounds'
+  'member/assets/': 'member', 'npc/npc_page/assets/': 'npc-backgrounds',
+  'toolbox/race_class/assets/': 'race-class'
 };
 const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const json = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -76,7 +77,7 @@ export async function prepareSiteImages(scopePath, directory) {
     await mkdir(dirname(target), { recursive: true }); await copyFile(join(root, item.path), target);
     images.push(image);
   }
-  const manifest = { schemaVersion: 1, batch: 'remaining-site-images-2026-11-06', bucket: imageBucket, policy: 'Preserve original dimensions, formats and exact bytes; no resizing or lossy recompression.', images };
+  const manifest = { schemaVersion: 1, batch: scope.batch ?? 'remaining-site-images-2026-11-06', bucket: imageBucket, policy: 'Preserve original dimensions, formats and exact bytes; no resizing or lossy recompression.', images };
   await save(join(output, 'manifest.json'), manifest);
   return { images: images.length, bytes: images.reduce((sum, image) => sum + image.bytes, 0) };
 }

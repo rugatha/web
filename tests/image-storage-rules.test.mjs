@@ -16,7 +16,8 @@ const readable = [
   'public-images/locations/material-realm/mattington/city/tavern/reading-1234abcd.png',
   `public-images/experience/subscription-${hash}.png`,
   'public-images/site/pc-three-views/al-lon/image-1234abcd.png',
-  'public-images/site/member/journal/image-1234abcd.svg'
+  'public-images/site/member/journal/image-1234abcd.svg',
+  'public-images/site/race-class/race-halfling-0123456789/image-1234abcd.png'
 ];
 before(async () => {
   environment = await initializeTestEnvironment({ projectId: 'demo-rugatha-images', storage: { rules: readFileSync('config/firebase/storage.rules', 'utf8') } });

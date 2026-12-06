@@ -73,7 +73,7 @@ const SPELL_CATALOG_URLS = [
 const BANNER_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Flocations%2Fatlas-cover-firebase%2Freading-c565780a.png?alt=media";
 const isSiteImage = request => {
   try {
-    return /^\/v0\/b\/rugatha-87e15\.firebasestorage\.app\/o\/public-images\/site\/(pc-portraits|pc-three-views|pc-player-art|pc-cards|deities|emperors|about|maps|member|npc-backgrounds)\/[a-z0-9_-]+\/image-[a-f0-9]{8}\.(png|jpg|jpeg|webp|svg)$/.test(decodeURIComponent(new URL(request.url).pathname));
+    return /^\/v0\/b\/rugatha-87e15\.firebasestorage\.app\/o\/public-images\/site\/(pc-portraits|pc-three-views|pc-player-art|pc-cards|deities|emperors|about|maps|member|npc-backgrounds|race-class)\/[a-z0-9_-]+\/image-[a-f0-9]{8}\.(png|jpg|jpeg|webp|svg)$/.test(decodeURIComponent(new URL(request.url).pathname));
   } catch (_) { return false; }
 };
 

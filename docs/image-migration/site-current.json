@@ -3853,6 +3853,22 @@
           "no download tokens"
         ]
       }
+    },
+    {
+      "manifest": "docs/image-migration/race-class-emblems-2026-12-06.json",
+      "publication": {
+        "verifiedAt": "2026-12-06T10:57:45.162Z",
+        "publicImages": 31,
+        "privateOriginals": 31,
+        "checks": [
+          "IAM read-back checksum",
+          "anonymous public checksum",
+          "CORS",
+          "immutable cache headers",
+          "private anonymous denial",
+          "no download tokens"
+        ]
+      }
     }
   ]
 }
