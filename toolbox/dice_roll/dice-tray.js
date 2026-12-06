@@ -41,7 +41,7 @@ export function createDiceTray(tray) {
 
     function addDie(tile, kind, value) {
       const canvas = document.createElement('canvas');
-      const die = createDie(canvas, kind, { rounded: true });
+      const die = createDie(canvas, kind, { rounded: true, startFaceForward: true });
       if (die) {
         if (value !== undefined) die.aim(value, dice.size);
         dice.set(canvas, die);

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D&amp;D 陣營 | Rugatha</title>
+  <meta name="description" content="橫向由守序到混亂，縱向由善良到邪惡。將游標移到方格上或輕點方格，即可查看說明。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://rugatha.com/toolbox/alignment/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rugatha">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:title" content="D&amp;D 陣營 | Rugatha">
+  <meta property="og:description" content="橫向由守序到混亂，縱向由善良到邪惡。將游標移到方格上或輕點方格，即可查看說明。">
+  <meta property="og:url" content="https://rugatha.com/toolbox/alignment/">
+  <meta property="og:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="D&amp;D 陣營 | Rugatha">
+  <meta name="twitter:description" content="橫向由守序到混亂，縱向由善良到邪惡。將游標移到方格上或輕點方格，即可查看說明。">
+  <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+<link rel="icon" type="image/png" href="../../assets/logo/rugatha-favicon.png">
+  <link rel="stylesheet" href="../../shared/styles/theme.css">
+  <script src="../../shared/language-toggle.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZZFKMJ65Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-BZZFKMJ65Y", {
+      page_title: "D&D 陣營 | Rugatha",
+      page_path: window.location.pathname,
+      page_location: window.location.href
+    });
+    gtag("event", "tool_page_view", {
+      tool_name: "alignment",
+      page_path: window.location.pathname,
+      page_title: "D&D 陣營 | Rugatha"
+    });
+  </script>
+  <style>
+    body {
+      padding: 28px 18px 48px;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    [hidden] { display: none !important; }
+
+    .page {
+      width: min(1180px, 100%);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 112px;
+      z-index: 1001;
+      padding: 8px;
+      background: var(--panel);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus { transform: none; }
+
+    .language-toggle {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 1000;
+    }
+
+    .language-toggle button {
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .language-toggle__icon { width: 100%; height: 100%; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .toolbox-nav {
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .toolbox-nav a {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+
+    .panel {
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .prose {
+      width: min(760px, 100%);
+      margin-inline: auto;
+      line-height: 1.95;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(26px, 3.3vw, 36px);
+      line-height: 1.35;
+    }
+
+    .chart-description { margin: 0 0 18px; color: var(--muted); }
+
+    .alignment-chart {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: clamp(3px, 1vw, 10px);
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .axis-column {
+      width: clamp(2.7rem, 11vw, 5.5rem);
+    }
+
+    .alignment-chart th {
+      padding: 4px 0;
+      color: var(--muted);
+      font-size: clamp(0.75rem, 2.5vw, 1rem);
+    }
+
+    .alignment-chart tbody td {
+      position: relative;
+      padding: 0;
+    }
+
+    .alignment-cell {
+      width: 100%;
+      min-height: clamp(5.25rem, 16vw, 8rem);
+      padding: 8px 3px;
+      border: 1px solid rgba(236, 242, 237, 0.23);
+      border-radius: 8px;
+      background: var(--row-background);
+      color: inherit;
+      font: inherit;
+      font-size: clamp(0.82rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+
+    .alignment-cell[aria-expanded="true"] { border-color: var(--accent); }
+
+    .alignment-good { --row-background: #25483e; }
+    .alignment-neutral { --row-background: #404941; }
+    .alignment-evil { --row-background: #4b3739; }
+
+    .alignment-tip {
+      position: absolute;
+      z-index: 2;
+      inset-block-start: calc(100% - 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(16rem, calc(100vw - 115px));
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: #202e2a;
+      box-shadow: var(--shadow);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      text-align: start;
+    }
+
+    .alignment-chart tr:last-child .alignment-tip {
+      inset-block-start: auto;
+      inset-block-end: calc(100% - 4px);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 72px 16px 32px; }
+      .language-toggle { top: 12px; left: 12px; }
+      .language-toggle button { width: 44px; height: 44px; }
+      .skip-link { left: 68px; }
+      .panel { padding: 18px; }
+      .alignment-chart td:nth-child(2) .alignment-tip { left: 0; transform: none; }
+      .alignment-chart td:last-child .alignment-tip { left: auto; right: 0; transform: none; }
+    }
+
+    @media (hover: none) {
+      .alignment-tip { pointer-events: none; }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <a class="skip-link" href="#main">
+    <span data-copy="zh">跳至主要內容</span><span data-copy="en" lang="en" hidden>Skip to main content</span>
+  </a>
+  <div class="language-toggle">
+    <button type="button" data-lang-toggle data-lang-option="zh" aria-label="切換為英文"></button>
+  </div>
+  <div class="page">
+    <header class="banner">
+      <a class="banner-link" href="../../">
+        <img src="../../assets/banner/rugatha-banner-trademark-transparent.png" alt="Rugatha" width="3627" height="2600">
+      </a>
+    </header>
+    <nav class="toolbox-nav">
+      <a href="../"><span data-copy="zh">← 工具箱</span><span data-copy="en" lang="en" hidden>← Toolbox</span></a>
+    </nav>
+    <main id="main">
+      <article class="panel prose">
+        <header>
+          <h1 id="alignment-title">
+            <span data-copy="zh">D&amp;D 陣營</span><span data-copy="en" lang="en" hidden>D&amp;D Alignment</span>
+          </h1>
+          <p class="chart-description" data-copy="zh">橫向由守序到混亂，縱向由善良到邪惡。將游標移到方格上或輕點方格，即可查看說明。</p>
+          <p class="chart-description" data-copy="en" lang="en" hidden>Read across from lawful to chaotic and down from good to evil. Hover over or tap a tile for its description.</p>
+        </header>
+        <table class="alignment-chart" aria-labelledby="alignment-title">
+          <colgroup><col class="axis-column"><col span="3"></colgroup>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span data-copy="zh">守序</span><span data-copy="en" lang="en" hidden>Lawful</span></th>
+              <th scope="col"><span data-copy="zh">中立</span><span data-copy="en" lang="en" hidden>Neutral</span></th>
+              <th scope="col"><span data-copy="zh">混亂</span><span data-copy="en" lang="en" hidden>Chaotic</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="alignment-good">
+              <th scope="row"><span data-copy="zh">善良</span><span data-copy="en" lang="en" hidden>Good</span></th>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="lawful-good">
+                  <span data-copy="zh">守序善良</span><span data-copy="en" lang="en" hidden>Lawful Good</span>
+                </button>
+                <p class="alignment-tip" id="lawful-good" hidden>
+                  <span data-copy="zh">遵守誓言與公正的規範，願意挺身保護他人。</span><span data-copy="en" lang="en" hidden>Keeps promises, follows fair rules, and stands up for others.</span>
+                </p>
+              </td>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="neutral-good">
+                  <span data-copy="zh">中立善良</span><span data-copy="en" lang="en" hidden>Neutral Good</span>
+                </button>
+                <p class="alignment-tip" id="neutral-good" hidden>
+                  <span data-copy="zh">把助人放在首位，視情況遵循或變通規則。</span><span data-copy="en" lang="en" hidden>Puts helping others first and bends rules when needed.</span>
+                </p>
+              </td>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="chaotic-good">
+                  <span data-copy="zh">混亂善良</span><span data-copy="en" lang="en" hidden>Chaotic Good</span>
+                </button>
+                <p class="alignment-tip" id="chaotic-good" hidden>
+                  <span data-copy="zh">憑良知與信念行善，願意打破不公的規矩。</span><span data-copy="en" lang="en" hidden>Follows their conscience and breaks unjust rules to help others.</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="alignment-neutral">
+              <th scope="row"><span data-copy="zh">中立</span><span data-copy="en" lang="en" hidden>Neutral</span></th>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="lawful-neutral">
+                  <span data-copy="zh">守序中立</span><span data-copy="en" lang="en" hidden>Lawful Neutral</span>
+                </button>
+                <p class="alignment-tip" id="lawful-neutral" hidden>
+                  <span data-copy="zh">以紀律、傳統或個人守則為重，依原則履行職責。</span><span data-copy="en" lang="en" hidden>Values discipline, tradition, or a personal code and follows through on duties.</span>
+                </p>
+              </td>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="true-neutral">
+                  <span data-copy="zh">絕對中立</span><span data-copy="en" lang="en" hidden>True Neutral</span>
+                </button>
+                <p class="alignment-tip" id="true-neutral" hidden>
+                  <span data-copy="zh">傾向維持平衡或務實處事，依當下情況作判斷。</span><span data-copy="en" lang="en" hidden>Seeks balance or takes a practical approach, judging each situation on its own.</span>
+                </p>
+              </td>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="chaotic-neutral">
+                  <span data-copy="zh">混亂中立</span><span data-copy="en" lang="en" hidden>Chaotic Neutral</span>
+                </button>
+                <p class="alignment-tip" id="chaotic-neutral" hidden>
+                  <span data-copy="zh">把個人自由放在首位，偏好按自己的意願行動。</span><span data-copy="en" lang="en" hidden>Puts personal freedom first and prefers to act on their own terms.</span>
+                </p>
+              </td>
+            </tr>
+            <tr class="alignment-evil">
+              <th scope="row"><span data-copy="zh">邪惡</span><span data-copy="en" lang="en" hidden>Evil</span></th>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="lawful-evil">
+                  <span data-copy="zh">守序邪惡</span><span data-copy="en" lang="en" hidden>Lawful Evil</span>
+                </button>
+                <p class="alignment-tip" id="lawful-evil" hidden>
+                  <span data-copy="zh">利用制度、契約或階級鞏固權力，願意犧牲他人的利益。</span><span data-copy="en" lang="en" hidden>Uses institutions, contracts, or hierarchies to gain power at others’ expense.</span>
+                </p>
+              </td>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="neutral-evil">
+                  <span data-copy="zh">中立邪惡</span><span data-copy="en" lang="en" hidden>Neutral Evil</span>
+                </button>
+                <p class="alignment-tip" id="neutral-evil" hidden>
+                  <span data-copy="zh">以自身利益為先，會利用或傷害他人來達成目的。</span><span data-copy="en" lang="en" hidden>Pursues personal gain and is willing to exploit or harm others to get it.</span>
+                </p>
+              </td>
+              <td>
+                <button class="alignment-cell" type="button" aria-expanded="false" aria-controls="chaotic-evil">
+                  <span data-copy="zh">混亂邪惡</span><span data-copy="en" lang="en" hidden>Chaotic Evil</span>
+                </button>
+                <p class="alignment-tip" id="chaotic-evil" hidden>
+                  <span data-copy="zh">任由私慾或怒火支配，為所欲為，罔顧他人的安危。</span><span data-copy="en" lang="en" hidden>Acts on selfish impulses or rage with little regard for others’ safety.</span>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </main>
+  </div>
+  <script>
+    const languageToggle = window.RugathaLanguageToggle;
+    const languageButton = document.querySelector("[data-lang-toggle]");
+    const localizedCopy = document.querySelectorAll("[data-copy]");
+    const chart = document.querySelector(".alignment-chart");
+    let openCell = null;
+
+    function applyLanguage(language) {
+      const isEnglish = language === "en";
+      document.documentElement.lang = isEnglish ? "en" : "zh-Hant";
+      document.body.dataset.lang = language;
+      document.title = isEnglish ? "D&D Alignment | Rugatha" : "D&D 陣營 | Rugatha";
+      localizedCopy.forEach(node => { node.hidden = node.dataset.copy !== language; });
+      languageButton.dataset.langOption = language;
+      languageButton.setAttribute("aria-label", isEnglish ? "Switch to Chinese" : "切換為英文");
+      languageToggle.setButtonIcon(languageButton, language);
+      window.dispatchEvent(new CustomEvent("rugatha:language-changed", { detail: { language } }));
+    }
+
+    languageButton.addEventListener("click", () => {
+      const nextLanguage = document.body.dataset.lang === "en" ? "zh" : "en";
+      applyLanguage(languageToggle.setLanguage(nextLanguage));
+    });
+
+    function showDescription(cell) {
+      if (cell === openCell) return;
+      if (openCell) {
+        openCell.setAttribute("aria-expanded", "false");
+        openCell.removeAttribute("aria-describedby");
+        document.getElementById(openCell.getAttribute("aria-controls")).hidden = true;
+      }
+      openCell = cell;
+      if (openCell) {
+        openCell.setAttribute("aria-expanded", "true");
+        const descriptionId = openCell.getAttribute("aria-controls");
+        document.getElementById(descriptionId).hidden = false;
+        openCell.setAttribute("aria-describedby", descriptionId);
+      }
+    }
+
+    chart.querySelectorAll(".alignment-cell").forEach(cell => {
+      const tile = cell.closest("td");
+      tile.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") showDescription(cell);
+      });
+      tile.addEventListener("pointerleave", event => {
+        if (event.pointerType === "mouse" && openCell === cell && !cell.matches(":focus-visible")) {
+          showDescription(null);
+        }
+      });
+      cell.addEventListener("focus", () => {
+        if (cell.matches(":focus-visible")) showDescription(cell);
+      });
+      cell.addEventListener("blur", () => {
+        if (openCell === cell) showDescription(null);
+      });
+      cell.addEventListener("click", () => {
+        showDescription(openCell === cell ? null : cell);
+      });
+    });
+
+    document.addEventListener("click", event => {
+      if (openCell && !openCell.closest("td").contains(event.target)) showDescription(null);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && openCell) showDescription(null);
+    });
+
+    applyLanguage(languageToggle.getLanguage());
+  </script>
+  <script src="../../shared/firebase.config.js"></script>
+  <script type="module" src="../../shared/auth.js"></script>
+</body>
+</html>

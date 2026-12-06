@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D&amp;D 戰鬥 | Rugatha</title>
+  <meta name="description" content="D&amp;D 5e（2014）戰鬥速查。從先攻、回合行動到命中、豁免與傷害結算。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://rugatha.com/toolbox/combat/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rugatha">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:title" content="D&amp;D 戰鬥 | Rugatha">
+  <meta property="og:description" content="D&amp;D 5e（2014）戰鬥速查。從先攻、回合行動到命中、豁免與傷害結算。">
+  <meta property="og:url" content="https://rugatha.com/toolbox/combat/">
+  <meta property="og:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="D&amp;D 戰鬥 | Rugatha">
+  <meta name="twitter:description" content="D&amp;D 5e（2014）戰鬥速查。從先攻、回合行動到命中、豁免與傷害結算。">
+  <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+<link rel="icon" type="image/png" href="../../assets/logo/rugatha-favicon.png">
+  <link rel="stylesheet" href="../../shared/styles/theme.css">
+  <link rel="stylesheet" href="../standard-controls.css">
+  <link rel="stylesheet" href="combat.css">
+  <script src="../../shared/language-toggle.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZZFKMJ65Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-BZZFKMJ65Y", {
+      page_title: "D&D 戰鬥 | Rugatha",
+      page_path: window.location.pathname,
+      page_location: window.location.href
+    });
+    gtag("event", "tool_page_view", {
+      tool_name: "combat",
+      page_path: window.location.pathname,
+      page_title: "D&D 戰鬥 | Rugatha"
+    });
+  </script>
+</head>
+<body data-lang="zh">
+  <a class="skip-link" href="#main"><span data-zh>跳至主要內容</span><span data-en>Skip to main content</span></a>
+  <div class="language-toggle">
+    <button type="button" data-lang-toggle aria-label="目前語言：中文／Switch to English"></button>
+  </div>
+  <div class="page">
+    <header class="banner">
+      <a class="banner-link" href="../../" aria-label="Rugatha 首頁">
+        <img src="../../assets/banner/rugatha-banner-trademark-transparent.png" alt="Rugatha" width="3627" height="2600">
+      </a>
+    </header>
+    <nav class="page-nav" aria-label="工具箱導覽">
+      <a href="../"><span data-zh>← 工具箱</span><span data-en>← Toolbox</span></a>
+    </nav>
+    <main id="main" class="stack">
+      <header class="panel">
+        <h1><span data-zh>D&amp;D 戰鬥</span><span data-en>D&amp;D Combat</span></h1>
+        <p class="lead" data-zh>D&amp;D 5e（2014）戰鬥速查。從先攻、回合行動到命中、豁免與傷害結算。</p>
+        <p class="lead" data-en>A D&amp;D 5e (2014) combat reference covering initiative, turns, attack rolls, saving throws, and damage.</p>
+        <nav class="page-nav section-nav" aria-label="戰鬥頁目錄">
+          <a href="#rounds"><span data-zh>先攻與回合</span><span data-en>Initiative &amp; rounds</span></a>
+          <a href="#your-turn"><span data-zh>回合中能做什麼</span><span data-en>What you can do</span></a>
+          <a href="#hit"><span data-zh>命中</span><span data-en>Hitting a target</span></a>
+          <a href="#saving-throws"><span data-zh>豁免</span><span data-en>Saving throws</span></a>
+          <a href="#damage"><span data-zh>傷害</span><span data-en>Damage</span></a>
+        </nav>
+      </header>
+
+      <section id="rounds" class="panel" aria-labelledby="rounds-title">
+        <h2 id="rounds-title"><span data-zh>先攻、輪與回合</span><span data-en>Initiative, rounds, and turns</span></h2>
+        <ol>
+          <li>
+            <span data-zh><strong>擲先攻。</strong> 戰鬥開始時，每位參戰者做敏捷檢定（d20 加敏捷調整值，再加適用的修正）。結果從高到低決定行動順序。</span>
+            <span data-en><strong>Roll initiative.</strong> At the start of combat, each participant makes a Dexterity check (d20 plus their Dexterity modifier and any applicable bonuses or penalties). The highest result goes first.</span>
+          </li>
+          <li>
+            <span data-zh><strong>依序進行回合。</strong> 每位參戰者通常在一輪中各有一個回合。一輪代表遊戲世界中約 6 秒。</span>
+            <span data-en><strong>Take turns in order.</strong> Each participant normally takes one turn per round. A round represents about six seconds in the game world.</span>
+          </li>
+          <li>
+            <span data-zh><strong>開始下一輪。</strong> 最後一位參戰者的回合結束後，回到先攻順序的第一位，沿用同一順序，直到戰鬥結束。</span>
+            <span data-en><strong>Start the next round.</strong> After the last participant finishes their turn, go back to the top of the same initiative order and repeat until combat ends.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="your-turn" class="panel" aria-labelledby="turn-title">
+        <h2 id="turn-title"><span data-zh>回合中能做什麼</span><span data-en>What you can do on a turn</span></h2>
+        <p data-zh>你可以決定先移動還是先做動作。附贈動作和反應的使用時機由各自的規則決定。</p>
+        <p data-en>You choose whether to move or act first. Individual rules determine when you can use a bonus action or a reaction.</p>
+        <h3><span data-zh>主要動作</span><span data-en>Action</span></h3>
+        <p data-zh>你通常可以在自己的回合做一個主要動作。以下是 2014 基本規則列出的十種選項。</p>
+        <p data-en>You normally get one action on your turn. The 2014 Basic Rules list these ten options.</p>
+        <ul>
+          <li>
+            <span data-zh><strong>攻擊。</strong> 做一次近戰或遠程攻擊。額外攻擊等特性可增加次數，也可以用抓擒或推撞替代其中一次攻擊。</span>
+            <span data-en><strong>Attack.</strong> Make a melee or ranged attack. Features such as Extra Attack can give you more attacks. You can replace an attack with a grapple or shove.</span>
+          </li>
+          <li>
+            <span data-zh><strong>施法。</strong> 施放施法時間為 1 個動作的法術。</span>
+            <span data-en><strong>Cast a Spell.</strong> Cast a spell with a casting time of one action.</span>
+          </li>
+          <li>
+            <span data-zh><strong>疾走。</strong> 這個回合額外取得等於你目前速度的移動距離。</span>
+            <span data-en><strong>Dash.</strong> Gain extra movement equal to your current speed for this turn.</span>
+          </li>
+          <li>
+            <span data-zh><strong>撤離。</strong> 這個回合剩餘的移動不會引發藉機攻擊。</span>
+            <span data-en><strong>Disengage.</strong> Your movement won’t provoke opportunity attacks for the rest of this turn.</span>
+          </li>
+          <li>
+            <span data-zh><strong>閃避。</strong> 到你下個回合開始前，你看得見的攻擊者對你做攻擊擲骰時具有劣勢，你的敏捷豁免具有優勢。你若失能或速度降為 0，這些好處便會消失。</span>
+            <span data-en><strong>Dodge.</strong> Until your next turn starts, attackers you can see have disadvantage on attack rolls against you, and you have advantage on Dexterity saves. You lose these benefits if you’re incapacitated or your speed drops to 0.</span>
+          </li>
+          <li>
+            <span data-zh><strong>幫助。</strong> 讓隊友在你下個回合開始前，對你協助的任務做下一次能力檢定時具有優勢。你也可以協助隊友攻擊距你 5 呎內的目標，讓隊友在這段期間對該目標的第一次攻擊擲骰具有優勢。</span>
+            <span data-en><strong>Help.</strong> Give an ally advantage on their next ability check for the task you’re helping with, if they make it before your next turn. You can also help them attack a target within 5 feet of you, giving them advantage on their first attack roll against that target before your next turn.</span>
+          </li>
+          <li>
+            <span data-zh><strong>躲藏。</strong> 情況允許時，做敏捷（隱藏）檢定，嘗試躲過他人的察覺。</span>
+            <span data-en><strong>Hide.</strong> When circumstances allow, make a Dexterity (Stealth) check to avoid being noticed.</span>
+          </li>
+          <li>
+            <span data-zh><strong>準備。</strong> 指定一個可察覺的觸發條件，並選好屆時要做的動作，或選擇移動至多等於你速度的距離。若條件在你下個回合開始前發生，可以用反應執行。</span>
+            <span data-en><strong>Ready.</strong> Choose a trigger you can perceive and pick an action to take, or choose to move up to your speed. If the trigger occurs before your next turn, you can use your reaction to follow through.</span>
+          </li>
+          <li>
+            <span data-zh><strong>搜尋。</strong> 專心找人、物件或線索。DM 可依情況要求感知（觀察）或智力（調查）檢定。</span>
+            <span data-en><strong>Search.</strong> Look for a creature, object, or clue. The DM may call for a Wisdom (Perception) or Intelligence (Investigation) check.</span>
+          </li>
+          <li>
+            <span data-zh><strong>使用物件。</strong> 操作需要花費一個動作的物件，或在用過本回合一次免費的物件互動後，再與另一件物品互動。</span>
+            <span data-en><strong>Use an Object.</strong> Use an object that requires an action, or interact with another object after using your turn’s free object interaction.</span>
+          </li>
+        </ul>
+        <p data-zh>職業或其他特性也可能提供額外選項。你也可以描述想臨場做的事，由 DM 決定是否可行，以及要不要擲骰。</p>
+        <p data-en>Your class or other features may grant more options. You can also improvise an action. The DM decides whether it’s possible and whether it requires a roll.</p>
+
+        <h3><span data-zh>附贈動作</span><span data-en>Bonus action</span></h3>
+        <p data-zh>只有當特性、法術或其他規則明確允許時，才能在自己的回合使用，且每回合最多一次。例如 2 級盜賊可透過狡詐動作以附贈動作疾走。</p>
+        <p data-en>You can take one on your turn only when a feature, spell, or other rule grants it, and you can take at most one per turn. For example, a 2nd-level rogue can use Cunning Action to Dash as a bonus action.</p>
+
+        <h3 id="movement"><span data-zh>移動</span><span data-en>Movement</span></h3>
+        <p data-zh>你的速度決定這回合能移動多遠，移動也可以拆在動作前後。在正方形格線地圖上，<strong>每格代表 5 呎</strong>。在一般地形上，橫走或直走一格都花 5 呎。</p>
+        <p data-en>Your speed determines how far you can move on your turn. You can split your movement around your action. On a square grid, <strong>each square represents 5 feet</strong>. A horizontal or vertical step on normal terrain costs 5 feet.</p>
+        <p data-zh><strong>斜走的移動花費以 5 呎、10 呎交替計算。</strong> 第一次斜走算 1 步（5 呎），第二次算 2 步（10 呎），第三次再算 1 步，依此類推。即使算 2 步，也只移到相鄰的斜格。中途穿插橫走或直走，斜走的次數會接著算。</p>
+        <p data-en><strong>In this example, diagonal steps alternate between costing 5 and 10 feet.</strong> The first costs 5 feet, the second 10 feet, and the third 5 feet again. Each step enters just one adjacent square. Horizontal or vertical steps in between don’t reset the diagonal count.</p>
+        <figure class="movement-figure">
+          <div class="movement-grid" aria-hidden="true">
+            <div class="movement-step" style="grid-area: 3 / 1">
+              <strong><span data-zh>起點</span><span data-en>Start</span></strong>
+            </div>
+            <div class="movement-step" style="grid-area: 2 / 2">
+              <strong>1 ↗</strong><span data-zh>5 呎</span><span data-en>5 ft</span>
+            </div>
+            <div class="movement-step" style="grid-area: 2 / 3">
+              <strong>2 →</strong><span data-zh>5 呎</span><span data-en>5 ft</span>
+            </div>
+            <div class="movement-step" style="grid-area: 1 / 4">
+              <strong>3 ↗</strong><span data-zh>10 呎</span><span data-en>10 ft</span>
+            </div>
+          </div>
+          <figcaption>
+            <span data-zh>從左下角出發，先往右上斜走（5 呎），再往右走（5 呎），最後再往右上斜走（10 呎）。總移動距離是 <strong>5 + 5 + 10 = 20 呎</strong>。</span>
+            <span data-en>From the bottom left, go diagonally up and right (5 ft), right (5 ft), then diagonally up and right again (10 ft). The total movement cost is <strong>5 + 5 + 10 = 20 ft</strong>.</span>
+          </figcaption>
+        </figure>
+
+        <h3><span data-zh>反應</span><span data-en>Reaction</span></h3>
+        <p data-zh>符合觸發條件時，你可以在自己或別人的回合使用反應。用過一次後，要到自己下個回合開始才能再用。</p>
+        <p data-en>You can use a reaction when its trigger occurs, on your turn or someone else’s. Once you use it, you regain it at the start of your next turn.</p>
+        <ul>
+          <li>
+            <span data-zh><strong>藉機攻擊。</strong> 你看得見的敵人移出你的近戰觸及範圍時，通常可用反應在對方離開前做一次近戰攻擊。撤離、傳送或被推離通常不會引發藉機攻擊。</span>
+            <span data-en><strong>Opportunity attack.</strong> When an enemy you can see moves out of your melee reach, you can usually use your reaction to make one melee attack just before it leaves. Disengaging, teleporting, or being pushed out normally doesn’t provoke it.</span>
+          </li>
+          <li>
+            <span data-zh><strong>執行準備的動作。</strong> 在自己的回合先花主要動作準備，等觸發事件結束後再用反應執行，也可以選擇放棄。準備法術須選施法時間為 1 個動作的法術，並維持專注直到用反應釋放。</span>
+            <span data-en><strong>Follow through on Ready.</strong> You spend your action to Ready on your turn. After the trigger finishes, you can use your reaction to follow through or let it pass. A readied spell must have a casting time of one action and requires concentration until you release it with your reaction.</span>
+          </li>
+          <li>
+            <span data-zh><strong>施放反應法術。</strong> 例如 60 呎內有你看得見的生物對你造成傷害時，可用反應施放煉獄叱喝。你或 60 呎內的生物墜落時，可用反應施放羽落術。</span>
+            <span data-en><strong>Cast a reaction spell.</strong> For example, you can cast <i>hellish rebuke</i> when a creature you can see within 60 feet damages you, or <i>feather fall</i> when you or a creature within 60 feet falls.</span>
+          </li>
+        </ul>
+        <p class="example" data-zh><strong>回合範例。</strong> 速度 30 呎的角色先直走 10 呎（2 格）接近敵人，用主要動作攻擊，再用剩下的 20 呎直走 4 格靠近隊友。若移出敵人的近戰觸及範圍，這段移動可能引發藉機攻擊。</p>
+        <p class="example" data-en><strong>Example turn.</strong> A character with a speed of 30 feet moves 10 feet (2 straight steps) to reach an enemy, takes the Attack action, then uses the remaining 20 feet for 4 straight steps toward an ally. Leaving the enemy’s melee reach can provoke an opportunity attack.</p>
+      </section>
+
+      <section id="hit" class="panel" aria-labelledby="hit-title">
+        <h2 id="hit-title"><span data-zh>命中</span><span data-en>Hitting a target</span></h2>
+        <p data-zh><strong>攻擊擲骰。</strong> 擲 d20 加上攻擊加值，總值達到目標的護甲等級（AC）就命中。d20 擲出自然 1 一定失手，自然 20 一定命中且為重擊。命中後依武器、法術或特性的說明結算傷害及其他效果。</p>
+        <p data-en><strong>Attack rolls.</strong> Roll a d20 and add your attack bonus. You hit if the total meets or beats the target’s Armor Class (AC). A natural 1 always misses, and a natural 20 always hits and is a critical hit. On a hit, resolve damage and other effects as described by the weapon, spell, or feature.</p>
+      </section>
+
+      <section id="saving-throws" class="panel" aria-labelledby="saving-throws-title">
+        <h2 id="saving-throws-title"><span data-zh>豁免</span><span data-en>Saving throws</span></h2>
+        <p data-zh>如果效果要求豁免，由目標依指定能力擲骰，總值達到難度等級（DC）即成功。成功與失敗的結果依效果而定。 <a href="../abilities/#saving-throws">查看豁免公式</a></p>
+        <p data-en>When an effect calls for a save, the target rolls using the specified ability and succeeds if the total meets or beats the Difficulty Class (DC). The effect specifies what happens on a success or failure. <a href="../abilities/#saving-throws">See the saving throw formula</a></p>
+      </section>
+
+      <section id="damage" class="panel" aria-labelledby="damage-title">
+        <h2 id="damage-title"><span data-zh>傷害</span><span data-en>Damage</span></h2>
+        <h3><span data-zh>傷害抗性、易傷與免疫</span><span data-en>Damage resistance, vulnerability, and immunity</span></h3>
+        <p data-zh>先依傷害類型分開結算，例如同一次命中的穿刺與火焰傷害，再看目標的抗性、易傷或免疫適用哪些類型及來源。</p>
+        <p data-en>Resolve each damage type separately. If a hit deals both piercing and fire damage, check which types and sources the target’s resistance, vulnerability, or immunity covers.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span data-zh>規則</span><span data-en>Rule</span></th>
+              <th scope="col"><span data-zh>適用的傷害</span><span data-en>Effect on applicable damage</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span data-zh>傷害抗性</span><span data-en>Resistance</span></th>
+              <td><span data-zh>減半，向下取整。</span><span data-en>Halve it, rounding down.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-zh>傷害易傷</span><span data-en>Vulnerability</span></th>
+              <td><span data-zh>加倍。</span><span data-en>Double it.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-zh>傷害免疫</span><span data-en>Damage immunity</span></th>
+              <td><span data-zh>免除該傷害（0 點）。</span><span data-en>Take 0 damage of the applicable kind.</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p data-zh>先結算豁免結果與其他傷害修正，再依序套用抗性、易傷。同一部分傷害的多個適用抗性只算一次，易傷也是。</p>
+        <p data-en>Resolve the saving throw and other damage modifiers first, then apply resistance before vulnerability. Multiple resistances that cover the same portion of the damage apply only once. The same goes for vulnerability.</p>
+        <p class="example" data-zh><strong>火球術範例。</strong> 火球術擲出 28 點火焰傷害。敏捷豁免成功後是 14 點。如果目標有火焰抗性，再減半為 7 點。如果目標有火焰免疫，則受到 0 點火焰傷害。</p>
+        <p class="example" data-en><strong>Fireball example.</strong> A fireball rolls 28 fire damage. A successful Dexterity save reduces it to 14. Fire resistance halves that again to 7. A target immune to fire takes 0 fire damage.</p>
+
+        <h3><span data-zh>狀態免疫</span><span data-en>Condition immunity</span></h3>
+        <p data-zh><strong>毒素傷害免疫</strong>免除毒素傷害，<strong>中毒狀態免疫</strong>則讓目標免於陷入中毒狀態。如果同一效果同時造成毒素傷害和施加中毒狀態，就讀該效果的說明，分別確認傷害與狀態的結果。</p>
+        <p data-en><strong>Immunity to poison damage</strong> prevents poison damage. <strong>Immunity to the poisoned condition</strong> prevents the target from becoming poisoned. If an effect does both, read its description and resolve damage and the condition separately.</p>
+        <p class="sources">
+          <span data-zh>2014 基本規則</span><span data-en>2014 Basic Rules</span>
+          <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat"><span data-zh>戰鬥</span><span data-en>Combat</span></a>
+          <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells"><span data-zh>法術</span><span data-en>Spells</span></a>
+          <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monsters"><span data-zh>怪物</span><span data-en>Monsters</span></a>
+          <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/appendix-a-conditions"><span data-zh>狀態附錄</span><span data-en>Conditions</span></a>
+        </p>
+      </section>
+    </main>
+  </div>
+  <script>
+    const languageToggle = window.RugathaLanguageToggle;
+    const languageButton = document.querySelector("[data-lang-toggle]");
+    const homeLink = document.querySelector(".banner-link");
+    const pageNav = document.querySelector(".page > .page-nav");
+    const sectionNav = document.querySelector(".section-nav");
+
+    function applyLanguage(language) {
+      const isEnglish = language === "en";
+      document.documentElement.lang = isEnglish ? "en" : "zh-Hant";
+      document.body.dataset.lang = language;
+      document.title = isEnglish ? "D&D Combat | Rugatha" : "D&D 戰鬥 | Rugatha";
+      languageButton.dataset.lang = language;
+      languageButton.setAttribute("aria-label", isEnglish ? "Current language: English / 切換為中文" : "目前語言：中文／Switch to English");
+      homeLink.setAttribute("aria-label", isEnglish ? "Rugatha home" : "Rugatha 首頁");
+      pageNav.setAttribute("aria-label", isEnglish ? "Toolbox navigation" : "工具箱導覽");
+      sectionNav.setAttribute("aria-label", isEnglish ? "On this page" : "戰鬥頁目錄");
+      languageToggle.setButtonIcon(languageButton, language);
+      window.dispatchEvent(new CustomEvent("rugatha:language-changed", { detail: { language } }));
+    }
+
+    languageButton.addEventListener("click", () => {
+      const nextLanguage = languageButton.dataset.lang === "en" ? "zh" : "en";
+      applyLanguage(languageToggle.setLanguage(nextLanguage));
+    });
+
+    applyLanguage(languageToggle.getLanguage());
+  </script>
+  <script src="../../shared/firebase.config.js"></script>
+  <script type="module" src="../../shared/auth.js"></script>
+</body>
+</html>

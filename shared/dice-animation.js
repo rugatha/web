@@ -316,7 +316,7 @@ function drawDie(context, width, height, mesh, markings, logoIndex, orientation,
   });
 }
 
-export function createDie(canvas, kind, { rounded = false } = {}) {
+export function createDie(canvas, kind, { rounded = false, startFaceForward = false } = {}) {
   const context = canvas.getContext('2d');
   if (!context) return;
   const percentile = kind === 'ones' || kind === 'tens';
@@ -330,7 +330,10 @@ export function createDie(canvas, kind, { rounded = false } = {}) {
   // A slight tilt leaves the adjacent faces visible on the tetrahedron and cube.
   const restingTilt = axisRotation(viewingAxis, ({ 4: 0.53, 6: 0.37 })[sides] ?? 0);
   const restingOrientation = face => multiply(restingTilt, face.orientation);
-  let orientation = multiply(axisRotation(viewingAxis, 0.18), restingOrientation(mesh.faces.at(-1)));
+  const startingFace = mesh.faces.at(-1);
+  let orientation = startFaceForward
+    ? startingFace.orientation
+    : multiply(axisRotation(viewingAxis, 0.18), restingOrientation(startingFace));
   let target = orientation;
   let from = orientation;
   let spinAxis = forward;

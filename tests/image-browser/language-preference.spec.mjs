@@ -8,7 +8,7 @@ const pages = [
   '/member/', '/deities/', '/emperors/', '/timeline/', '/relation-graph/',
   '/toolbox/', '/toolbox/weapons/', '/toolbox/armor/', '/toolbox/tools/',
   '/toolbox/packs/', '/toolbox/background/', '/toolbox/feats/',
-  '/toolbox/race_class/', '/toolbox/dice_roll/', '/toolbox/character_card/',
+  '/toolbox/race_class/', '/toolbox/dice_roll/',
   '/campaigns/pages/rugatha-veil/veil_pc_timeline.html', '/template/'
 ];
 
