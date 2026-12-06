@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101815">
+  <title>D20 立體骰子 | Rugatha</title>
+  <meta name="description" content="擲出一顆 20 面骰，看看它停在哪一面。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://rugatha.com/d20/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rugatha">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:title" content="D20 立體骰子 | Rugatha">
+  <meta property="og:description" content="擲出一顆 20 面骰，看看它停在哪一面。">
+  <meta property="og:url" content="https://rugatha.com/d20/">
+  <meta property="og:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="D20 立體骰子 | Rugatha">
+  <meta name="twitter:description" content="擲出一顆 20 面骰，看看它停在哪一面。">
+  <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+  <link rel="icon" type="image/png" href="../assets/logo/rugatha-favicon-32.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./dice.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <a class="wordmark" href="../" aria-label="Rugatha 首頁">
+        <img src="../assets/logo/rugatha-favicon-32.png" alt="" width="28" height="28">
+        <span>Rugatha</span>
+      </a>
+      <a class="back-link" href="../toolbox/"><span aria-hidden="true">←</span> 回到工具箱</a>
+    </header>
+
+    <main class="roller">
+      <div class="controls">
+        <h1><span class="title-mark" aria-hidden="true">D20</span><span class="title-text">20 面骰</span></h1>
+        <p class="intro">擲出一顆 20 面骰，看看它停在哪一面。</p>
+
+        <div class="result">
+          <span id="result-label">擲骰結果</span>
+          <output id="result" aria-labelledby="result-label">—</output>
+        </div>
+
+        <button id="roll" type="button" aria-keyshortcuts="Space" disabled>擲骰 <span aria-hidden="true">↻</span></button>
+        <p class="keyboard-hint">也可以按 <kbd>空白鍵</kbd> 擲骰</p>
+        <noscript><p>請啟用 JavaScript 以使用擲骰動畫。</p></noscript>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="orbit"></div>
+        <canvas id="die"></canvas>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

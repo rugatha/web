@@ -11,7 +11,7 @@ if (!process.argv[2]) throw new Error('Provide an empty output directory');
 const output = resolve(process.argv[2]);
 if (output === root) throw new Error('Output must differ from the source directory');
 const publicDirectories = new Set([
-  'about-us', 'admin', 'assets', 'campaigns', 'characters', 'deities',
+  'about-us', 'admin', 'assets', 'campaigns', 'characters', 'd20', 'deities',
   'emperors', 'experience', 'map', 'member', 'npc', 'pc', 'relation-graph',
   'shared', 'species', 'styles', 'timeline', 'toolbox'
 ]);

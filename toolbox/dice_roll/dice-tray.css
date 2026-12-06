@@ -1,0 +1,66 @@
+.dice-tray {
+  position: relative;
+  max-height: 23rem;
+  overflow: auto;
+  scrollbar-color: #b59a68 #1b332a;
+  border-block: 1px solid #9b8c68;
+  background:
+    radial-gradient(ellipse at 50% 30%, #3a6050, transparent 75%),
+    repeating-linear-gradient(0deg, #a6c9a10b 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, #a6c9a10b 0 1px, transparent 1px 28px),
+    #1b332a;
+}
+
+.dice-tray__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: .65rem;
+  gap: .35rem;
+}
+
+.dice-tile {
+  --die-size: clamp(5.9rem, 17vw, 8.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: .15rem;
+  width: var(--die-size);
+  max-width: 100%;
+  margin: 0;
+  min-width: 0;
+  padding-bottom: .3rem;
+}
+
+.dice-tile--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: calc(var(--die-size) * 2);
+}
+
+.dice-tile:only-child { --die-size: clamp(8rem, 29vw, 13.5rem); }
+
+.dice-tile canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dice-tile figcaption {
+  grid-column: 1 / -1;
+  margin-top: -.05rem;
+  padding: .14rem .58rem;
+  border: 1px solid #ddc38f53;
+  border-radius: 999px;
+  background: #142820;
+  color: #f0d398;
+  font: 700 .75rem/1.35 system-ui, sans-serif;
+}
+
+.result[aria-busy="true"] .idle-quote { color: #244f43; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-tray ~ .result .value { animation: none; }
+}

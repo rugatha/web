@@ -52,7 +52,7 @@
     .title { padding:4px 0 22px; text-align:center; border-bottom:1px solid rgba(236,242,237,.28); }
     h1 { margin:0; font-size:clamp(2.2rem,5vw,3.8rem); line-height:1; }
     .subtitle { max-width:570px; margin:12px auto 0; color:var(--muted); line-height:1.6; }
-    .roller { margin-top:24px; overflow:hidden; border:1px solid rgba(236,242,237,.32); border-radius:8px; background:var(--dice-panel); box-shadow:var(--shadow); }
+    .roller { margin-top:12px; overflow:hidden; border:1px solid rgba(236,242,237,.32); border-radius:8px; background:var(--dice-panel); box-shadow:var(--shadow); }
     .card-header { display:flex; align-items:center; gap:12px; padding:17px 24px; color:var(--text); background:linear-gradient(110deg, var(--dice-accent-dark), var(--dice-accent)); }
     .die-icon { display:grid; place-items:center; width:32px; height:32px; border:1px solid rgba(255,255,255,.48); border-radius:6px; font-size:1.2rem; }
     h2 { margin:0; font-size:1.05rem; }
@@ -102,6 +102,9 @@
     @media (max-width:620px) { .page { width:min(100vw - 24px,900px); padding-top:72px; } .language-toggle { top:8px; left:8px; } .language-toggle button { width:58px; height:58px; } .dice-grid { grid-template-columns:repeat(2,1fr); } .picker { padding-bottom:12px; } .actions { grid-template-columns:1fr 1fr; } .modifier-control { grid-column:1; width:100%; min-height:56px; } .actions #roll-button { grid-column:1 / -1; } .picker,.actions,.result,.history { padding-left:18px; padding-right:18px; } }
   </style>
   <link rel="stylesheet" href="../standard-controls.css?v=20261104-standard-controls-1">
+  <link rel="stylesheet" href="./dice-tray.css">
+  <link rel="stylesheet" href="./creation-roll.css">
+  <link rel="stylesheet" href="./wild-magic.css">
 </head>
 <body>
   <div class="language-toggle" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true" aria-label="目前語言：中文" data-lang-toggle></button></div>
@@ -112,20 +115,101 @@
     <a class="back-link" href="../" data-i18n="back">← 回到工具箱</a>
     <main>
       <section class="title" aria-labelledby="page-title"><h1 id="page-title" data-i18n="title">擲骰子</h1><p class="subtitle" data-i18n="subtitle">選擇骰子數量，讓命運替你決定。</p></section>
-      <section class="roller" aria-labelledby="picker-title">
-        <div class="card-header"><span class="die-icon" aria-hidden="true">⚄</span><h2 id="picker-title" data-i18n="pickerTitle">選擇骰子</h2></div>
-        <div class="picker"><div class="dice-grid" id="dice-controls"></div></div>
-        <div class="actions"><label class="modifier-control" id="modifier-control"><span data-i18n="modifier">調整值</span><select aria-label="modifier" id="modifier"></select></label><button type="button" id="roll-button" data-i18n="rollButton">擲骰</button><button class="mode-button" type="button" id="advantage-button" data-i18n="advantage">優勢</button><button class="mode-button" type="button" id="disadvantage-button" data-i18n="disadvantage">劣勢</button><button class="reset-button" type="button" id="reset-button" data-i18n="resetButton">預設</button></div>
-        <section class="result empty" id="result" aria-live="polite"></section>
-        <section class="history" aria-labelledby="history-title"><h2 id="history-title" data-i18n="history">擲骰紀錄</h2><ol class="history-list" id="history-list"></ol></section>
+      <div class="dice-tabs" role="tablist" aria-label="擲骰模式">
+        <button id="standard-tab" type="button" role="tab" aria-selected="true" aria-controls="standard-panel" data-i18n="standardTab">各種骰子</button>
+        <button id="creation-tab" type="button" role="tab" aria-selected="false" aria-controls="creation-panel" tabindex="-1" data-i18n="creationTab">創角擲骰</button>
+        <button id="wild-magic-tab" type="button" role="tab" aria-selected="false" aria-controls="wild-magic-panel" tabindex="-1" data-i18n="wildMagic">狂野魔法潮湧</button>
+      </div>
+      <section id="standard-panel" role="tabpanel" aria-labelledby="standard-tab" tabindex="0">
+        <div class="roller">
+          <div class="card-header"><span class="die-icon" aria-hidden="true">⚄</span><h2 id="picker-title" data-i18n="pickerTitle">選擇骰子</h2></div>
+          <div class="picker"><div class="dice-grid" id="dice-controls"></div></div>
+          <div class="actions"><label class="modifier-control" id="modifier-control"><span data-i18n="modifier">調整值</span><select aria-label="modifier" id="modifier"></select></label><button type="button" id="roll-button" data-i18n="rollButton">擲骰</button><button class="mode-button" type="button" id="advantage-button" data-i18n="advantage">優勢</button><button class="mode-button" type="button" id="disadvantage-button" data-i18n="disadvantage">劣勢</button><button class="reset-button" type="button" id="reset-button" data-i18n="resetButton">預設</button></div>
+          <div class="dice-tray" id="standard-tray" aria-hidden="true" hidden><div class="dice-tray__grid"></div></div>
+          <section class="result empty" id="result" aria-live="polite"></section>
+          <section class="history" aria-labelledby="history-title"><h2 id="history-title" data-i18n="history">擲骰紀錄</h2><ol class="history-list" id="history-list"></ol></section>
+        </div>
+        <p class="rule-note" data-i18n="rules">優勢／劣勢按鈕會擲 2d20、取較高／較低值，再加入調整值，忽略其他骰子選項。多個優勢或劣勢不疊加；兩者同時存在時互相抵銷，只擲 1d20。攻擊檢定的自然 1 自動未命中，自然 20 自動命中且為重擊；能力檢定與一般豁免沒有此自動成敗規則。死亡豁免的自然 1 計兩次失敗，自然 20 恢復 1 點生命值。</p>
+        <p class="rule-note" data-i18n="faceRules">一般骰子的 Rugatha 標誌代表最高點數。d100 的十位骰與個位骰分別用標誌代表 00 和 0，兩顆同時擲出標誌時算 100。</p>
       </section>
-    <p class="rule-note" data-i18n="rules">優勢／劣勢按鈕會擲 2d20、取較高／較低值，再加入調整值，忽略其他骰子選項。多個優勢或劣勢不疊加；兩者同時存在時互相抵銷，只擲 1d20。攻擊檢定的自然 1 自動未命中，自然 20 自動命中且為重擊；能力檢定與一般豁免沒有此自動成敗規則。死亡豁免的自然 1 計兩次失敗，自然 20 恢復 1 點生命值。</p>
+      <section class="roller creation-panel" id="creation-panel" role="tabpanel" aria-labelledby="creation-tab" tabindex="0" hidden>
+        <div class="creation-roll-heading">
+          <div>
+            <h2 id="creation-title" data-creation-text="rolls">六組擲骰結果</h2>
+            <p class="creation-help" id="creation-roll-help">每按一次擲一組 4d6，捨棄一顆最低的骰子，其餘三顆相加。</p>
+          </div>
+          <button id="creation-roll" type="button">擲第 1 組</button>
+        </div>
+        <label class="creation-discard-option">
+          <input type="checkbox" id="creation-drop-highest" aria-describedby="creation-roll-help">
+          <span data-creation-text="dropHighest">改移除最高數值</span>
+        </label>
+        <p class="creation-status" role="status" aria-atomic="true"></p>
+        <div class="dice-tray creation-tray" aria-hidden="true" hidden><div class="dice-tray__grid"></div></div>
+        <ol class="creation-rolls" hidden></ol>
+        <h3 class="creation-ability-heading" tabindex="-1" data-creation-text="abilities">六項基本能力</h3>
+        <p class="creation-help" data-creation-text="assignmentHelp">六組都擲完後，將每組數值分配給一項能力。能力加值可先選，調整值會依加值後的能力值自動更新。</p>
+        <div class="creation-abilities"></div>
+      </section>
+      <section class="roller wild-magic-panel" id="wild-magic-panel" role="tabpanel" aria-labelledby="wild-magic-tab" tabindex="0" hidden>
+        <div class="wild-magic-controls">
+          <h2 data-wild-magic-text="title">狂野魔法潮湧</h2>
+        </div>
+        <div class="wild-magic-stage">
+          <div class="dice-tray wild-magic-tray" aria-hidden="true"><div class="dice-tray__grid"></div></div>
+          <button type="button" id="wild-magic-roll" data-wild-magic-text="roll">擲 d100</button>
+        </div>
+        <div aria-live="polite">
+          <p id="wild-magic-status" hidden></p>
+          <div id="wild-magic-result" hidden>
+            <div class="wild-magic-result-content">
+              <strong id="wild-magic-total"></strong>
+              <p id="wild-magic-effect"></p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
-  <script>
+  <script type="module">
+    import { createDiceTray } from "./dice-tray.js";
+    import { createCharacterRoller } from "./creation-roll.js";
+    import { createWildMagicRoller } from "./wild-magic.js";
     const dice = [4, 6, 8, 10, 12, 20, 100];
     const controls = document.getElementById('dice-controls');
     const result = document.getElementById('result');
+    const diceTray = createDiceTray(document.getElementById('standard-tray'));
+    const characterRoller = createCharacterRoller(rollDie);
+    const wildMagicRoller = createWildMagicRoller(rollDie);
+    const tabList = document.querySelector('.dice-tabs');
+    const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+
+    function selectTab(activeTab) {
+      for (const tab of tabs) {
+        const selected = tab === activeTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'Home') next = tabs[0];
+        if (event.key === 'End') next = tabs.at(-1);
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          const direction = event.key === 'ArrowLeft' ? -1 : 1;
+          next = tabs[(index + direction + tabs.length) % tabs.length];
+        }
+        if (!next) return;
+        event.preventDefault();
+        selectTab(next);
+        next.focus();
+      });
+    });
+
     const historyList = document.getElementById('history-list');
     const historyEntries = [];
     const idleMessages = [
@@ -138,8 +222,8 @@
     const idleMessageIndex = Math.floor(Math.random() * idleMessages.length);
     const languageButton = document.querySelector('[data-lang-toggle]');
     const translations = {
-      zh: { browserTitle:'擲骰子 | Rugatha', back:'← 回到工具箱', title:'擲骰子', subtitle:'選擇骰子數量，讓命運替你決定。', pickerTitle:'選擇骰子', rules:'優勢／劣勢按鈕會擲 2d20、取較高／較低值，再加入調整值，忽略其他骰子選項。多個優勢或劣勢不疊加；兩者同時存在時互相抵銷，只擲 1d20。攻擊檢定的自然 1 自動未命中，自然 20 自動命中且為重擊；能力檢定與一般豁免沒有此自動成敗規則。死亡豁免的自然 1 計兩次失敗，自然 20 恢復 1 點生命值。', rollButton:'擲骰', resetButton:'重設', advantage:'優勢', disadvantage:'劣勢', coin:'硬幣', modifier:'調整值', advantageResult:'優勢擲骰', disadvantageResult:'劣勢擲骰', takeHigh:'取高', takeLow:'取低', heads:'正面', tails:'背面', criticalFailure:'自然 1', criticalSuccess:'自然 20', idle:'骰子正等待你的指令。', empty:'請至少選擇一顆骰子、硬幣或調整值。', result:'擲骰結果', total:'總和', history:'擲骰紀錄', language:'目前語言：中文' },
-      en: { browserTitle:'Dice Roller | Rugatha', back:'← Back to Toolbox', title:'Dice Roller', subtitle:'Choose your dice and let fate decide.', pickerTitle:'Choose Dice', rules:'Advantage/disadvantage buttons roll 2d20, keep the higher/lower die, then add the modifier; other dice selections are ignored. Multiple sources do not stack. If both apply, roll 1d20. A natural 1 automatically misses on an attack; a natural 20 automatically hits and is a critical hit. Ability checks and ordinary saving throws have no such automatic success or failure. On a death save, a natural 1 counts as two failures; a natural 20 restores 1 hit point.', rollButton:'Roll the Dice', resetButton:'Reset', advantage:'Advantage', disadvantage:'Disadvantage', coin:'Coin', modifier:'Modifier', advantageResult:'Advantage Roll', disadvantageResult:'Disadvantage Roll', takeHigh:'Take High', takeLow:'Take Low', heads:'Heads', tails:'Tails', criticalFailure:'Natural 1', criticalSuccess:'Natural 20', idle:'The dice await your command.', empty:'Choose at least one die, coin, or modifier.', result:'Roll Results', total:'Total', history:'Roll History', language:'Current language: English' }
+      zh: { browserTitle:'擲骰子 | Rugatha', back:'← 回到工具箱', title:'擲骰子', subtitle:'選擇骰子數量，讓命運替你決定。', pickerTitle:'選擇骰子', standardTab:'各種骰子', creationTab:'創角擲骰', tabList:'擲骰模式', wildMagic:'狂野魔法潮湧', rules:'優勢／劣勢按鈕會擲 2d20、取較高／較低值，再加入調整值，忽略其他骰子選項。多個優勢或劣勢不疊加；兩者同時存在時互相抵銷，只擲 1d20。攻擊檢定的自然 1 自動未命中，自然 20 自動命中且為重擊；能力檢定與一般豁免沒有此自動成敗規則。死亡豁免的自然 1 計兩次失敗，自然 20 恢復 1 點生命值。', rollButton:'擲骰', resetButton:'重設', advantage:'優勢', disadvantage:'劣勢', coin:'硬幣', modifier:'調整值', advantageResult:'優勢擲骰', disadvantageResult:'劣勢擲骰', takeHigh:'取高', takeLow:'取低', heads:'正面', tails:'背面', criticalFailure:'自然 1', criticalSuccess:'自然 20', idle:'骰子正等待你的指令。', empty:'請至少選擇一顆骰子、硬幣或調整值。', result:'擲骰結果', rolling:'擲骰中…', faceRules:'一般骰子的 Rugatha 標誌代表最高點數。d100 的十位骰與個位骰分別用標誌代表 00 和 0，兩顆同時擲出標誌時算 100。', total:'總和', history:'擲骰紀錄', language:'目前語言：中文' },
+      en: { browserTitle:'Dice Roller | Rugatha', back:'← Back to Toolbox', title:'Dice Roller', subtitle:'Choose your dice and let fate decide.', pickerTitle:'Choose Dice', standardTab:'Dice Roller', creationTab:'Character Rolls', tabList:'Dice modes', wildMagic:'Wild Magic Surge', rules:'Advantage/disadvantage buttons roll 2d20, keep the higher/lower die, then add the modifier; other dice selections are ignored. Multiple sources do not stack. If both apply, roll 1d20. A natural 1 automatically misses on an attack; a natural 20 automatically hits and is a critical hit. Ability checks and ordinary saving throws have no such automatic success or failure. On a death save, a natural 1 counts as two failures; a natural 20 restores 1 hit point.', rollButton:'Roll the Dice', resetButton:'Reset', advantage:'Advantage', disadvantage:'Disadvantage', coin:'Coin', modifier:'Modifier', advantageResult:'Advantage Roll', disadvantageResult:'Disadvantage Roll', takeHigh:'Take High', takeLow:'Take Low', heads:'Heads', tails:'Tails', criticalFailure:'Natural 1', criticalSuccess:'Natural 20', idle:'The dice await your command.', empty:'Choose at least one die, coin, or modifier.', result:'Roll Results', rolling:'Rolling…', faceRules:'The Rugatha logo marks the highest face of a standard die. On the d100 pair, the logos represent 00 on the tens die and 0 on the ones die. Two logos count as 100.', total:'Total', history:'Roll History', language:'Current language: English' }
     };
     let language = localStorage.getItem('rugatha-language') === 'en' ? 'en' : 'zh';
     const options = Array.from({ length: 21 }, (_, n) => `<option value="${n}">${n}</option>`).join('');
@@ -180,6 +264,9 @@
       document.documentElement.lang = language === 'en' ? 'en' : 'zh-Hant';
       document.title = translations[language].browserTitle;
       document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = translations[language][element.dataset.i18n]; });
+      characterRoller.setLanguage(language);
+      wildMagicRoller.setLanguage(language);
+      tabList.setAttribute('aria-label', translations[language].tabList);
       languageButton.dataset.lang = language;
       languageButton.setAttribute('aria-pressed', String(language === 'zh'));
       languageButton.setAttribute('aria-label', translations[language].language);
@@ -195,6 +282,7 @@
     setLanguage(language);
     updateSelectedControls();
     showIdleMessage();
+    diceTray.show([{ sides:20, rolls:[undefined] }]);
 
     document.getElementById('reset-button').addEventListener('click', () => {
       controls.querySelectorAll('select[data-sides]').forEach(select => { select.value = select.dataset.sides === '20' ? '1' : '0'; });
@@ -204,19 +292,44 @@
       updateSelectedControls();
     });
 
+    function presentRoll(groups, render) {
+      if (groups.length) {
+        result.className = 'result empty';
+        result.dataset.state = 'rolling';
+        result.setAttribute('aria-busy', 'true');
+        result.innerHTML = `<span class="idle-quote" data-i18n="rolling">${translations[language].rolling}</span>`;
+      }
+
+      diceTray.show(groups, () => {
+        result.className = 'result';
+        result.dataset.state = 'result';
+        render();
+        result.removeAttribute('aria-busy');
+        renderHistory();
+      });
+    }
+
+    function rollDie(sides) {
+      if (sides === 100) {
+        const tens = Math.floor(Math.random() * 10) * 10;
+        const ones = Math.floor(Math.random() * 10);
+        return tens + ones || 100;
+      }
+      return Math.floor(Math.random() * sides) + 1;
+    }
+
     function rollD20Mode(mode) {
-      const rolls = [Math.floor(Math.random() * 20) + 1, Math.floor(Math.random() * 20) + 1];
+      const rolls = [rollDie(20), rollDie(20)];
       const kept = mode === 'advantage' ? Math.max(...rolls) : Math.min(...rolls);
       const modifier = Number(document.getElementById('modifier').value);
       const total = kept + modifier;
-      const isAdvantage = mode === 'advantage';
-      const title = translations[language][isAdvantage ? 'advantageResult' : 'disadvantageResult'];
-      const takeLabel = translations[language][isAdvantage ? 'takeHigh' : 'takeLow'];
-      result.className = 'result';
-      result.dataset.state = 'result';
-      result.innerHTML = `<div class="result-header"><h2 data-i18n="${isAdvantage ? 'advantageResult' : 'disadvantageResult'}">${title}</h2><div class="total"><span data-i18n="total">${translations[language].total}</span> <strong>${total}</strong></div></div><div class="roll-groups"><div class="roll-group"><b>2d20</b><div class="values">${rolls.map((roll, i) => renderRollValue(roll, 20, i * 35, roll === kept)).join('')}</div></div></div>`;
+      const titleKey = mode === 'advantage' ? 'advantageResult' : 'disadvantageResult';
       historyEntries.unshift({ type:'mode', mode, rolls, modifier, total });
-      renderHistory();
+
+      presentRoll([{ sides:20, rolls }], () => {
+        result.innerHTML = `<div class="result-header"><h2 data-i18n="${titleKey}">${translations[language][titleKey]}</h2><div class="total"><span data-i18n="total">${translations[language].total}</span> <strong>${total}</strong></div></div><div class="roll-groups"><div class="roll-group"><b>2d20</b><div class="values">${rolls.map((roll, i) => renderRollValue(roll, 20, i * 35, roll === kept)).join('')}</div></div></div>`;
+      });
+
       gtag('event', 'diceroll', { dice_configuration:`2d20${modifier ? ` ${modifier > 0 ? '+' : '-'} ${Math.abs(modifier)}` : ''}`, dice_count:2, roll_total:total, roll_mode:mode });
     }
     document.getElementById('advantage-button').addEventListener('click', () => rollD20Mode('advantage'));
@@ -228,7 +341,7 @@
       controls.querySelectorAll('select[data-sides]').forEach(select => {
         const count = Number(select.value), sides = Number(select.dataset.sides);
         if (!count) return;
-        const rolls = Array.from({ length: count }, () => Math.floor(Math.random() * sides) + 1);
+        const rolls = Array.from({ length: count }, () => rollDie(sides));
         total += rolls.reduce((sum, value) => sum + value, 0);
         diceCount += count;
         groups.push({ sides, rolls });
@@ -237,15 +350,23 @@
       const coinCount = Number(document.getElementById('coin').value);
       const coinResults = Array.from({ length:coinCount }, () => Math.random() < 0.5 ? 'heads' : 'tails');
       total += modifier;
-      if (!groups.length && !modifier && !coinCount) { result.className = 'result empty'; result.dataset.state = 'error'; result.innerHTML = `<span>${translations[language].empty}</span>`; return; }
-      result.className = 'result';
-      result.dataset.state = 'result';
-      result.innerHTML = `<div class="result-header"><h2 data-i18n="result">${translations[language].result}</h2><div class="total"><span data-i18n="total">${translations[language].total}</span> <strong>${total}</strong></div></div><div class="roll-groups">${groups.map(({ sides, rolls }) => `<div class="roll-group"><b>d${sides}</b><div class="values">${rolls.map((roll, i) => renderRollValue(roll, sides, i * 35)).join('')}</div></div>`).join('')}${coinCount ? `<div class="roll-group"><b data-coin-label>${translations[language].coin}</b><div class="values">${coinResults.map((coin, i) => `<span class="value" data-coin-result="${coin}" style="animation-delay:${i * 35}ms">${translations[language][coin]}</span>`).join('')}</div></div>` : ''}</div>`;
+      if (!groups.length && !modifier && !coinCount) {
+        diceTray.show([]);
+        result.className = 'result empty';
+        result.dataset.state = 'error';
+        result.removeAttribute('aria-busy');
+        result.innerHTML = `<span data-i18n="empty">${translations[language].empty}</span>`;
+        renderHistory();
+        return;
+      }
+
+      historyEntries.unshift({ type:'standard', groups, modifier, coins:coinResults, total });
+      presentRoll(groups, () => {
+        result.innerHTML = `<div class="result-header"><h2 data-i18n="result">${translations[language].result}</h2><div class="total"><span data-i18n="total">${translations[language].total}</span> <strong>${total}</strong></div></div><div class="roll-groups">${groups.map(({ sides, rolls }) => `<div class="roll-group"><b>d${sides}</b><div class="values">${rolls.map((roll, i) => renderRollValue(roll, sides, i * 35)).join('')}</div></div>`).join('')}${coinCount ? `<div class="roll-group"><b data-coin-label>${translations[language].coin}</b><div class="values">${coinResults.map((coin, i) => `<span class="value" data-coin-result="${coin}" style="animation-delay:${i * 35}ms">${translations[language][coin]}</span>`).join('')}</div></div>` : ''}</div>`;
+      });
       const diceFormula = groups.map(({ sides, rolls }) => `${rolls.length}d${sides}`).join(' + ');
       const modifierFormula = modifier ? `${diceFormula}${diceFormula ? (modifier > 0 ? ' + ' : ' - ') : modifier > 0 ? '+' : '-'}${Math.abs(modifier)}` : diceFormula;
       const formula = `${modifierFormula}${coinCount ? `${modifierFormula ? ' + ' : ''}${coinCount} ${translations[language].coin} (${coinResults.map(coin => translations[language][coin]).join(', ')})` : ''}`;
-      historyEntries.unshift({ type:'standard', groups, modifier, coins:coinResults, total });
-      renderHistory();
       gtag('event', 'diceroll', {
         dice_configuration: formula,
         dice_count: diceCount,
