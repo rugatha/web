@@ -31,7 +31,7 @@
 <link rel="icon" type="image/png" href="assets/logo/rugatha-favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/rugatha-favicon-32.png">
   <link rel="stylesheet" href="shared/styles/theme.css">
-  <link rel="stylesheet" href="styles/home.css?v=20261101-current-experience">
+  <link rel="stylesheet" href="styles/home.css?v=20261207-calendar-date-range">
   <link rel="stylesheet" href="experience/current-event.css?v=20261101-compact-actions">
   <style>
     .auth-entry {
@@ -680,31 +680,33 @@
       return Number.isNaN(parsed.getTime()) ? null : parsed;
     };
 
-    const formatFullDate = (date) =>
-      new Intl.DateTimeFormat(getCalendarLocale(), {
-        timeZone: CALENDAR_TIMEZONE,
-        year: "numeric",
-        month: "numeric",
-        day: "numeric"
-      }).format(date);
-
     const formatDateYear = (date) =>
       new Intl.DateTimeFormat(getCalendarLocale(), {
         timeZone: CALENDAR_TIMEZONE,
         year: "numeric"
       }).format(date);
 
-    const formatDateMonthDay = (date) =>
-      new Intl.DateTimeFormat(getCalendarLocale(), {
+    const formatDateMonthDay = (date, endDate) => {
+      const formatter = new Intl.DateTimeFormat(getCalendarLocale(), {
         timeZone: CALENDAR_TIMEZONE,
         month: "numeric",
         day: "numeric"
-      }).format(date);
+      });
+      const start = formatter.format(date);
+      if (!endDate) return start;
 
-    const formatDateWeekday = (date) =>
+      const startMonth = formatter.formatToParts(date).find(({ type }) => type === "month");
+      const endParts = formatter.formatToParts(endDate);
+      const endMonth = endParts.find(({ type }) => type === "month");
+      const sameMonth = startMonth.value === endMonth.value && formatDateYear(date) === formatDateYear(endDate);
+      const end = sameMonth ? endParts.find(({ type }) => type === "day").value : formatter.format(endDate);
+      return `${start}–${end}`;
+    };
+
+    const formatDateWeekday = (date, weekday = "long") =>
       new Intl.DateTimeFormat(getCalendarLocale(), {
         timeZone: CALENDAR_TIMEZONE,
-        weekday: "long"
+        weekday
       }).format(date);
 
     const resolveCategoryAccent = (category) => CATEGORY_ACCENTS[category] || "#9fe0ba";
@@ -716,6 +718,7 @@
             .map((event) => {
               const date = parseDateValue(event.date);
               if (!date) return null;
+              const endDate = parseDateValue(event.endDate);
               const category = getLocalizedValue(event.category, "Event");
               const categoryZh = getLocalizedValue(
                 event.category && typeof event.category === "object" ? event.category.zh : event.category,
@@ -725,6 +728,7 @@
                 title: getLocalizedValue(event.title, "Untitled event"),
                 category,
                 date,
+                endDate: endDate && endDate > date ? endDate : null,
                 href: event.link || null,
                 note: getLocalizedValue(event.note),
                 accent: resolveCategoryAccent(categoryZh),
@@ -775,6 +779,7 @@
         .map((item) => {
           const tagStyle = item.accent ? ` style="--schedule-accent: ${item.accent};"` : "";
           const cardClasses = ["schedule-card"];
+          if (item.endDate) cardClasses.push("schedule-card--date-range");
           if (item.image) cardClasses.push("schedule-card--with-image");
           if (item.isTransparent) {
             cardClasses.push("schedule-card--campaign-logo");
@@ -790,12 +795,18 @@
           const deadlineBadge = item.deadline
             ? `<span class="schedule-card__deadline-badge">${getHomeLanguage() === "en" ? "Deadline" : "截止"}</span>`
             : "";
+          const startYear = formatDateYear(item.date);
+          const endYear = item.endDate ? formatDateYear(item.endDate) : startYear;
+          const year = startYear === endYear ? startYear : `${startYear}–${endYear}`;
+          const weekday = item.endDate
+            ? `${formatDateWeekday(item.date, "short")}–${formatDateWeekday(item.endDate, "short")}`
+            : formatDateWeekday(item.date);
           const cardInner = `
             ${media}
             <div class="schedule-card__date">
-              <span class="schedule-card__year">${formatDateYear(item.date)}</span>
-              <span class="schedule-card__day">${formatDateMonthDay(item.date)}</span>
-              <span class="schedule-card__weekday">${formatDateWeekday(item.date)}</span>
+              <span class="schedule-card__year">${year}</span>
+              <span class="schedule-card__day">${formatDateMonthDay(item.date, item.endDate)}</span>
+              <span class="schedule-card__weekday">${weekday}</span>
               ${deadlineBadge}
             </div>
             <div class="schedule-card__body">

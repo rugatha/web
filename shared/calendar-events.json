@@ -112,5 +112,25 @@
     "image": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Flite%2Fc13%2Freading-cfa6ebd3.webp?alt=media",
     "isTransparent": false,
     "deadline": false
+  },
+  {
+    "title": {
+      "zh": "2026 龍山地下城",
+      "en": "2026 D3 Event"
+    },
+    "date": "2026-12-12",
+    "endDate": "2026-12-13",
+    "category": {
+      "zh": "展覽",
+      "en": "Con"
+    },
+    "link": "https://rugatha.com/experience/cons/d3/2026/index.html",
+    "note": {
+      "zh": "創角、速寫、印製 3D 公仔，領取限量贈品！",
+      "en": "Create characters, sketches, print out 3D miniatures, and get your free gifts!"
+    },
+    "image": "assets/cons/d3/2026.jpg",
+    "isTransparent": false,
+    "deadline": false
   }
 ]

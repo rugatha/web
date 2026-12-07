@@ -264,7 +264,7 @@ body {
 .schedule-card {
   position: relative;
   display: grid;
-  grid-template-columns: 104px 1fr;
+  grid-template-columns: var(--schedule-date-width, 104px) 1fr;
   gap: 14px;
   align-items: start;
   padding: 16px;
@@ -303,8 +303,12 @@ body {
 }
 
 .schedule-card--with-image {
-  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-columns: var(--schedule-date-width, 104px) minmax(0, 1fr);
   padding-right: 220px;
+}
+
+.schedule-card--date-range {
+  --schedule-date-width: 116px;
 }
 
 .schedule-card__media {
@@ -366,6 +370,12 @@ body {
   font-size: 28px;
   font-weight: 700;
   line-height: 1.05;
+}
+
+.schedule-card--date-range .schedule-card__day {
+  min-width: 0;
+  font-size: 22px;
+  overflow-wrap: anywhere;
 }
 
 .schedule-card__year {
@@ -1154,7 +1164,7 @@ body {
   }
 
   .schedule-card {
-    grid-template-columns: 88px 1fr;
+    grid-template-columns: var(--schedule-date-width, 88px) 1fr;
   }
 
   .schedule-card--with-image {
@@ -1244,7 +1254,7 @@ body {
 
   .schedule-card,
   .schedule-card--with-image {
-    grid-template-columns: 58px minmax(0, 1fr);
+    grid-template-columns: var(--schedule-date-width, 58px) minmax(0, 1fr);
     min-height: 88px;
     padding: 9px 10px;
     gap: 10px;
@@ -1265,6 +1275,14 @@ body {
 
   .schedule-card__day {
     font-size: clamp(17px, 5.2vw, 20px);
+  }
+
+  .schedule-card--date-range {
+    --schedule-date-width: 76px;
+  }
+
+  .schedule-card--date-range .schedule-card__day {
+    font-size: 15px;
   }
 
   .schedule-card__body {
