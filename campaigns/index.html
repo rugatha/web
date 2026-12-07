@@ -13,25 +13,25 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rugatha Campaigns</title>
+  <title>Campaign Chronicles | Rugatha</title>
   <meta name="description" content="Browse active and completed Rugatha campaigns.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://rugatha.com/campaigns/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rugatha">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Rugatha Campaigns">
+  <meta property="og:title" content="Campaign Chronicles | Rugatha">
   <meta property="og:description" content="Browse active and completed Rugatha campaigns.">
   <meta property="og:url" content="https://rugatha.com/campaigns/">
   <meta property="og:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rugatha Campaigns">
+  <meta name="twitter:title" content="Campaign Chronicles | Rugatha">
   <meta name="twitter:description" content="Browse active and completed Rugatha campaigns.">
   <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
 <link rel="icon" type="image/png" href="../assets/logo/rugatha-favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/rugatha-favicon-32.png">
   <link rel="stylesheet" href="../shared/styles/theme.css">
-  <link rel="stylesheet" href="styles/campaigns.css?v=20261101-portal-standard-1" />
+  <link rel="stylesheet" href="styles/campaigns.css?v=20261207-portal-labels" />
   <!-- Rugatha PWA -->
   <link rel="manifest" href="../manifest.webmanifest">
   <meta name="theme-color" content="#0f2d24">
@@ -42,32 +42,52 @@
   <script defer src="../shared/pwa.js"></script>
   <script src="../shared/language-toggle.js"></script>
 </head>
-<body class="campaign-page-standard" data-lang="zh">
+<body class="campaign-page-standard campaign-portal" data-lang="zh">
   <div class="page">
-    <header class="banner" aria-label="Rugatha banner image">
-      <a href="https://rugatha.com/" class="banner-link" aria-label="前往 Rugatha 首頁">
-        <img class="banner-logo" src="https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Flocations%2Fatlas-cover-firebase%2Freading-c565780a.png?alt=media" alt="Rugatha banner" loading="lazy" />
+    <header class="banner">
+      <a href="/" class="banner-link" aria-label="Rugatha 首頁">
+        <img class="banner-logo" src="https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Flocations%2Fatlas-cover-firebase%2Freading-c565780a.png?alt=media" alt="Rugatha" width="720" height="517" />
       </a>
     </header>
-    <section class="canvas">
+    <main class="canvas">
       <div class="chapter-language-toggle-bar">
         <div class="language-toggle" aria-label="Language">
           <button type="button" data-lang-option="zh" aria-pressed="true" aria-label="目前語言：中文" data-lang-toggle></button>
         </div>
       </div>
-      <div class="portal-grid" aria-label="團務分類">
-        <a class="portal-card portal-card--active" href="active/">
-          <img class="portal-card__icon" src="../assets/logo/rugatha-icon.png" alt="" aria-hidden="true" />
-          <span class="portal-card__label" data-lang-copy="zh">進行中團務</span>
-          <span class="portal-card__label" data-lang-copy="en">Active Campaign</span>
+      <h1 class="portal-title" id="campaign-title">
+        <span data-lang-copy="zh">團錄</span>
+        <span data-lang-copy="en">Campaign Chronicles</span>
+      </h1>
+      <nav class="portal-stage" aria-labelledby="campaign-title">
+        <a class="portal-link portal-link--active" href="active/">
+          <span class="portal-link__art" aria-hidden="true">
+            <img src="../assets/logo/rugatha-icon.png" alt="" width="280" height="280" />
+          </span>
+          <span class="portal-link__copy">
+            <span class="portal-link__label">
+              <span data-lang-copy="zh">進行中團務</span>
+              <span data-lang-copy="en">Active Campaigns</span>
+            </span>
+            <span class="portal-link__description" data-lang-copy="zh">查看團務紀錄</span>
+            <span class="portal-link__description" data-lang-copy="en">View campaign records</span>
+          </span>
         </a>
-        <a class="portal-card portal-card--closed" href="closed/">
-          <img class="portal-card__icon" src="../assets/logo/rugatha-icon-curtain.png" alt="" aria-hidden="true" />
-          <span class="portal-card__label" data-lang-copy="zh">結團團務</span>
-          <span class="portal-card__label" data-lang-copy="en">Closed Campaign</span>
+        <a class="portal-link portal-link--closed" href="closed/">
+          <span class="portal-link__art" aria-hidden="true">
+            <img src="../assets/logo/rugatha-icon-curtain.png" alt="" width="280" height="280" />
+          </span>
+          <span class="portal-link__copy">
+            <span class="portal-link__label">
+              <span data-lang-copy="zh">結團團務</span>
+              <span data-lang-copy="en">Closed Campaigns</span>
+            </span>
+            <span class="portal-link__description" data-lang-copy="zh">回顧團錄紀錄</span>
+            <span class="portal-link__description" data-lang-copy="en">Revisit campaign records</span>
+          </span>
         </a>
-      </div>
-    </section>
+      </nav>
+    </main>
   </div>
   <script src="scripts/app.js"></script>
   <script src="../shared/firebase.config.js"></script>

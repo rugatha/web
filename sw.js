@@ -33,7 +33,7 @@ const PRECACHE_URLS = [
   "/shared/firebase-data.js",
   "/shared/language-toggle.js",
   "/shared/styles/theme.css",
-  "/styles/home.css?v=mobile-logo-150-20260703"
+  "/styles/home.css?v=20261207-scroll-no-glow"
 ];
 
 self.addEventListener("install", (event) => {

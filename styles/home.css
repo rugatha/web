@@ -43,6 +43,8 @@ body {
 }
 
 .hub {
+  --home-scroll-height: clamp(108px, 17vw, 136px);
+  --home-campaign-height: calc(var(--home-scroll-height) + 16px);
   position: relative;
   min-height: 825px;
   display: grid;
@@ -427,98 +429,151 @@ body {
 .campaign-link {
   grid-column: 1 / span 6;
   grid-row: 3;
-  display: block;
-  background: var(--home-bg);
+  display: grid;
+  place-items: center;
+  align-self: center;
 }
 
 .campaign-link-card {
+  --scroll-rolled: 0;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  min-height: 84px;
-  padding: 14px 24px;
-  background: transparent;
-  border: 0;
-  color: #e1cea9;
+  display: grid;
+  place-items: center;
+  width: min(100%, clamp(260px, 52vw, 354px));
+  padding-block: 8px;
+  border-radius: 8px;
   text-decoration: none;
-  transition: color 160ms ease;
 }
 
-.campaign-link-card::before,
-.campaign-link-card::after {
-  content: "";
-  flex: 1 1 auto;
-  height: 7px;
-  background:
-    linear-gradient(rgba(225, 206, 169, 0.72), rgba(225, 206, 169, 0.72)) top / 100% 1px no-repeat,
-    linear-gradient(rgba(225, 206, 169, 0.72), rgba(225, 206, 169, 0.72)) bottom / 100% 1px no-repeat;
-}
-
-.campaign-link-card:hover,
 .campaign-link-card:focus-visible {
-  color: #f2dfb9;
-  outline: none;
+  outline: 2px solid #fae6b5;
+  outline-offset: 2px;
 }
 
-.campaign-link-copy {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-items: center;
-  text-align: center;
-  transform-origin: center;
-  transition: transform 150ms ease;
+.campaign-link-card:focus-visible,
+.campaign-link-card.is-rolling-up {
+  --scroll-rolled: 1;
 }
 
-.campaign-link-card:hover .campaign-link-copy,
-.campaign-link-card:focus-visible .campaign-link-copy,
-.campaign-link-card:active .campaign-link-copy {
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .campaign-link-card:hover {
+    --scroll-rolled: 1;
+  }
 }
 
-.campaign-link-cursor {
+.campaign-link-label {
   position: absolute;
-  right: -26px;
-  bottom: -1px;
-  color: #e1cea9;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", var(--font-title);
-  font-size: 28px;
-  line-height: 1;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
-  pointer-events: none;
-  transform: rotate(-30deg);
-  transform-origin: center;
-  transition: color 150ms ease, transform 150ms ease;
-}
-
-.campaign-link-card:hover .campaign-link-cursor,
-.campaign-link-card:focus-visible .campaign-link-cursor,
-.campaign-link-card:active .campaign-link-cursor {
-  color: #f2dfb9;
-  transform: translate(-2px, -2px) rotate(-30deg) scale(1.05);
-}
-
-.campaign-link-title:first-child {
-  font-family: var(--font-title);
-  font-size: clamp(16px, 1.9vw, 30px);
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: none;
-  color: currentColor;
-}
-
-.campaign-link-title--zh {
-  display: inline-block;
-  font-family: var(--font-title);
-  font-size: clamp(34px, 3.7vw, 54px);
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  line-height: 0.95;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  color: currentColor;
+}
+
+.campaign-scroll {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: calc(100% - 38px);
+  height: var(--home-scroll-height);
+  pointer-events: none;
+}
+
+.campaign-scroll__sheet {
+  position: relative;
+  width: calc(56% * (1 - var(--scroll-rolled)) + 20px * var(--scroll-rolled));
+  height: calc(100% - 26px);
+  transition: width 440ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.campaign-scroll__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-block: 1px solid #bd9353;
+  border-radius: 4% / 8%;
+  box-shadow: 0 5px 10px rgba(15, 28, 22, 0.42);
+  color: #fae0a3;
+  background:
+    linear-gradient(90deg, rgba(7, 27, 21, 0.58), transparent 18% 82%, rgba(7, 27, 21, 0.58)),
+    repeating-linear-gradient(115deg, rgba(232, 193, 120, 0.08) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 38%, #34614e, #17372d);
+}
+
+.campaign-scroll__face::before {
+  content: "";
+  position: absolute;
+  inset: 8px 12px;
+  border-block: 1px solid rgba(226, 181, 102, 0.64);
+  border-radius: 3% / 9%;
+}
+
+.campaign-scroll__title {
+  position: relative;
+  max-width: calc(100% - 26px);
+  opacity: calc(1 - var(--scroll-rolled));
+  font: 700 clamp(17px, 4.2vw, 23px) / 1.15 var(--font-display);
+  text-align: center;
+  text-shadow: 0 2px 2px #14271f;
+  transition: opacity 130ms ease calc(240ms * (1 - var(--scroll-rolled)));
+}
+
+.campaign-scroll__title .home-i18n-zh {
+  font: 700 clamp(24px, 5.8vw, 30px) / 1 var(--font-title);
+  letter-spacing: 0.12em;
+  padding-left: 0.12em;
+}
+
+.campaign-scroll__roller {
+  position: absolute;
+  inset-block: -4px;
+  width: 20px;
+  border: 1px solid #8b6338;
+  border-radius: 45% / 5%;
+  background:
+    linear-gradient(90deg, #8a5b36, #e1bd85 35%, #f4d299 50%, #b38c5c 76%, #684122),
+    #b0824f;
+  box-shadow: 1px 3px 5px rgba(41, 25, 14, 0.45);
+}
+
+.campaign-scroll__roller--left {
+  left: -10px;
+}
+
+.campaign-scroll__roller--right {
+  right: -10px;
+}
+
+.campaign-scroll__roller::before,
+.campaign-scroll__roller::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 26px;
+  height: 11px;
+  border: 1px solid #7b5524;
+  border-radius: 45% / 40%;
+  background: linear-gradient(90deg, #644724, #c4934e 35%, #f6d38e 52%, #9a6c32 77%, #634421);
+  box-shadow: 0 1px 3px rgba(47, 31, 17, 0.48);
+  transform: translateX(-50%);
+}
+
+.campaign-scroll__roller::before {
+  top: -6px;
+}
+
+.campaign-scroll__roller::after {
+  bottom: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-scroll__sheet,
+  .campaign-scroll__title {
+    transition: none;
+  }
 }
 
 .about-link {
@@ -662,7 +717,6 @@ body {
     --mobile-portal-icon-size: clamp(34px, 10.8vw, 58px);
     --mobile-portal-row-height: calc(var(--mobile-portal-icon-size) + 52px);
     --mobile-gap: 10px;
-    --mobile-campaign-height: 68px;
     --mobile-about-height: 74px;
     --mobile-auth-height: 76px;
     --mobile-stage-height: calc(100vh - var(--mobile-auth-height));
@@ -689,11 +743,17 @@ body {
     --mobile-lower-spacer: max(
       28px,
       calc(
+        (var(--mobile-stage-height) + var(--mobile-title-height)) / 2 +
+        8px -
+        var(--mobile-portal-row-height) -
+        (var(--mobile-gap) * 2)
+      ),
+      calc(
         var(--mobile-stage-height) -
         var(--mobile-hub-padding-top) -
         var(--mobile-hub-padding-bottom) -
         var(--mobile-portal-row-height) -
-        var(--mobile-campaign-height) -
+        var(--home-campaign-height) -
         var(--mobile-about-height) -
         (var(--mobile-gap) * 3)
       )
@@ -704,7 +764,7 @@ body {
     grid-template-rows:
       var(--mobile-portal-row-height)
       var(--mobile-lower-spacer)
-      var(--mobile-campaign-height)
+      var(--home-campaign-height)
       var(--mobile-about-height)
       auto
       auto;
@@ -885,25 +945,6 @@ body {
     align-self: center;
   }
 
-  .campaign-link-card {
-    min-height: var(--mobile-campaign-height);
-    padding: 10px 16px;
-  }
-
-  .campaign-link-cursor {
-    right: -20px;
-    bottom: -1px;
-    font-size: 21px;
-  }
-
-  .campaign-link-title:first-child {
-    font-size: clamp(12px, 3.5vw, 18px);
-  }
-
-  .campaign-link-title--zh {
-    font-size: clamp(29px, 7.2vw, 40px);
-  }
-
   .about-link {
     grid-row: 4;
     align-self: end;
@@ -921,6 +962,7 @@ body {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
+    min-height: var(--mobile-about-height);
   }
 
   .about-link-card::after {
@@ -962,15 +1004,13 @@ body {
 
 @media (min-width: 901px) {
   .hub {
-    --home-about-height: clamp(92px, 12vh, 118px);
-    --home-hero-height: clamp(280px, calc(100vh - var(--home-about-height) - 176px), 540px);
-    grid-template-rows: var(--home-hero-height) var(--home-about-height) auto auto;
+    --home-hero-height: clamp(280px, calc(100vh - var(--home-campaign-height) - 176px), 540px);
+    grid-template-rows: var(--home-hero-height) var(--home-campaign-height) auto auto;
   }
 
   @supports (height: 100svh) {
     .hub {
-      --home-about-height: clamp(92px, 12svh, 118px);
-      --home-hero-height: clamp(280px, calc(100svh - var(--home-about-height) - 176px), 540px);
+      --home-hero-height: clamp(280px, calc(100svh - var(--home-campaign-height) - 176px), 540px);
     }
   }
 
@@ -1124,7 +1164,6 @@ body {
   }
 
   .about-link-card {
-    min-height: var(--mobile-about-height);
     padding: 10px 5px 12px;
   }
 
