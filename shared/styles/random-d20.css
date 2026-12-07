@@ -1,0 +1,17 @@
+.random-d20-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.random-d20-visual canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.random-d20-visual.is-rolling img {
+  visibility: hidden;
+}

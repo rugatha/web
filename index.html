@@ -31,7 +31,8 @@
 <link rel="icon" type="image/png" href="assets/logo/rugatha-favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/rugatha-favicon-32.png">
   <link rel="stylesheet" href="shared/styles/theme.css">
-  <link rel="stylesheet" href="styles/home.css?v=20261207-calendar-date-range">
+  <link rel="stylesheet" href="styles/home.css?v=20261207-random-d20-roll">
+  <link rel="stylesheet" href="shared/styles/random-d20.css">
   <link rel="stylesheet" href="experience/current-event.css?v=20261101-compact-actions">
   <style>
     .auth-entry {
@@ -320,7 +321,11 @@
   </div>
   <div class="page">
     <main class="hub" aria-label="Rugatha portals">
-      <img class="home-d20" src="assets/others/d20.png" width="72" height="72" alt="點擊隨機前往 Rugatha 頁面">
+      <button class="home-d20" type="button" data-random-page="homepage" aria-label="隨機前往 Rugatha 頁面">
+        <span class="random-d20-visual">
+          <img src="toolbox/icons/d20-front.webp" width="72" height="72" alt="" draggable="false">
+        </span>
+      </button>
       <section class="banner-core" aria-label="Rugatha">
         <span class="banner-text banner-text--top">Your Path Begins in</span>
         <span class="banner-flip banner-flip--mobile" tabindex="0" role="button" aria-label="Rugatha" aria-pressed="false">
@@ -537,7 +542,7 @@
   </dialog>
 
   <script src="shared/rugatha.config.js"></script>
-  <script type="module" src="shared/random-page.js"></script>
+  <script type="module" src="shared/random-page.js?v=20261207-d20-outline"></script>
   <script src="shared/firebase.config.js"></script>
   <script type="module" src="experience/current-event.js?v=20261101-home"></script>
   <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>

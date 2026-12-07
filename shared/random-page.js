@@ -73,45 +73,85 @@ const getRandomDestinations = () => {
   return randomDestinations;
 };
 
-const trackD20Click = () => {
+const trackD20Click = (button) => {
   if (typeof window.gtag !== "function") return;
 
   window.gtag("event", "d20_click", {
-    button_location: document.querySelector("[data-random-page]") ? "member" : "homepage",
-    button_asset: "others/d20.png"
+    button_location: button.dataset.randomPage,
+    button_asset: "toolbox/icons/d20-front.webp"
   });
 };
 
-const navigateToRandomLeafPage = async () => {
-  trackD20Click();
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const activeSpins = new WeakMap();
+const canSpin = () => !reducedMotion.matches && !document.hidden;
 
-  const destinations = await getRandomDestinations();
-  if (!destinations.length) return;
+const spinD20 = async (button) => {
+  const visual = button.querySelector(".random-d20-visual");
+  if (!visual || !canSpin()) return;
 
-  const destination = destinations[Math.floor(Math.random() * destinations.length)];
-  window.location.assign(new URL(destination, siteRoot).href);
+  try {
+    const { animateDice, createDie } = await import("./dice-animation.js?v=20261207-d20-outline");
+    if (!visual.isConnected || !canSpin()) return;
+
+    activeSpins.get(visual)?.();
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    const die = createDie(canvas, 20, { rounded: true, startFaceForward: true, insetOutline: true });
+    if (!die) return;
+
+    await new Promise((resolve, reject) => {
+      let cancel;
+      const finish = () => {
+        cancel?.();
+        die.dispose();
+        canvas.remove();
+        visual.classList.remove("is-rolling");
+        document.removeEventListener("visibilitychange", finish);
+        activeSpins.delete(visual);
+        resolve();
+      };
+
+      try {
+        visual.append(canvas);
+        die.resize(canvas.getBoundingClientRect());
+        die.aim(20);
+        visual.classList.add("is-rolling");
+        activeSpins.set(visual, finish);
+        document.addEventListener("visibilitychange", finish);
+        cancel = animateDice([die], finish);
+      } catch (error) {
+        reject(error);
+        finish();
+      }
+    });
+  } catch (error) {
+    console.warn("Unable to animate the random page d20", error);
+  }
 };
 
-const setupRandomD20 = () => {
-  const d20 = document.querySelector(".home-d20");
-  if (!d20) return;
+let navigating = false;
 
-  d20.setAttribute("role", "button");
-  d20.setAttribute("tabindex", "0");
-  d20.setAttribute("aria-label", "隨機前往 Rugatha 頁面");
-  d20.addEventListener("click", navigateToRandomLeafPage);
-  d20.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      navigateToRandomLeafPage();
-    }
-  });
-};
+// Delegate events because member cards are rebuilt on language and bookmark updates.
+document.addEventListener("pointerover", (event) => {
+  const button = event.target.closest?.("[data-random-page]");
+  if (button && !navigating && event.pointerType !== "touch" && !button.contains(event.relatedTarget)) {
+    void spinD20(button);
+  }
+});
 
-setupRandomD20();
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest?.("[data-random-page]");
+  if (!button || navigating) return;
 
-// Member cards are rebuilt on language and bookmark updates.
-// Delegate clicks so newly rendered random-page buttons remain interactive.
-document.addEventListener("click", (event) => {
-  if (event.target.closest?.("[data-random-page]")) return navigateToRandomLeafPage();
+  navigating = true;
+  try {
+    trackD20Click(button);
+    const [destinations] = await Promise.all([getRandomDestinations(), spinD20(button)]);
+    if (!destinations.length) return;
+    const destination = destinations[Math.floor(Math.random() * destinations.length)];
+    window.location.assign(new URL(destination, siteRoot).href);
+  } finally {
+    navigating = false;
+  }
 });

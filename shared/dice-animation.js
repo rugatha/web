@@ -205,11 +205,13 @@ const resizeObserver = new ResizeObserver(entries => {
   for (const { target, contentRect } of entries) liveDice.get(target)?.resize(contentRect);
 });
 
-function trace(context, points) {
+function trace(context, ...polygons) {
   context.beginPath();
-  context.moveTo(...points[0]);
-  for (let i = 1; i < points.length; i++) context.lineTo(...points[i]);
-  context.closePath();
+  for (const points of polygons) {
+    context.moveTo(...points[0]);
+    for (let i = 1; i < points.length; i++) context.lineTo(...points[i]);
+    context.closePath();
+  }
 }
 
 function markFace(context, face, points, center, right, down, label, isLogo) {
@@ -247,7 +249,7 @@ function markFace(context, face, points, center, right, down, label, isLogo) {
   context.restore();
 }
 
-function drawDie(context, width, height, mesh, markings, logoIndex, orientation, lift) {
+function drawDie(context, width, height, mesh, markings, logoIndex, orientation, lift, insetOutline) {
   const size = Math.min(width, height);
   const radius = size * 0.403;
   const centerX = width / 2;
@@ -305,10 +307,19 @@ function drawDie(context, width, height, mesh, markings, logoIndex, orientation,
     context.fillStyle = gradient;
     context.fill();
     const edgeOpacity = mesh.bevels ? 0.26 + 0.36 * illumination : 0.54 + 0.42 * illumination;
-    context.strokeStyle = `rgba(245, 206, 138, ${edgeOpacity})`;
-    context.lineWidth = Math.max(0.75, size * 0.003);
-    context.lineJoin = 'round';
-    context.stroke();
+    const edgeColor = `rgba(245, 206, 138, ${edgeOpacity})`;
+    if (insetOutline) {
+      // Keep the icon's gold trim inside each face so it narrows as the face turns away.
+      const inset = factor => points.map(([x, y]) => [cx + (x - cx) * factor, cy + (y - cy) * factor]);
+      trace(context, inset(0.99), inset(0.965));
+      context.fillStyle = edgeColor;
+      context.fill('evenodd');
+    } else {
+      context.strokeStyle = edgeColor;
+      context.lineWidth = Math.max(0.75, size * 0.003);
+      context.lineJoin = 'round';
+      context.stroke();
+    }
 
     const right = project(add(center, scale(rotate(orientation, face.right), 0.04)));
     const down = project(subtract(center, scale(rotate(orientation, face.up), 0.04)));
@@ -316,7 +327,7 @@ function drawDie(context, width, height, mesh, markings, logoIndex, orientation,
   });
 }
 
-export function createDie(canvas, kind, { rounded = false, startFaceForward = false } = {}) {
+export function createDie(canvas, kind, { rounded = false, startFaceForward = false, insetOutline = false } = {}) {
   const context = canvas.getContext('2d');
   if (!context) return;
   const percentile = kind === 'ones' || kind === 'tens';
@@ -345,7 +356,7 @@ export function createDie(canvas, kind, { rounded = false, startFaceForward = fa
 
   const die = {
     draw() {
-      if (width && height && visible) drawDie(context, width, height, mesh, markings, logoIndex, orientation, lift);
+      if (width && height && visible) drawDie(context, width, height, mesh, markings, logoIndex, orientation, lift, insetOutline);
     },
     resize(bounds) {
       width = bounds.width;

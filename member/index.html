@@ -31,6 +31,7 @@
 <link rel="icon" type="image/png" href="../assets/logo/rugatha-favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/rugatha-favicon-32.png">
   <link rel="stylesheet" href="../shared/styles/theme.css">
+  <link rel="stylesheet" href="../shared/styles/random-d20.css">
   <style>
     :root {
       --member-ink: #f4f7f3;
@@ -1024,6 +1025,8 @@
     .bookmark-card__title { white-space: normal; overflow-wrap: anywhere; }
     .journal-tile-image, .bookmark-random-symbol { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #263a35; }
     .journal-tile-image[src$="rugatha-icon.png"] { object-fit: contain; padding: 18px; }
+    .bookmark-card__random .random-d20-visual { border-radius: 8px; background: #263a35; }
+    .bookmark-card__random .journal-tile-image { object-fit: contain; }
     .bookmark-random-symbol { display: grid; place-items: center; color: var(--member-accent); font-size: 4.5rem; font-weight: 300; }
     .bookmark-card__remove { align-self: flex-end; width: 28px; height: 28px; padding: 0; }
     .fate-count { color: var(--member-accent); font-variant-numeric: tabular-nums; font-size: .9rem; }
@@ -1476,7 +1479,7 @@
       loadCharacterPortrait
     } from "../shared/character-sheets.js?v=20261026-member-dashboard-1";
 
-    import "../shared/random-page.js?v=20261026-member-dashboard-2";
+    import "../shared/random-page.js?v=20261207-d20-outline";
     import { choiceShare, normalizeFatePath, availableFateNpcs, pickFateNpc } from "../shared/member-fate.js?v=20261026-member-dashboard-4";
     import { bookmarkDisplayTitle } from "../shared/member-bookmarks.js?v=20261026-bookmark-titles-1";
     import { getBookmarkVisual, MEMBER_FALLBACK_IMAGE } from "../shared/member-visuals.js?v=20261026-member-dashboard-3";
@@ -2226,15 +2229,14 @@
       const randomButton = document.createElement("button");
       randomButton.type = "button";
       randomButton.className = "bookmark-card__link bookmark-card__random";
-      randomButton.dataset.randomPage = "";
+      randomButton.dataset.randomPage = "member";
       const randomTitle = document.createElement("span");
       randomTitle.className = "bookmark-card__title";
       randomTitle.textContent = dictionary.randomPage;
-      const questionMark = document.createElement("span");
-      questionMark.className = "bookmark-random-symbol";
-      questionMark.textContent = "?";
-      questionMark.setAttribute("aria-hidden", "true");
-      randomButton.append(questionMark, randomTitle);
+      const randomVisual = document.createElement("span");
+      randomVisual.className = "random-d20-visual";
+      randomVisual.append(makeJournalImage("../toolbox/icons/d20-front.webp"));
+      randomButton.append(randomVisual, randomTitle);
       randomCard.append(randomButton);
       bookmarkListEl.append(randomCard);
     };
