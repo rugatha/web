@@ -861,6 +861,16 @@
   {
     "type": "event",
     "era": "new-dranison",
+    "tag": "rugatha-plus",
+    "date": "15051.05.21",
+    "titleZh": "龍恩取得巫妖之眼",
+    "titleEn": "Ron Obtains the Lich’s Eye",
+    "descZh": "尖頂寺未能從僧人交出的雙眼中找到巫妖之眼。德里昂與蒂雅菈在紐芬掩護下，將私藏的巫妖之眼送給龍恩。\n龍恩取得最後一件巫妖寶物後，對兩人滅口。兩名長老死後再次睜眼。",
+    "descEn": "Peak Temple failed to find the lich’s eye among the eyes surrendered by the monks. With Newfen covering for them, Derion and Tiara delivered the eye they had concealed to Ron.\nAfter taking possession of the last lich relic, Ron silenced the two elders. Both opened their eyes again after death."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
     "titleZh": "抵達覆羽莊園",
     "titleEn": "Arriving the Feathered Estate",
     "tag": "rugatha-lite",

@@ -39,6 +39,7 @@ const element = (tag, text, className) => {
   return node;
 };
 const customOption = question => question.options.length + 1;
+const isFreeResponse = question => question.options.length === 0;
 const allCharacters = () => Object.values(config.groups).flat();
 const accessPath = () => {
   const [arc, chapter] = config.chapterKey.split('/');
@@ -50,12 +51,13 @@ const portrait = person => {
   img.alt = person.name;
   return img;
 };
-const voter = (person, submitted) => {
+const voter = (person, submitted, freeResponse = false) => {
   const node = element('div', undefined, 'adventure-voter');
   node.append(portrait(person), element('span', bilingual(person.name, person.nameEn)));
   if (submitted !== undefined) node.append(element('small', submitted
     ? bilingual('已提交', 'Submitted')
-    : bilingual('未提交・預設第一項', 'Not submitted · defaults to 1'), 'adventure-submission-status'));
+    : freeResponse ? bilingual('未提交', 'Not submitted')
+      : bilingual('未提交・預設第一項', 'Not submitted · defaults to 1'), 'adventure-submission-status'));
   return node;
 };
 function lock(message = bilingual('請輸入角色密碼。', 'Please enter your character password.')) {
@@ -75,7 +77,9 @@ function showChapter() {
   root.closest('.campaign-detail').hidden = false;
   if (!document.querySelector('script[data-temp-content]')) {
     const script = element('script');
-    script.src = new URL('./chapter-content.js?v=20261029-language-1', import.meta.url).href;
+    const contentScriptUrl = new URL('./chapter-content.js', import.meta.url);
+    contentScriptUrl.searchParams.set('v', revision || '20261029-language-1');
+    script.src = contentScriptUrl.href;
     script.dataset.tempContent = 'true';
     document.body.append(script);
   }
@@ -86,14 +90,18 @@ function renderResults(target, question, answers, people) {
   const makeRow = (text, voters) => {
     const row = element('div', undefined, `adventure-result ${voters.length ? 'is-chosen' : 'is-empty'}`);
     const icons = element('div', undefined, 'adventure-voters');
-    voters.forEach(person => icons.append(voter(person, reviewMode ? answers.has(person.id) : undefined)));
+    voters.forEach(person => icons.append(voter(person, reviewMode ? answers.has(person.id) : undefined, isFreeResponse(question))));
     row.append(icons, element('p', text, 'adventure-result-text'));
     target.append(row);
   };
   question.options.forEach((text, index) => makeRow(bilingual(`${index + 1}. ${text}`, `${index + 1}. ${question.en?.options[index] || text}`), people.filter(person => (answers.get(person.id)?.option ?? 1) === index + 1)));
   const custom = people.filter(person => answers.get(person.id)?.option === customOption(question));
-  if (question.showCustomOption && !custom.length) makeRow(bilingual(`${customOption(question)}. ${question.customLabel}`, `${customOption(question)}. ${question.en?.customLabel || question.customLabel}`), []);
+  if (question.showCustomOption && !custom.length && !isFreeResponse(question)) makeRow(bilingual(`${customOption(question)}. ${question.customLabel}`, `${customOption(question)}. ${question.en?.customLabel || question.customLabel}`), []);
   custom.forEach(person => makeRow(answers.get(person.id).customText, [person]));
+  if (reviewMode && isFreeResponse(question)) {
+    const unanswered = people.filter(person => !answers.has(person.id));
+    if (unanswered.length) makeRow(bilingual('未提交答案', 'No answer submitted'), unanswered);
+  }
 }
 function renderQuestion(question) {
   const people = config.groups[question.group];
@@ -112,7 +120,9 @@ function renderQuestion(question) {
     options.setAttribute('role', 'group');
     options.setAttribute('aria-label', '選擇答案');
     let selected = 1, saving = false, loaded = false;
-    const buttons = [...question.options, question.customLabel].map((text, index) => {
+    const freeResponse = isFreeResponse(question);
+    const choices = freeResponse ? [] : [...question.options, question.customLabel];
+    const buttons = choices.map((text, index) => {
       const button = element('button', bilingual(`${index + 1}. ${text}`, `${index + 1}. ${[...(question.en?.options || question.options), question.en?.customLabel || question.customLabel][index]}`), 'adventure-option');
       button.type = 'button';
       button.addEventListener('click', () => { selected = index + 1; sync(); });
@@ -137,7 +147,8 @@ function renderQuestion(question) {
       custom.disabled = saving || !loaded;
       confirm.disabled = saving || !loaded || window.RUGATHA_FEATURE_FLAGS?.dataWritesEnabled === false;
     };
-    answerForm.append(options, customLabel, custom, confirm, message);
+    if (!freeResponse) answerForm.append(options);
+    answerForm.append(customLabel, custom, confirm, message);
     section.append(answerForm);
     sync();
     const answerRef = doc(db, answersPath, character.id);
@@ -148,7 +159,10 @@ function renderQuestion(question) {
         custom.value = snapshot.data().customText;
       }
       loaded = true;
-      setText(message, snapshot.exists() ? bilingual('已載入你的答案；可以修改後再次確認。', 'Your answer is loaded; you can edit and confirm it again.') : bilingual('尚未送出答案時，視為選擇第一項；確認後儲存你的選擇。', 'Your default is option 1 until you submit. Confirm to save your choice.'));
+      const prompt = freeResponse
+        ? bilingual('填寫後按確認以儲存答案。', 'Write your answer and confirm to save it.')
+        : bilingual('尚未送出答案時，視為選擇第一項；確認後儲存你的選擇。', 'Your default is option 1 until you submit. Confirm to save your choice.');
+      setText(message, snapshot.exists() ? bilingual('已載入你的答案；可以修改後再次確認。', 'Your answer is loaded; you can edit and confirm it again.') : prompt);
       sync();
     }, () => { setText(message, bilingual('無法讀取答案，請重新解鎖或檢查連線。', 'Unable to load your answer. Unlock again or check your connection.')); }));
     answerForm.addEventListener('submit', async event => {
@@ -191,7 +205,9 @@ function renderQuestion(question) {
     renderResults(results, question, answers, people);
     if (reviewMode) {
       const submitted = people.filter(person => answers.has(person.id)).length;
-      setText(resultStatus, bilingual(`已提交 ${submitted} / ${people.length} 人；未提交者顯示預設第一項。`, `${submitted} / ${people.length} submitted; unanswered characters default to option 1.`));
+      setText(resultStatus, isFreeResponse(question)
+        ? bilingual(`已提交 ${submitted} / ${people.length} 人。`, `${submitted} / ${people.length} submitted.`)
+        : bilingual(`已提交 ${submitted} / ${people.length} 人；未提交者顯示預設第一項。`, `${submitted} / ${people.length} submitted; unanswered characters default to option 1.`));
     } else {
       resultStatus.textContent = '';
       resultStatus.hidden = true;
@@ -217,7 +233,10 @@ async function start() {
   }
   if (!/^[\w-]+\/[\w-]+$/.test(config.chapterKey)) throw new Error('章節 key 格式錯誤');
   for (const question of config.questions) {
-    if (!config.groups[question.group] || ![3, 4, 5].includes(question.options.length) || !/^[\w-]+$/.test(question.id)) throw new Error('題目設定錯誤');
+    const validOptions = isFreeResponse(question)
+      ? question.showCustomOption === true && Boolean(question.customLabel)
+      : [3, 4, 5].includes(question.options.length);
+    if (!config.groups[question.group] || !validOptions || !/^[\w-]+$/.test(question.id)) throw new Error('題目設定錯誤');
   }
   if (!window.RUGATHA_FIREBASE_CONFIG || window.RUGATHA_FEATURE_FLAGS?.firebaseEnabled === false) throw new Error('Firebase 尚未啟用');
   const app = getApps()[0] || initializeApp(window.RUGATHA_FIREBASE_CONFIG);
