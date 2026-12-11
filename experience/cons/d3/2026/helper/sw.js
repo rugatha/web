@@ -1,4 +1,4 @@
-const CACHE = 'd3-helper-shell-v4';
+const CACHE = 'd3-helper-shell-v6';
 // Static UI only. Never cache authentication responses or registration data.
 const SHELL = [
   '/experience/cons/d3/2026/helper/', '/experience/cons/d3/2026/helper/index.html', '/experience/cons/d3/2026/helper/manifest.webmanifest',

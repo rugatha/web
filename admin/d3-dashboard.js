@@ -12,7 +12,144 @@ const phoneText = value => {
 };
 const addonSelect = (row, field, label, busy) => `<select data-d3-addon="${field}" data-d3-id="${esc(row.id)}" aria-label="${esc(row.name)}的${label}" ${busy?'disabled':''}><option value="false" ${!row[field]?'selected':''}>未加購</option><option value="true" ${row[field]?'selected':''}>有加購</option></select>`;
 const dateText = value => value?.toDate ? value.toDate().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}) : '未記錄';
+
+function createD3PrintPanel(context) {
+  const collection = 'd3PrintOrders';
+  const tableId = 'd3-print-table';
+  const form = $('d3-print-form');
+  const editor = $('d3-print-editor');
+  const add = $('d3-print-add');
+  const close = $('d3-print-close');
+  const save = $('d3-print-save');
+  const status = $('d3-print-status');
+  const error = $('d3-print-error');
+  const fields = ['name', 'phone', 'email', 'store', 'note'];
+  let rows, loading = false, saving = false, orderId, editing;
+
+  function current(generation) {
+    const state = context();
+    return state.authenticated && state.generation === generation;
+  }
+
+  async function load() {
+    const { authenticated, db, sdk, generation } = context();
+    if (!authenticated || loading || saving) return;
+    loading = true;
+    add.disabled = true;
+    status.textContent = '正在讀取印製登記…';
+    try {
+      const result = await sdk.getDocs(sdk.collection(db, collection));
+      if (!current(generation)) return;
+      rows = result.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+      status.textContent = `${rows.length} 筆印製登記`;
+      dataTable(tableId, [
+        { id: 'name', label: '收件人姓名', value: row => row.name },
+        { id: 'phone', label: '收件人電話', value: row => phoneText(row.phone) },
+        { id: 'email', label: '收件人 email', value: row => row.email },
+        { id: 'store', label: '7-11 店名', value: row => row.store },
+        { id: 'note', label: '備註', value: row => row.note },
+        { id: 'createdAt', label: '登記時間', type: 'date', value: row => row.createdAt, html: row => esc(dateText(row.createdAt)) },
+        { id: 'edit', label: '操作', value: () => '', html: row => `<button type="button" class="button" data-d3-print-edit="${esc(row.id)}" aria-label="編輯 ${esc(row.name)} 的印製登記">編輯</button>` },
+      ], rows, { defaultSort: { id: 'createdAt', direction: 'desc' }, lockOrder: true });
+    } catch (loadError) {
+      if (!current(generation)) return;
+      rows = null;
+      $(tableId).replaceChildren();
+      status.textContent = loadError.code === 'permission-denied'
+        ? 'Firestore 拒絕讀取印製登記。請確認工作人員身分及印製登記規則是否已發布。'
+        : '無法讀取印製登記，請按「重新整理報名資料」重試。';
+    } finally {
+      if (current(generation)) {
+        loading = false;
+        add.disabled = !rows;
+      }
+    }
+  }
+
+  function open(row) {
+    const { authenticated, db, sdk } = context();
+    if (!authenticated || !rows || loading || saving) return;
+    form.reset();
+    editing = Boolean(row);
+    orderId = row?.id ?? sdk.doc(sdk.collection(db, collection)).id;
+    if (row) {
+      for (const field of fields) form.elements[field].value = row[field];
+    }
+    $('d3-print-editor-title').textContent = editing ? '編輯印製登記' : '新增印製登記';
+    error.textContent = '';
+    editor.showModal();
+  }
+
+  add.addEventListener('click', () => open());
+  $(tableId).addEventListener('click', event => {
+    const button = event.target.closest('[data-d3-print-edit]');
+    const row = button && rows?.find(row => row.id === button.dataset.d3PrintEdit);
+    if (row) open(row);
+  });
+  close.addEventListener('click', () => editor.close());
+  editor.addEventListener('cancel', event => {
+    if (saving) event.preventDefault();
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const { authenticated, db, sdk, generation } = context();
+    if (!authenticated || !orderId || saving || !form.reportValidity()) return;
+
+    const order = Object.fromEntries(fields.map(field => [field, form.elements[field].value.trim()]));
+    if (!order.name || !/^[+0-9() \-]{8,30}$/.test(order.phone)) {
+      error.textContent = '請填寫收件人姓名與完整電話。';
+      return;
+    }
+    if (order.email && !/^[^\s@]+@[^\s@]+[.][^\s@]+$/.test(order.email)) {
+      error.textContent = '請填寫有效的收件人 email。';
+      return;
+    }
+    saving = save.disabled = close.disabled = true;
+    error.textContent = '正在儲存…';
+    const ref = sdk.doc(db, collection, orderId);
+    try {
+      if (editing) {
+        await sdk.updateDoc(ref, { ...order, updatedAt: sdk.serverTimestamp() });
+      } else {
+        // Keep the same document if the create succeeded before a retry.
+        await sdk.runTransaction(db, async tx => {
+          if (!(await tx.get(ref)).exists()) {
+            // The deployed Firestore rules still require a positive quantity on create.
+            tx.set(ref, { ...order, quantity: 1, createdAt: sdk.serverTimestamp() });
+          }
+        });
+      }
+      if (!current(generation)) return;
+      editor.close();
+      if (!editing) resetTablePage(tableId);
+      saving = false;
+      await load();
+    } catch {
+      if (current(generation)) error.textContent = '無法儲存印製登記，請確認連線及工作人員權限後重試。';
+    } finally {
+      if (current(generation)) saving = save.disabled = close.disabled = false;
+    }
+  });
+
+  return {
+    load,
+    render() {
+      if (rows === undefined) void load();
+    },
+    reset() {
+      rows = orderId = undefined;
+      editing = loading = saving = save.disabled = close.disabled = false;
+      add.disabled = true;
+      editor.close();
+      form.reset();
+      error.textContent = status.textContent = '';
+      $(tableId).replaceChildren();
+    },
+  };
+}
+
 export function createD3Dashboard(context) {
+  const printPanel = createD3PrintPanel(context);
   let rows = null, slots = [], loading = false, busy = false, revision = 0;
   const valid = (ticket, generation) => context().authenticated && context().generation === generation && ticket === revision;
   async function load() {
@@ -36,6 +173,7 @@ export function createD3Dashboard(context) {
   }
   function render() {
     if (!context().authenticated) return;
+    printPanel.render();
     if (rows === null) { if (!loading) void load(); return; }
     const selected = $('d3-slot').value;
     const search = $('d3-search').value.trim().toLowerCase();
@@ -80,7 +218,10 @@ export function createD3Dashboard(context) {
   slotIds.forEach(id=>$('d3-slot').add(new Option(slotLabel(id),id)));
   $('d3-slot').addEventListener('change',()=>{resetTablePage('d3-table');render();});
   $('d3-search').addEventListener('input',()=>{resetTablePage('d3-table');render();});
-  $('d3-refresh').addEventListener('click',()=>void load());
+  $('d3-refresh').addEventListener('click',()=>{
+    void load();
+    void printPanel.load();
+  });
   const editor = $('d3-editor');
   let addingId = null;
   function total() { return d3Total($('d3-add-slot').value,$('d3-add-miniature').checked,Number($('d3-add-party').value)); }
@@ -209,5 +350,5 @@ export function createD3Dashboard(context) {
     } catch(error){if(valid(ticket,generation))$('d3-shipping-error').textContent=error.code==='permission-denied'?'無法儲存：請確認此筆仍有加購 3D、四項寄送資料完整且格式正確，再重新整理後重試。':`儲存失敗：${error.message}。`;}
     finally{if(valid(ticket,generation)){busy=false;$('d3-shipping-save').disabled=false;$('d3-shipping-close').disabled=false;}}
   });
-  return {render,reset(){shippingEditor.close();shippingId=null;$('d3-shipping-form').reset();$('d3-shipping-booking').textContent='';$('d3-shipping-error').textContent='';editor.close();addingId=null;busy=false;$('d3-add-form').reset();$('d3-add-error').textContent='';$('d3-add-save').disabled=false;$('d3-add-close').disabled=false;revision++;rows=null;slots=[];loading=false;for(const id of ['d3-slots','d3-summary','d3-table','d3-status'])$(id).replaceChildren();$('d3-slot').value='all';$('d3-search').value='';}};
+  return {render,reset(){printPanel.reset();shippingEditor.close();shippingId=null;$('d3-shipping-form').reset();$('d3-shipping-booking').textContent='';$('d3-shipping-error').textContent='';editor.close();addingId=null;busy=false;$('d3-add-form').reset();$('d3-add-error').textContent='';$('d3-add-save').disabled=false;$('d3-add-close').disabled=false;revision++;rows=null;slots=[];loading=false;for(const id of ['d3-slots','d3-summary','d3-table','d3-status'])$(id).replaceChildren();$('d3-slot').value='all';$('d3-search').value='';}};
 }

@@ -1,6 +1,6 @@
 import { setupAdminNavigation } from './navigation.js?v=20261101-mobile';
 import { createSubscriptionsDashboard } from './subscriptions-dashboard.js?v=20261101-history';
-import { createD3Dashboard } from './d3-dashboard.js?v=20261128-2h';
+import { createD3Dashboard } from './d3-dashboard.js?v=20261211-print-2';
 import { createFeedbackDashboard } from './feedback-dashboard.js?v=20261026-forms-8';
 import { createExperienceDashboard } from './experience-dashboard.js?v=20261108-dm-note-save-fix';
 import { getSiteAuth } from '/shared/auth-session.js?v=20261019-character-books-1';

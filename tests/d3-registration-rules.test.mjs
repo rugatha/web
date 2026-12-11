@@ -27,6 +27,39 @@ test('public counts and private answers, server total validation',async()=>{
  const admin=env.authenticatedContext('admin',{admin:true}).firestore();
  await assertSucceeds(sdk.getDoc(sdk.doc(admin,'d3Registrations',id)));
 });
+
+test('print-only orders are private staff records independent of slots and registrations', async () => {
+ const admin = env.authenticatedContext('admin', { admin: true }).firestore();
+ const helper = env.authenticatedContext('d3-helper-2026').firestore();
+ const member = env.authenticatedContext('ordinary-user').firestore();
+ const orderRef = firestore => sdk.doc(firestore, 'd3PrintOrders', id);
+ const order = {
+  name: '收件人', phone: '0912-345-678', quantity: 3, email: '',
+  store: '', note: '自備模型', createdAt: sdk.serverTimestamp(),
+ };
+ await seed({ registrationOpen: false, registeredPlayers: 2 });
+ for (const outsider of [db, member]) {
+  await assertFails(sdk.setDoc(orderRef(outsider), order));
+  await assertFails(sdk.getDocs(sdk.collection(outsider, 'd3PrintOrders')));
+ }
+ for (const patch of [{ slotId }, { quantity: 0 }, { quantity: 1.5 }, { email: 'invalid' }, { name: ' ' }]) {
+  await assertFails(sdk.setDoc(orderRef(admin), { ...order, ...patch }));
+ }
+ await assertSucceeds(sdk.setDoc(orderRef(helper), order));
+ await assertSucceeds(sdk.getDocs(sdk.collection(admin, 'd3PrintOrders')));
+ const update = { quantity: 4, email: 'print@example.com', updatedAt: sdk.serverTimestamp() };
+ await assertSucceeds(sdk.updateDoc(orderRef(admin), update));
+ await assertSucceeds(sdk.updateDoc(orderRef(helper), { ...update, store: '龍山門市' }));
+ await assertFails(sdk.updateDoc(orderRef(helper), { ...update, slotId }));
+ await assertFails(sdk.updateDoc(orderRef(helper), { ...update, createdAt: sdk.serverTimestamp() }));
+ for (const outsider of [db, member]) {
+  await assertFails(sdk.getDoc(orderRef(outsider)));
+  await assertFails(sdk.updateDoc(orderRef(outsider), update));
+ }
+ assert.equal((await sdk.getDoc(orderRef(helper))).data().quantity, 4);
+ assert.equal((await sdk.getDoc(ref())).data().registeredPlayers, 2);
+ assert.equal((await sdk.getDocs(sdk.collection(admin, 'd3Registrations'))).size, 0);
+});
 test('rejects malformed, extra fields, invalid prices and uncounted writes',async()=>{
  for (const patch of [{total:1},{name:' '},{phone:'bad'},{partySize:3},{partySize:1.5},{miniature:'yes'},{extra:'bad'}]) await assertFails(raw({...answers,...patch}));
  await assertFails(sdk.setDoc(sdk.doc(db,'d3Registrations',id),{...answers,createdAt:sdk.serverTimestamp()}));

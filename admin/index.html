@@ -8,7 +8,7 @@
   <title>管理總覽 | Rugatha</title>
   <link rel="icon" href="/assets/logo/rugatha-favicon.png">
   <link rel="stylesheet" href="/shared/styles/theme.css">
-  <link rel="stylesheet" href="./dashboard.css?v=20261101-mobile-navigation">
+  <link rel="stylesheet" href="./dashboard.css?v=20261211-d3-print">
 </head>
 <body>
   <div id="gate" role="status" class="gate"><img src="/assets/banner/rugatha-banner-trademark-transparent.png" alt="Rugatha"><p>正在驗證管理員身分…</p></div>
@@ -119,6 +119,30 @@
           <p id="d3-status" class="hint" role="status"></p>
           <section class="panel" aria-labelledby="d3-slots-title"><h2 id="d3-slots-title">各時段報名狀況</h2><div id="d3-slots" class="d3-slot-grid"></div></section>
           <div class="panel"><h2>2026 D3 報名明細</h2><p class="hint">每班 2 小時，上限 2 人，加購項目套用至該筆報名的每位夥伴。此頁不套用全站日期篩選；資料以最近一次讀取為準，可按重新整理更新。</p><p id="d3-summary" class="experience-seats"></p><div id="d3-table" class="table-scroll"></div></div>
+          <section class="panel" aria-labelledby="d3-print-title">
+            <div class="section-heading">
+              <h2 id="d3-print-title">只有印公仔，沒有創角</h2>
+              <button id="d3-print-add" type="button" class="button" disabled>新增印製登記</button>
+            </div>
+            <p class="hint">供工作人員登記。不佔創角名額，也不受上方時段或報名搜尋影響。</p>
+            <p id="d3-print-status" class="hint" role="status"></p>
+            <div id="d3-print-table" class="table-scroll"></div>
+            <dialog id="d3-print-editor" aria-labelledby="d3-print-editor-title">
+              <form id="d3-print-form" class="d3-add-form">
+                <h2 id="d3-print-editor-title">新增印製登記</h2>
+                <label>收件人姓名<input name="name" required maxlength="80" autocomplete="off"></label>
+                <label>收件人電話<input name="phone" type="tel" required maxlength="30" pattern="[+0-9\(\) \-]{8,30}" autocomplete="off"></label>
+                <label>收件人 email（選填）<input name="email" type="email" maxlength="254" autocomplete="off"></label>
+                <label>7-11 店名（選填）<input name="store" maxlength="120" autocomplete="off"></label>
+                <label>備註（選填）<textarea name="note" maxlength="1000" rows="3"></textarea></label>
+                <p id="d3-print-error" class="form-error" role="status"></p>
+                <div class="dialog-actions">
+                  <button id="d3-print-close" class="button" type="button">返回</button>
+                  <button id="d3-print-save" class="button" type="submit">儲存</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
         </section>
         <section data-screen="feedback" id="screen-feedback" hidden aria-labelledby="screen-title">
           <div class="toolbar"><label>劇本<select id="feedback-script"><option value="all">全部劇本</option></select></label><label>場次<select id="feedback-event"><option value="all">全部場次</option></select></label><label class="search">搜尋回饋資料<input id="feedback-search" type="search" placeholder="暱稱、劇本或回覆內容"></label><button class="button" id="feedback-refresh" type="button">重新整理回饋資料</button></div>
@@ -205,7 +229,7 @@
       const config = document.createElement('script');
       config.src = '/shared/firebase.config.js';
       config.onerror = window.RUGATHA_ADMIN_BOOT.fail;
-      config.onload = () => import('./dashboard.js?v=20261128-d3-2h').catch(window.RUGATHA_ADMIN_BOOT.fail);
+      config.onload = () => import('./dashboard.js?v=20261211-d3-print-2').catch(window.RUGATHA_ADMIN_BOOT.fail);
       document.head.append(config);
     })();
   </script>

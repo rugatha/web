@@ -11,10 +11,10 @@
   <script type="module" src="/experience/cons/d3/2026/helper/helper-pwa.js?v=2"></script>
   <link rel="icon" href="/assets/2026-d3-helper.png">
   <link rel="stylesheet" href="/shared/styles/theme.css">
-  <link rel="stylesheet" href="/admin/dashboard.css?v=20261026-helper-1">
+  <link rel="stylesheet" href="/admin/dashboard.css?v=20261211-d3-print">
   <link rel="stylesheet" href="/experience/cons/d3/2026/helper/helper.css?v=2">
   <script src="/shared/firebase.config.js"></script>
-  <script type="module" src="/experience/cons/d3/2026/helper/helper.js?v=20261128-2h"></script>
+  <script type="module" src="/experience/cons/d3/2026/helper/helper.js?v=20261211-d3-print-2"></script>
 </head>
 <body>
   <section id="helper-gate" class="gate">
@@ -60,6 +60,30 @@
           <p id="d3-status" class="hint" role="status"></p>
           <section class="panel" aria-labelledby="d3-slots-title"><h2 id="d3-slots-title">各時段報名狀況</h2><div id="d3-slots" class="d3-slot-grid"></div></section>
           <div class="panel"><h2>2026 D3 報名明細</h2><p class="hint">每班 2 小時，上限 2 人，加購項目套用至該筆報名的每位夥伴。此頁不套用全站日期篩選；資料以最近一次讀取為準，可按重新整理更新。</p><p id="d3-summary" class="experience-seats"></p><div id="d3-table" class="table-scroll"></div></div>
+          <section class="panel" aria-labelledby="d3-print-title">
+            <div class="section-heading">
+              <h2 id="d3-print-title">只有印公仔，沒有創角</h2>
+              <button id="d3-print-add" type="button" class="button" disabled>新增印製登記</button>
+            </div>
+            <p class="hint">供工作人員登記。不佔創角名額，也不受上方時段或報名搜尋影響。</p>
+            <p id="d3-print-status" class="hint" role="status"></p>
+            <div id="d3-print-table" class="table-scroll"></div>
+            <dialog id="d3-print-editor" aria-labelledby="d3-print-editor-title">
+              <form id="d3-print-form" class="d3-add-form">
+                <h2 id="d3-print-editor-title">新增印製登記</h2>
+                <label>收件人姓名<input name="name" required maxlength="80" autocomplete="off"></label>
+                <label>收件人電話<input name="phone" type="tel" required maxlength="30" pattern="[+0-9\(\) \-]{8,30}" autocomplete="off"></label>
+                <label>收件人 email（選填）<input name="email" type="email" maxlength="254" autocomplete="off"></label>
+                <label>7-11 店名（選填）<input name="store" maxlength="120" autocomplete="off"></label>
+                <label>備註（選填）<textarea name="note" maxlength="1000" rows="3"></textarea></label>
+                <p id="d3-print-error" class="form-error" role="status"></p>
+                <div class="dialog-actions">
+                  <button id="d3-print-close" class="button" type="button">返回</button>
+                  <button id="d3-print-save" class="button" type="submit">儲存</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
         </section>
     </div>
   </main>

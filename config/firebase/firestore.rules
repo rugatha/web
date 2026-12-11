@@ -908,6 +908,28 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /d3PrintOrders/{id} {
+      function validOrder() {
+        let d = request.resource.data;
+        return id.matches('[a-zA-Z0-9]{20}')
+          && d.keys().hasOnly(['name', 'phone', 'quantity', 'email', 'store', 'note', 'createdAt', 'updatedAt'])
+          && d.name is string && d.name.size() <= 80 && d.name.matches('.*[^\\s].*')
+          && d.phone is string && d.phone.matches('[+0-9() \\-]{8,30}')
+          && d.quantity is int && d.quantity > 0
+          && d.email is string && d.email.size() <= 254
+          && (d.email == '' || d.email.matches('[^\\s@]+@[^\\s@]+[.][^\\s@]+'))
+          && d.store is string && d.store.size() <= 120
+          && d.note is string && d.note.size() <= 1000;
+      }
+
+      allow read: if canManageD3();
+      allow create: if canManageD3() && validOrder()
+        && request.resource.data.createdAt == request.time && !('updatedAt' in request.resource.data);
+      allow update: if canManageD3() && validOrder()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+    }
+
     match /experienceEvents/{eventId} {
       function validSeatIncrement() {
         let before = resource.data;
