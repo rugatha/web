@@ -546,6 +546,7 @@
 
     .detail-text table th {
       background: var(--spell-panel-strong);
+      white-space: normal;
     }
 
     .empty-state,
@@ -597,6 +598,7 @@
 
     .class-card {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       align-content: start;
       border: 1px solid var(--spell-line);
@@ -757,8 +759,9 @@
       max-width: 100%;
     }
 
-    .class-spell-button {
+    button.class-spell-button {
       display: inline-flex;
+      flex-wrap: wrap;
       gap: 4px;
       align-items: baseline;
       min-height: 0;
@@ -771,9 +774,17 @@
       font-size: 0.85rem;
       line-height: 1.25;
       font-weight: 600;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      text-align: left;
     }
 
-    .class-spell-button:hover,
+    @media (hover: hover) {
+      .class-spell-button:hover {
+        border-color: var(--spell-accent-dark);
+      }
+    }
+
     .class-spell-button[aria-expanded="true"] {
       background: var(--spell-accent-dark);
       color: #eef3ea;
@@ -785,7 +796,6 @@
       font-size: 0.75rem;
     }
 
-    .class-spell-button:hover small,
     .class-spell-button[aria-expanded="true"] small {
       color: rgba(238, 243, 234, 0.76);
     }
@@ -803,18 +813,17 @@
       font-weight: 400;
     }
 
-    body[data-lang="en"] .class-spell-button:hover small,
     body[data-lang="en"] .class-spell-button[aria-expanded="true"] small {
       color: #eef3ea;
     }
 
-    body[data-lang="en"] .class-spell-button:hover span,
     body[data-lang="en"] .class-spell-button[aria-expanded="true"] span {
       color: rgba(238, 243, 234, 0.76);
     }
 
     .class-spell-detail {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 10px;
       margin-top: 2px;
       padding: 12px;
@@ -823,6 +832,7 @@
       background: rgba(255, 255, 255, 0.42);
       color: #27251f;
       line-height: 1.62;
+      overflow-wrap: anywhere;
     }
 
     .class-spell-detail h4 {
@@ -834,6 +844,22 @@
 
     .class-spell-detail .detail-text {
       max-width: none;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .class-spell-detail .tag {
+      display: block;
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    .class-spell-detail .detail-table {
+      overflow-x: auto;
+    }
+
+    .class-spell-detail .detail-table :is(th, td) {
+      padding-inline: 4px;
+      overflow-wrap: normal;
     }
 
     .book-view {
@@ -960,22 +986,21 @@
         box-shadow: none;
       }
 
-      table,
-      thead,
-      tbody,
-      tr,
-      td {
+      #spellTable,
+      :where(#spellTable) > :is(thead, tbody),
+      :where(#spellTable) > :is(thead, tbody) > tr,
+      :where(#spellTable) > tbody > tr > td {
         display: block;
         width: 100%;
         min-width: 0;
       }
 
-      table {
+      #spellTable {
         table-layout: auto;
         border-collapse: separate;
       }
 
-      thead {
+      :where(#spellTable) > thead {
         display: none;
       }
 
@@ -1137,17 +1162,6 @@
 
       .class-spell-list {
         gap: 5px;
-      }
-
-      .class-spell-list li,
-      .class-spell-button {
-        max-width: 100%;
-      }
-
-      .class-spell-button {
-        white-space: normal;
-        text-align: left;
-        flex-wrap: wrap;
       }
 
       .class-spell-detail .detail-meta {
@@ -1840,20 +1854,21 @@
         for (let level = 0; level <= 9; level += 1) {
           const levelSpells = spells.filter((spell) => Number(spell.level) === level);
           if (!levelSpells.length) continue;
+          const expandedSpell = levelSpells.find((spell) => classSpellKey(className, level, spell.index) === state.classExpanded);
           groups.push(`
             <section class="level-group">
               <h3>${levelText(level)} · ${levelSpells.length}</h3>
               <ul class="class-spell-list">
                 ${levelSpells.map((spell) => `
                   <li>
-                    <button class="class-spell-button" type="button" data-class-spell="${spell.index}" data-class-spell-key="${classSpellKey(className, level, spell.index)}" aria-expanded="${state.classExpanded === classSpellKey(className, level, spell.index)}">
+                    <button class="class-spell-button" type="button" data-class-spell="${spell.index}" data-class-spell-key="${escapeHtml(classSpellKey(className, level, spell.index))}" aria-expanded="${spell === expandedSpell}">
                       <span>${escapeHtml(spell.name_zh)}</span>
                       <small>${escapeHtml(spell.name_en)}</small>
                     </button>
                   </li>
                 `).join("")}
               </ul>
-              ${renderClassSpellDetail(className, level, levelSpells)}
+              ${expandedSpell ? renderClassSpellDetail(expandedSpell) : ""}
             </section>
           `);
         }
@@ -1919,9 +1934,7 @@
       `;
     }
 
-    function renderClassSpellDetail(className, level, levelSpells) {
-      const spell = levelSpells.find((item) => classSpellKey(className, level, item.index) === state.classExpanded);
-      if (!spell) return "";
+    function renderClassSpellDetail(spell) {
       return `
         <article class="class-spell-detail">
           <h4>${escapeHtml(spell.name_zh)} <small>${escapeHtml(spell.name_en)}</small></h4>
@@ -2076,7 +2089,7 @@
         const caption = entries.caption ? `<p><strong>${escapeHtml(entries.caption)}</strong></p>` : "";
         const labels = (entries.colLabels || []).map((label) => `<th>${renderInline(label)}</th>`).join("");
         const rows = (entries.rows || []).map((row) => `<tr>${row.map((cell) => `<td>${renderInline(spellTableCellText(cell))}</td>`).join("")}</tr>`).join("");
-        return `${caption}<table><thead><tr>${labels}</tr></thead><tbody>${rows}</tbody></table>`;
+        return `${caption}<div class="detail-table"><table><thead><tr>${labels}</tr></thead><tbody>${rows}</tbody></table></div>`;
       }
       return `<p>${renderInline(plainEntryText(entries))}</p>`;
     }
@@ -2189,6 +2202,14 @@
     elements.bookSearch.addEventListener("input", renderBookSearchResults);
     elements.clearBook.addEventListener("click", clearSpellBook);
 
+    function closeClassSpell() {
+      const expanded = elements.classGrid.querySelector('[data-class-spell][aria-expanded="true"]');
+      if (!expanded) return;
+      expanded.setAttribute("aria-expanded", "false");
+      expanded.closest(".level-group").querySelector(".class-spell-detail").remove();
+      state.classExpanded = null;
+    }
+
     elements.classGrid.addEventListener("click", (event) => {
       const classButton = event.target.closest("[data-class-toggle]");
       if (classButton) {
@@ -2207,16 +2228,18 @@
 
       const button = event.target.closest("[data-class-spell]");
       if (button) {
-        const key = button.dataset.classSpellKey;
-        state.classExpanded = state.classExpanded === key ? null : key;
-        renderClassView();
+        const wasExpanded = state.classExpanded === button.dataset.classSpellKey;
+        closeClassSpell();
+        if (!wasExpanded) {
+          state.classExpanded = button.dataset.classSpellKey;
+          button.setAttribute("aria-expanded", "true");
+          const spell = state.spells[Number(button.dataset.classSpell)];
+          button.closest(".level-group").insertAdjacentHTML("beforeend", renderClassSpellDetail(spell));
+        }
         return;
       }
       if (event.target.closest(".class-spell-detail")) return;
-      if (state.classExpanded !== null) {
-        state.classExpanded = null;
-        renderClassView();
-      }
+      closeClassSpell();
     });
 
     Promise.all([

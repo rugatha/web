@@ -152,6 +152,73 @@ test('search, level filters, class view, details and bilingual spellbooks remain
   await expect(panel(page)).toContainText('Guest spellbook');
 });
 
+test('class spells show a single selected button, even when the same spell is hovered in another class', async ({ page }) => {
+  await open(page);
+  await expect(panel(page)).toContainText('Guest spellbook');
+  await page.locator('[data-view="class"]').click();
+  const bard = page.locator('.class-card').filter({ has: page.locator('[data-class-toggle="吟遊詩人"]') });
+  const cleric = page.locator('.class-card').filter({ has: page.locator('[data-class-toggle="牧師"]') });
+  for (const card of [bard, cleric]) await card.locator('.class-toggle').click();
+  const light = card => card.locator('.class-spell-button').filter({ has: page.getByText('Light', { exact: true }) });
+  const bardLight = light(bard);
+  const clericLight = light(cleric);
+  await bardLight.click();
+  await clericLight.hover();
+  const selectedBackground = await bardLight.evaluate(button => getComputedStyle(button).backgroundColor);
+  await expect(clericLight).not.toHaveCSS('background-color', selectedBackground);
+  const expanded = page.locator('.class-spell-button[aria-expanded="true"]');
+  await expect(expanded).toHaveCount(1);
+  await expect(bardLight).toBeFocused();
+
+  await clericLight.click();
+  await expect(bardLight).toHaveAttribute('aria-expanded', 'false');
+  await expect(expanded).toHaveCount(1);
+  const details = page.locator('.class-spell-detail');
+  await expect(details).toHaveCount(1);
+  await expect(cleric.locator('.class-spell-detail h4')).toContainText('Light');
+  await clericLight.click();
+  await expect(expanded).toHaveCount(0);
+  await expect(details).toHaveCount(0);
+  await expect(clericLight).toBeFocused();
+});
+
+test('class spell materials and detail tables fit the card in both languages', async ({ page }) => {
+  await open(page);
+  await expect(panel(page)).toContainText('Guest spellbook');
+  await page.locator('[data-view="class"]').click();
+  const wizard = page.locator('.class-card').filter({ has: page.locator('[data-class-toggle="法師"]') });
+  await wizard.locator('.class-toggle').click();
+  for (const [width, language] of [[1280, 'en'], [320, 'en'], [320, 'zh'], [1280, 'zh']]) {
+    await page.setViewportSize({ width, height: 900 });
+    if (await page.locator('body').getAttribute('data-lang') !== language) {
+      await page.locator('[data-lang-toggle]').click();
+    }
+    for (const name of ['Simulacrum', 'Teleport', 'Animate Objects']) {
+      const button = wizard.locator('.class-spell-button').filter({ has: page.getByText(name, { exact: true }) });
+      await button.click();
+      const detail = wizard.locator('.class-spell-detail');
+      await expect(detail.locator('h4')).toContainText(name);
+      if (name !== 'Simulacrum') await expect(detail.locator('thead')).toBeVisible();
+      const fitsCard = await detail.evaluate(panel => {
+        const card = panel.closest('.class-card').getBoundingClientRect();
+        const bounds = panel.getBoundingClientRect();
+        const proseFits = [...panel.querySelectorAll('.tag, .detail-text')].every(element =>
+          element.getBoundingClientRect().right <= bounds.right + 1 && element.scrollWidth <= element.clientWidth + 1);
+        const tablesFit = [...panel.querySelectorAll('.detail-table')].every(container => {
+          container.scrollLeft = container.scrollWidth;
+          const lastHeader = container.querySelector('th:last-child').getBoundingClientRect();
+          return container.getBoundingClientRect().right <= bounds.right + 1
+            && lastHeader.right <= container.getBoundingClientRect().right + 1
+            && [...container.querySelectorAll('th, td')].every(cell => cell.scrollWidth <= cell.clientWidth + 1);
+        });
+        return bounds.right <= card.right && proseFits && tablesFit;
+      });
+      expect(fitsCard, `${name} at ${width}px in ${language}`).toBe(true);
+      await button.click();
+    }
+  }
+});
+
 test('independent device contexts synchronize and concurrent changes preserve both spells', async ({ browser, page }) => {
   const otherContext = await isolatedContext(browser);
   try {
