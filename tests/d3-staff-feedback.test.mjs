@@ -10,7 +10,8 @@ let visitor;
 let admin;
 let member;
 const collection = 'd3StaffFeedback';
-const feedback = { author: '非預設名單的工作人員', category: 'booth', rating: 'happy', body: '**好建議**\n\n- 第一段\n- 第二段' };
+const author = { uid: 'author', email: 'author@example.test' };
+const feedback = { category: 'booth', rating: 'happy', body: '**好建議**\n\n- 第一段\n- 第二段' };
 
 before(async () => {
   env = await initializeTestEnvironment({
@@ -24,48 +25,72 @@ before(async () => {
 beforeEach(async () => env.clearFirestore());
 after(async () => env?.cleanup());
 
-async function createFeedback() {
-  await assertSucceeds(submitFeedback(visitor, feedback, sdk));
-  const responses = await sdk.getDocs(sdk.collection(visitor, collection));
-  assert.equal(responses.size, 1);
-  return responses.docs[0];
-}
-
-test('visitors can read complete feedback while the author field is stored separately', async () => {
-  const row = await createFeedback();
-  assert.deepEqual(Object.keys(row.data()).sort(), ['body', 'category', 'createdAt', 'rating', 'votes']);
-  assert.equal(row.data().body, feedback.body);
-  const author = db => sdk.doc(db, collection, row.id, 'private', 'author');
-  assert.equal((await assertSucceeds(sdk.getDoc(author(admin)))).data().name, feedback.author);
-  await assertFails(sdk.getDoc(author(visitor)));
-  await assertFails(sdk.getDoc(author(member)));
-  await assertFails(sdk.getDocs(sdk.collection(row.ref, 'votes')));
-});
-
-test('visitors cannot publish author metadata, invalid choices or unpaired records', async () => {
-  for (const patch of [{ body: '   \n ' }, { category: 'wrong' }, { rating: 'wrong' }, { author: ' ' }]) {
-    await assertFails(submitFeedback(visitor, { ...feedback, ...patch }, sdk));
-  }
-  const id = 'A'.repeat(20);
-  const ref = sdk.doc(visitor, collection, id);
-  const createdAt = sdk.serverTimestamp();
-  await assertFails(sdk.setDoc(ref, { category: 'booth', rating: 'happy', body: '內容', votes: 0, createdAt }));
-  await assertFails(sdk.setDoc(sdk.doc(ref, 'private', 'author'), { name: '姓名', createdAt }));
-  const batch = sdk.writeBatch(visitor);
-  batch.set(ref, { ...feedback, votes: 0, createdAt });
-  batch.set(sdk.doc(ref, 'private', 'author'), { name: feedback.author, createdAt });
-  await assertFails(batch.commit());
-});
-
-function googleAccount(uid) {
-  return env.authenticatedContext(uid, { firebase: { sign_in_provider: 'google.com' } }).firestore();
+function googleAccount(uid, verified = true) {
+  return env.authenticatedContext(uid, {
+    email: `${uid}@example.test`,
+    email_verified: verified,
+    firebase: { sign_in_provider: 'google.com' }
+  }).firestore();
 }
 
 function receipt(db, uid, feedbackId) {
   return sdk.doc(db, 'd3FeedbackVoters', uid, 'votes', feedbackId);
 }
 
-test('two devices with the same Google account count once per feedback', async () => {
+async function createFeedback() {
+  const db = googleAccount(author.uid);
+  const id = await assertSucceeds(submitFeedback(db, feedback, author, sdk));
+  return sdk.getDoc(sdk.doc(db, collection, id));
+}
+
+test('Google login is required and verified author email stays out of the feedback list', async () => {
+  const row = await createFeedback();
+  assert.deepEqual(Object.keys(row.data()).sort(), ['body', 'category', 'createdAt', 'rating', 'votes']);
+  assert.equal(row.data().body, feedback.body);
+  const privateAuthor = db => sdk.doc(db, collection, row.id, 'private', 'author');
+  assert.equal((await assertSucceeds(sdk.getDoc(privateAuthor(admin)))).data().email, author.email);
+  for (const db of [visitor, member, googleAccount('unverified', false)]) {
+    await assertFails(sdk.getDocs(sdk.collection(db, collection)));
+    await assertFails(submitFeedback(db, feedback, author, sdk));
+  }
+  await assertFails(sdk.getDoc(privateAuthor(googleAccount(author.uid))));
+  await assertFails(sdk.getDoc(privateAuthor(googleAccount('reader'))));
+});
+
+test('new feedback automatically records one vote from its author', async () => {
+  const row = await createFeedback();
+  assert.equal(row.data().votes, 1);
+  const otherDevice = googleAccount(author.uid);
+  assert.equal((await sdk.getDoc(receipt(otherDevice, author.uid, row.id))).exists(), true);
+  assert.equal(await addFeedbackVote(otherDevice, row.id, author.uid, sdk), false);
+  assert.equal((await sdk.getDoc(row.ref)).data().votes, 1);
+});
+
+test('feedback, author email and initial vote must be valid and written together', async () => {
+  const db = googleAccount(author.uid);
+  for (const patch of [{ body: '   \n ' }, { category: 'wrong' }, { rating: 'wrong' }]) {
+    await assertFails(submitFeedback(db, { ...feedback, ...patch }, author, sdk));
+  }
+  await assertFails(submitFeedback(db, feedback, { ...author, email: 'someone-else@example.test' }, sdk));
+  await assertFails(submitFeedback(db, feedback, { ...author, uid: 'someone-else' }, sdk));
+
+  const id = 'A'.repeat(20);
+  const ref = sdk.doc(db, collection, id);
+  const createdAt = sdk.serverTimestamp();
+  const incomplete = sdk.writeBatch(db);
+  incomplete.set(ref, { ...feedback, votes: 1, createdAt });
+  incomplete.set(sdk.doc(ref, 'private', 'author'), { email: author.email, createdAt });
+  await assertFails(incomplete.commit());
+
+  const leaked = sdk.writeBatch(db);
+  leaked.set(ref, { ...feedback, email: author.email, votes: 1, createdAt });
+  leaked.set(sdk.doc(ref, 'private', 'author'), { email: author.email, createdAt });
+  leaked.set(receipt(db, author.uid, id), { createdAt });
+  await assertFails(leaked.commit());
+  assert.equal((await sdk.getDocs(sdk.collection(db, collection))).size, 0);
+});
+
+test('concurrent votes from the same account count once and receipts stay private', async () => {
   const row = await createFeedback();
   const phone = googleAccount('account-a');
   const desktop = googleAccount('account-a');
@@ -76,23 +101,15 @@ test('two devices with the same Google account count once per feedback', async (
     addFeedbackVote(other, row.id, 'account-b', sdk)
   ]);
   assert.equal(votes.filter(Boolean).length, 2);
-  const updated = (await sdk.getDoc(row.ref)).data();
-  assert.equal(updated.votes, 2);
-  assert.equal(updated.lastVote, undefined);
+  assert.equal((await sdk.getDoc(row.ref)).data().votes, 3);
 
   const ownVotes = await assertSucceeds(sdk.getDocs(sdk.collection(phone, 'd3FeedbackVoters', 'account-a', 'votes')));
   assert.deepEqual(ownVotes.docs.map(doc => doc.id), [row.id]);
   await assertFails(sdk.getDoc(receipt(other, 'account-a', row.id)));
   await assertFails(sdk.getDoc(receipt(visitor, 'account-a', row.id)));
-
-  await submitFeedback(visitor, feedback, sdk);
-  const rows = await sdk.getDocs(sdk.collection(visitor, collection));
-  const next = rows.docs.find(doc => doc.id !== row.id);
-  assert.equal(await addFeedbackVote(desktop, next.id, 'account-a', sdk), true);
-  assert.equal((await sdk.getDoc(next.ref)).data().votes, 1);
 });
 
-test('a vote requires Google sign-in, matching ownership and a paired increment', async () => {
+test('votes require a verified Google account, matching ownership and a paired increment', async () => {
   const row = await createFeedback();
   const google = googleAccount('account-a');
   const rowForVoter = sdk.doc(google, collection, row.id);
@@ -100,17 +117,21 @@ test('a vote requires Google sign-in, matching ownership and a paired increment'
   await assertFails(addFeedbackVote(member, row.id, 'member', sdk));
   await assertFails(addFeedbackVote(google, row.id, 'account-b', sdk));
   await assertFails(sdk.setDoc(receipt(google, 'account-a', row.id), { createdAt: sdk.serverTimestamp() }));
-  await assertFails(sdk.updateDoc(rowForVoter, { votes: 1 }));
+  await assertFails(sdk.updateDoc(rowForVoter, { votes: 2 }));
   await assertFails(sdk.updateDoc(rowForVoter, { body: '不同內容' }));
 });
 
-test('account voting preserves counts on older feedback', async () => {
-  const row = await createFeedback();
+test('previous entries with a private name and pre-existing count remain readable and votable', async () => {
+  const id = 'L'.repeat(20);
   await env.withSecurityRulesDisabled(async context => {
-    const legacy = sdk.doc(context.firestore(), collection, row.id);
-    await sdk.updateDoc(legacy, { votes: 3, lastVote: 'a'.repeat(64) });
+    const ref = sdk.doc(context.firestore(), collection, id);
+    const batch = sdk.writeBatch(context.firestore());
+    batch.set(ref, { ...feedback, votes: 3, lastVote: 'a'.repeat(64), createdAt: sdk.serverTimestamp() });
+    batch.set(sdk.doc(ref, 'private', 'author'), { name: '舊填答者', createdAt: sdk.serverTimestamp() });
+    await batch.commit();
   });
-  assert.equal(await addFeedbackVote(googleAccount('account-a'), row.id, 'account-a', sdk), true);
-  assert.equal((await sdk.getDoc(row.ref)).data().votes, 4);
-  await assertFails(sdk.getDoc(sdk.doc(row.ref, 'votes', 'a'.repeat(64))));
+  const db = googleAccount('account-a');
+  assert.equal((await sdk.getDoc(sdk.doc(db, collection, id))).data().body, feedback.body);
+  assert.equal(await addFeedbackVote(db, id, 'account-a', sdk), true);
+  assert.equal((await sdk.getDoc(sdk.doc(db, collection, id))).data().votes, 4);
 });

@@ -1,8 +1,8 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
 import * as authSdk from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import * as sdk from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
-import { getSiteAuth } from '/shared/auth-session.js';
-import { addFeedbackVote, submitFeedback, watchFeedback, watchFeedbackVotes } from './feedback-store.js';
+import { getSiteAuth } from '/shared/auth-session.js?v=20261019-character-books-1';
+import { addFeedbackVote, submitFeedback, watchFeedback, watchFeedbackVotes } from './feedback-store.js?v=20261214-feedback-cloud';
 
 const $ = id => document.getElementById(id);
 const responses = $('responses');
@@ -10,13 +10,16 @@ const responsesStatus = $('responses-status');
 const form = $('feedback-form');
 const submitStatus = $('submit-status');
 const submitButton = form.querySelector('button');
-const voteLogin = $('vote-login');
+const login = $('feedback-login');
+const loginStatus = $('login-status');
+const gate = $('feedback-gate');
+const workspace = $('feedback-workspace');
 const voteStatus = $('vote-status');
 const categories = new Map([...form.elements.category.options].map(option => [option.value, option.text]));
 const ratings = new Map([...form.elements.rating].map(input => [input.value, input]));
 const renderer = new window.marked.Renderer();
 const cards = new Map();
-let voterUid = null;
+let account = null;
 let votedIds = new Set();
 let votesReady = false;
 
@@ -43,13 +46,6 @@ renderer.link = function ({ href, tokens }) {
   return label;
 };
 
-function updateOtherAuthor() {
-  const other = form.elements.author.value === 'other';
-  $('other-author').hidden = !other;
-  form.elements.customAuthor.disabled = !other;
-  form.elements.customAuthor.required = other;
-}
-
 function hasLegacyVote(id) {
   try { return localStorage.getItem(`rugatha-d3-feedback-voted:${id}`) === '1'; }
   catch { return false; }
@@ -66,57 +62,81 @@ function refreshVoteButtons() {
   cards.forEach(updateVoteButton);
 }
 
-function connectVoting(app, db) {
+function connectAccount(app, db) {
   const auth = getSiteAuth(app, authSdk);
   const provider = new authSdk.GoogleAuthProvider();
-  let unsubscribe;
-  let session = 0;
+  let stopFeedback;
+  let stopVotes;
+  let tokenCheck = 0;
 
-  authSdk.onIdTokenChanged(auth, async user => {
-    const current = ++session;
-    unsubscribe?.();
-    voterUid = null;
+  function showAccount(next) {
+    if (account?.uid === next?.uid && account?.email === next?.email) return;
+    account = next;
+    stopFeedback?.();
+    stopVotes?.();
+    cards.clear();
+    responses.replaceChildren();
     votesReady = false;
     votedIds.clear();
-    refreshVoteButtons();
+    form.reset();
+    submitButton.disabled = false;
+    submitStatus.textContent = '';
+    voteStatus.textContent = '';
+    $('account-email').textContent = next?.email || '';
+    gate.hidden = Boolean(next);
+    workspace.hidden = !next;
+    if (!next) return;
+
+    responsesStatus.textContent = '正在載入回饋…';
+    stopFeedback = watchFeedback(db, sdk, snapshot => {
+      if (account === next) renderResponses(snapshot, db);
+    }, () => {
+      if (account === next) responsesStatus.textContent = '無法載入回饋，請重新整理後再試。';
+    });
+    stopVotes = watchFeedbackVotes(db, next.uid, sdk, snapshot => {
+      if (account !== next) return;
+      votedIds = new Set(snapshot.docs.map(doc => doc.id));
+      votesReady = true;
+      refreshVoteButtons();
+    }, () => {
+      if (account !== next) return;
+      votesReady = false;
+      refreshVoteButtons();
+      voteStatus.textContent = '無法載入投票紀錄，請重新整理後再試。';
+    });
+  }
+
+  authSdk.onIdTokenChanged(auth, async user => {
+    const current = ++tokenCheck;
     try {
       const token = user && await authSdk.getIdTokenResult(user);
-      if (current !== session) return;
-      voteLogin.disabled = false;
-      voteLogin.hidden = token?.signInProvider === 'google.com';
-      if (!voteLogin.hidden) return;
-      voterUid = user.uid;
-      unsubscribe = watchFeedbackVotes(db, voterUid, sdk, snapshot => {
-        if (current !== session) return;
-        votedIds = new Set(snapshot.docs.map(doc => doc.id));
-        votesReady = true;
-        refreshVoteButtons();
-      }, () => {
-        if (current !== session) return;
-        votesReady = false;
-        refreshVoteButtons();
-        voteStatus.textContent = '無法載入投票紀錄，請重新整理後再試。';
-      });
+      if (current !== tokenCheck) return;
+      const email = token?.claims.email;
+      const verified = token?.signInProvider === 'google.com' && token.claims.email_verified === true && typeof email === 'string';
+      showAccount(verified ? { uid: user.uid, email } : null);
+      login.hidden = verified;
+      login.disabled = false;
+      loginStatus.textContent = user && !verified ? '請使用已驗證電子郵件的 Google 帳號登入。' : '';
     } catch {
-      if (current === session) {
-        voteLogin.hidden = false;
-        voteLogin.disabled = false;
-        voteStatus.textContent = '無法確認登入狀態，請再試一次。';
-      }
+      if (current !== tokenCheck) return;
+      showAccount(null);
+      login.hidden = false;
+      login.disabled = false;
+      loginStatus.textContent = '無法確認登入狀態，請再試一次。';
     }
   });
 
-  voteLogin.addEventListener('click', async () => {
-    voteLogin.disabled = true;
-    voteStatus.textContent = '';
+  login.addEventListener('click', async () => {
+    login.disabled = true;
+    loginStatus.textContent = '';
     try {
       await authSdk.signInWithPopup(auth, provider);
     } catch (error) {
-      voteStatus.textContent = error.code === 'auth/popup-blocked'
+      loginStatus.textContent = error.code === 'auth/popup-blocked'
         ? '請允許彈出式視窗後再登入。'
         : 'Google 登入未完成，請再試一次。';
     } finally {
-      voteLogin.disabled = false;
+      login.disabled = false;
     }
   });
 }
@@ -146,19 +166,19 @@ function createCard(id, data, db) {
   vote.className = 'button vote';
   const entry = { id, card, vote, count: data.votes, legacyVote: hasLegacyVote(id) };
   vote.addEventListener('click', async () => {
-    const uid = voterUid;
-    if (!uid || vote.disabled) return;
+    const voter = account;
+    if (!voter || vote.disabled) return;
     vote.dataset.pending = 'true';
     vote.disabled = true;
     voteStatus.textContent = '';
     try {
-      const added = await addFeedbackVote(db, id, uid, sdk);
-      if (voterUid === uid) {
+      const added = await addFeedbackVote(db, id, voter.uid, sdk);
+      if (account === voter) {
         votedIds.add(id);
         voteStatus.textContent = added ? '已送出 +1。' : '你已經對這則回饋按過 +1。';
       }
     } catch {
-      voteStatus.textContent = '無法送出 +1，請確認連線後再試。';
+      if (account === voter) voteStatus.textContent = '無法送出 +1，請確認連線後再試。';
     } finally {
       vote.dataset.pending = 'false';
       updateVoteButton(entry);
@@ -194,41 +214,36 @@ function connect() {
   const app = initializeApp(window.RUGATHA_FIREBASE_CONFIG);
   const db = sdk.getFirestore(app);
 
-  watchFeedback(db, sdk, snapshot => renderResponses(snapshot, db), () => {
-    responsesStatus.textContent = '無法載入回饋，請重新整理後再試。';
-  });
+  connectAccount(app, db);
 
-  form.elements.author.addEventListener('change', updateOtherAuthor);
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    const author = account;
+    if (!author || submitButton.disabled) return;
+
     const data = new FormData(form);
-    const author = (data.get('author') === 'other' ? data.get('customAuthor') : data.get('author')).trim();
     const body = data.get('body').trim();
-    if (!author || !body) {
-      submitStatus.textContent = '請填寫姓名和回饋內容。';
+    if (!body) {
+      submitStatus.textContent = '請填寫回饋內容。';
       return;
     }
 
     submitButton.disabled = true;
     submitStatus.textContent = '正在送出…';
     try {
-      await submitFeedback(db, { author, body, category: data.get('category'), rating: data.get('rating') }, sdk);
+      const id = await submitFeedback(db, { body, category: data.get('category'), rating: data.get('rating') }, author, sdk);
+      if (account !== author) return;
+      votedIds.add(id);
+      refreshVoteButtons();
       form.reset();
-      updateOtherAuthor();
-      submitStatus.textContent = '回饋已送出。';
+      submitStatus.textContent = '回饋已送出，並已替這則回饋加 1 票。';
     } catch {
-      submitStatus.textContent = '回饋送出失敗，請重試。';
+      if (account === author) submitStatus.textContent = '回饋送出失敗，請重試。';
     } finally {
-      submitButton.disabled = false;
+      if (account === author) submitButton.disabled = false;
     }
   });
-
-  try { connectVoting(app, db); }
-  catch { voteStatus.textContent = '無法連線至 Google 登入服務，請重新整理後再試。'; }
 }
 
 try { connect(); }
-catch {
-  responsesStatus.textContent = '無法連線至回饋服務，請重新整理後再試。';
-  submitButton.disabled = true;
-}
+catch { loginStatus.textContent = '無法連線至回饋服務，請重新整理後再試。'; }

@@ -1,11 +1,13 @@
 const collectionName = 'd3StaffFeedback';
 
-export function submitFeedback(db, { author, category, rating, body }, sdk) {
+export async function submitFeedback(db, { category, rating, body }, { uid, email }, sdk) {
   const feedback = sdk.doc(sdk.collection(db, collectionName));
   const batch = sdk.writeBatch(db);
-  batch.set(feedback, { category, rating, body, votes: 0, createdAt: sdk.serverTimestamp() });
-  batch.set(sdk.doc(feedback, 'private', 'author'), { name: author, createdAt: sdk.serverTimestamp() });
-  return batch.commit();
+  batch.set(feedback, { category, rating, body, votes: 1, createdAt: sdk.serverTimestamp() });
+  batch.set(sdk.doc(feedback, 'private', 'author'), { email, createdAt: sdk.serverTimestamp() });
+  batch.set(sdk.doc(voteCollection(db, uid, sdk), feedback.id), { createdAt: sdk.serverTimestamp() });
+  await batch.commit();
+  return feedback.id;
 }
 
 function voteCollection(db, uid, sdk) {
