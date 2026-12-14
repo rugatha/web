@@ -1,0 +1,53 @@
+import { questions } from '../functions/quiz/questions.js';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+import { initializeTestEnvironment, assertFails } from '@firebase/rules-unit-testing';
+import { doc, getDoc, collection, getDocs, setDoc } from 'firebase/firestore';
+import { quizCommand } from '../functions/quiz/store.js';
+
+const require = createRequire(new URL('../functions/package.json', import.meta.url));
+const { initializeApp, deleteApp } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
+const projectId = 'demo-rugatha-quiz';
+
+test('only admins read control, players get a limited room view and cannot change scores', async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST?.startsWith('127.0.0.1:'));
+  const env = await initializeTestEnvironment({ projectId });
+  const app = initializeApp({ projectId }, 'quiz-tests');
+  try {
+    await env.clearFirestore();
+    const db = getFirestore(app);
+    const guest = env.unauthenticatedContext().firestore();
+    const host = env.authenticatedContext('host', { admin: true }).firestore();
+    const control = doc(host, 'xmasQuiz/control');
+    await quizCommand(db, { action: 'start' }, true);
+    const { room } = (await getDoc(control)).data();
+    const screen = doc(guest, 'xmasScreens', room);
+    await assertFails(getDoc(doc(guest, 'xmasQuiz/control')));
+    await assertFails(getDoc(doc(guest, 'xmasQuiz/private')));
+    await assertFails(getDocs(collection(guest, 'xmasScreens')));
+    await assertFails(setDoc(screen, { phase: 'final' }));
+    const players = Array.from({ length: 12 }, (_, i) => ({
+      room, team: i % 4, name: 'player' + i, token: i.toString(16).repeat(32)
+    }));
+    await Promise.all(players.map(p => quizCommand(db, { ...p, action: 'join' }, false)));
+    await quizCommand(db, { room, action: 'next', revision: 0 }, true);
+    await Promise.all(players.map(p => quizCommand(db, { ...p, action: 'submit', number: 1, value: questions[0].options[0] }, false)));
+    const audience = (await getDoc(screen)).data();
+    assert.equal(audience.submitted.length, 12);
+    assert.equal(audience.answers, undefined);
+    assert.equal(audience.solution, undefined);
+    const live = (await getDoc(control)).data();
+    assert.equal(live.answers.length, 12);
+    assert.equal(live.solution, questions[0].solution);
+    await quizCommand(db, { room, action: 'close', revision: 1 }, true);
+    await quizCommand(db, { room, action: 'solution', revision: 2 }, true);
+    assert.equal((await getDoc(screen)).data().solution, questions[0].solution);
+    await quizCommand(db, { room, action: 'reset', revision: 3 }, true);
+    assert.equal((await db.doc('xmasScreens/' + room).get()).exists, false);
+  } finally {
+    await env.cleanup();
+    await deleteApp(app);
+  }
+});

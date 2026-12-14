@@ -1231,6 +1231,15 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // The raw quiz record is server-only. Guests get just their room's live screen.
+    match /xmasQuiz/control {
+      allow get: if isAdmin();
+    }
+
+    match /xmasScreens/{room} {
+      allow get: if request.time < resource.data.expires;
+    }
+
     // Newsletter writes are validated by the callable backend. Addresses remain private.
     match /experienceNewsletterSubscriptions/{subscriptionId} {
       allow read: if isAdmin();

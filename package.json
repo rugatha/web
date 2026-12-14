@@ -6,6 +6,8 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "quiz": "node scripts/xmas-quiz.mjs",
+    "test:quiz": "node --test tests/xmas-quiz.test.mjs && node tests/xmas-quiz-browser.mjs",
     "feedback:ratings": "node scripts/export-feedback-ratings.mjs",
     "dev": "python3 -m http.server 8765 --bind 127.0.0.1",
     "admin:catalog": "node scripts/build-admin-catalog.mjs",

@@ -18,6 +18,9 @@ service-account*.json
 /functions/.secret.local
 /functions/.env*
 
+# The Christmas quiz answer key is packaged only by Firebase Functions.
+/functions/quiz/questions.js
+
 # Firebase debug logs
 firebase-debug.log
 firestore-debug.log

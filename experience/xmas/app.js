@@ -1,0 +1,348 @@
+import QRCode from './qrcode.js';
+import { connect } from './connection.js';
+
+const params = new URLSearchParams(location.search);
+const host = params.has('host');
+const screen = !host && params.has('screen');
+const playing = !host && !screen;
+const room = params.get('room');
+const teamNames = ['綠手套', '黃手套', '紅手套', '白手套'];
+const typeNames = { choice: '選擇題', text: '詳答題', order: '排序題', buzz: '搶答題' };
+const phaseNames = { open: '作答中', closed: '已截止', solution: '解答', responses: '作答狀況', board: '排行榜', final: '頒獎' };
+const main = document.querySelector('main');
+const nav = document.querySelector('nav');
+const notice = document.querySelector('#notice');
+const dialog = document.querySelector('dialog');
+dialog.querySelector('button').onclick = () => dialog.close();
+document.body.classList.add(host ? 'host' : screen ? 'screen' : 'player');
+
+let state, me, post, clockOffset = 0, lastKey, editing = false, busy = false;
+let order = [], draft = [], joinUrl, qr, loginAction, autoClosing = false;
+const key = 'rugatha-quiz-' + room;
+const identity = playing && room ? JSON.parse(localStorage.getItem(key) || 'null') || {
+  token: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('')
+} : {};
+const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const button = (action, label, cls = '', disabled = false) =>
+  `<button type="button" class="${cls}" data-action="${action}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+const title = subtitle => `<div class="heading"><div class="kicker">✦　CHRISTMAS QUIZ　✦</div><h1>Rugatha 小學堂</h1><div class="ribbon">${subtitle}</div></div>`;
+const members = i => state.players.filter(p => p.team === i);
+const timeLeft = () => Math.max(0, Math.ceil((state.end - Date.now() - clockOffset) / 1000));
+const visibleName = p => `<span class="name"><i class="dot t${p.team}"></i>${esc(p.name)}</span>`;
+
+function mitten(i) {
+  return `<svg class="mitten t${i}" aria-hidden="true" viewBox="0 0 100 112" fill="currentColor">
+    <path stroke="#402009" stroke-opacity=".14" stroke-width="2" d="M27 91 7 55C-4 33 14 24 25 39L29 45V30C29 -5 85 -5 85 30V51Q85 69 76 91Z"/>
+    <g fill="none" stroke="var(--thread)" stroke-width="3" stroke-linecap="round">
+      <path d="M31 25h52M31 20h51M23 77h56M57 34v33M43 42l28 17M71 42 43 59M51 37l6 5 6-5M51 64l6-5 6 5M43 48l7-2-2-7M66 62l-2-7 7-1M66 39l-2 7 7 2M43 54l7 1-2 7"/>
+    </g><rect x="21" y="84" width="60" height="23" rx="7" stroke="#402009" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M30 88v15m7 0V88m7 0v15m7 0V88m7 0v15m7 0V88m7 0v15" stroke="var(--thread)" stroke-width="3" opacity=".5"/>
+  </svg>`;
+}
+
+function makeQR(url) {
+  const code = new QRCode(0, 0);
+  code.addData(url);
+  code.make();
+  const n = code.getModuleCount() + 8;
+  let path = '';
+  code.modules.forEach((row, y) => row.forEach((dark, x) => {
+    if (dark) path += `M${x + 4} ${y + 4}h1v1h-1z`;
+  }));
+  return `<svg class="qr" role="img" aria-label="掃碼加入" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${path}"/></svg>`;
+}
+
+function invite() {
+  return `<section class="invite"><h2>掃碼加入</h2>${qr}<a target="_blank" rel="noopener" href="${esc(joinUrl)}">開啟玩家頁 ↗</a>
+    ${document.body.dataset.lan ? '<small>手機與主持台請連同一個 Wi-Fi</small>' : ''}</section>`;
+}
+
+function enter() {
+  return `<section class="paper enter">${title('分組問答賽')}
+    <form id="join"><label>你的暱稱<input name="name" value="${esc(me?.name || '')}" placeholder="輸入大家認得的名字" required maxlength="16" autocomplete="off"></label>
+      <fieldset><legend>選擇你的手套</legend><div class="teams">
+      ${teamNames.map((name, i) => `<label class="team"><input type="radio" name="team" value="${i}" required ${me?.team === i ? 'checked' : ''}>
+        ${mitten(i)}<b>${name}</b><small data-size="${i}">${members(i).length} 人</small></label>`).join('')}
+      </div></fieldset>
+      <button class="primary wide">${me ? '確認更改' : '加入遊戲'}　→</button>
+    </form></section>`;
+}
+
+function roster() {
+  return `<div class="roster">${teamNames.map((name, i) =>
+    `<div>${mitten(i)}<div><strong>${name}</strong><p>${members(i).map(p => esc(p.name)).join('、') || '等待隊員加入'}</p></div><b>${members(i).length} 人</b></div>`).join('')}</div>`;
+}
+
+function lobby() {
+  return `<section class="paper lobby">${title('分組問答賽')}
+    <div class="split">${playing ? '' : invite()}
+    <section><div class="between"><h2>${playing ? '等待主持人出題' : '隊伍名單'}</h2><b>${state.players.length} 人已加入</b></div>
+    ${roster()}
+    ${host ? button('next', '開始第 1 題　→', 'primary wide') : playing ? button('edit', '更改暱稱或隊伍', 'wide') : ''}
+    </section></div>
+    <footer>共 20 題　·　選擇、詳答、搶答　·　作答時請勿查閱官網或社群頁面</footer></section>`;
+}
+
+function questionHeader() {
+  const q = state.question;
+  return `<div class="between meta"><span>第 ${state.number} / ${state.count} 題　·　${typeNames[q.type]}</span>
+    <span>${q.units ? '每' + (q.fields ? '小題' : '個答案') : ''}${q.points} 分</span></div>
+    <div class="track"><div style="width:${100 * state.number / state.count}%"></div></div>
+    <h2 class="prompt">${esc(q.prompt)}</h2>
+    <div class="between status"><b>${phaseNames[state.phase]} <span data-clock></span></b><span data-count></span></div>`;
+}
+
+function options(q, active) {
+  return `<div class="options">${q.options.map((v, i) => {
+    const label = `<b>${'ABCDEFG'[i]}</b> ${esc(v)}`;
+    return active ? `<label><input type="radio" name="answer" value="${esc(v)}" required>${label}</label>` : `<div>${label}</div>`;
+  }).join('')}</div>`;
+}
+
+function answerForm(q) {
+  if (q.type === 'buzz') return `<p>按下按鈕後，等待主持人點名，再說出答案。</p>${button('buzz', '搶答！', 'buzz')}`;
+  let fields;
+  if (q.type === 'choice') fields = options(q, true);
+  else if (q.type === 'order') fields = '<p>依序點選，點已選項目可取消。</p><div id="order"></div>';
+  else if (q.fields) fields = q.fields.map(f => `<label>${f}<input name="answer" maxlength="40"></label>`).join('');
+  else fields = q.long ? '<textarea name="answer" rows="7" maxlength="800" placeholder="輸入答案，可分行填寫" required></textarea>' :
+    `<input aria-label="答案" name="answer" maxlength="80" placeholder="你的答案" ${q.numeric ? 'inputmode="numeric"' : ''} required>`;
+  return `<form id="answer">${fields}<button class="primary wide">送出答案</button><small>每人限送出一次</small></form>`;
+}
+
+function drawOrder() {
+  const el = document.querySelector('#order');
+  if (!el) return;
+  el.innerHTML = state.question.options.map((v, i) => {
+    const n = order.indexOf(v) + 1;
+    return button('order-' + i, `<b>${n || '＋'}</b>${esc(v)}`, n ? 'selected' : '');
+  }).join('');
+  document.querySelector('#answer .primary').disabled = order.length !== state.question.options.length;
+}
+
+function responses() {
+  const { answers, players, question: q } = state;
+  const buzz = q.type === 'buzz';
+  const bars = q.type === 'choice' ? q.options.map((v, i) => {
+    const n = answers.filter(a => a.value === v).length;
+    return `<div class="bar"><span style="width:${100 * n / (answers.length || 1)}%"></span>${'ABCD'[i]} · ${esc(v)}<b>${n} 人</b></div>`;
+  }).join('') : '';
+  const list = answers.map((a, i) => {
+    const player = players.find(p => p.id === a.id);
+    return `<div class="response">${buzz ? '<b>' + (i === 0 ? '最快' : '#' + (i + 1)) + '</b>' : ''}
+      <div>${visibleName(player)} <small>${teamNames[player.team]}</small></div>
+      <span class="lines">${buzz ? (a.ms / 1000).toFixed(3) + ' 秒' : esc(a.value)}</span></div>`;
+  }).join('');
+  return `<section class="responses"><h3>${buzz ? '搶答順序' : '作答狀況'}</h3>${bars}${list || '<p>尚無人作答</p>'}</section>`;
+}
+
+function question() {
+  const { question: q, phase, submitted, solution } = state;
+  const done = submitted.includes(me?.id);
+  let content = '';
+  if (!host && phase === 'responses') content = responses();
+  else if (!host && phase === 'solution') content = `<div class="solution lines">${esc(solution)}</div>`;
+  else if (playing && phase === 'open' && !done) content = answerForm(q);
+  else if (playing && done) content = `<div class="solution">✓ ${q.type === 'buzz' ? '已搶答，請等候點名' : '已送出答案'}
+    <p class="lines">${identity.number === state.number ? esc(identity.value || '') : ''}</p></div>`;
+  else if (playing) content = '<p>作答已截止，請等候主持人。</p>';
+  else if (q.options) content = options(q, false);
+  else if (q.fields) content = '<h3>' + q.fields.join('　·　') + '</h3>';
+  else if (q.type === 'buzz' && screen) content = '<h3>請在手機上搶答</h3>';
+  return `<section class="paper question">${questionHeader()}${content}</section>`;
+}
+
+function board() {
+  const { phase, totals, scores, number } = state;
+  const final = phase === 'final';
+  const sorted = [0, 1, 2, 3].sort((a, b) => totals[b] - totals[a]);
+  const winners = sorted.filter(i => totals[i] === totals[sorted[0]]);
+  return `<section class="paper board">${title(final ? '小學堂頒獎' : '第 ' + number + ' 題 · 排行榜')}
+    ${final ? `<h2>恭喜${winners.map(i => teamNames[i]).join('、')}${winners.length > 1 ? '並列' : '奪得'}冠軍！</h2>` : ''}
+    ${sorted.map(i => `<div class="rank ${winners.includes(i) ? 'first' : ''}">
+      <em>${sorted.findIndex(n => totals[n] === totals[i]) + 1}</em>${mitten(i)}<b>${teamNames[i]}</b>
+      <span>${!final ? '+' + scores[i] : ''}</span><strong>${totals[i]} 分</strong></div>`).join('')}
+    ${playing ? '<footer>' + (final ? '聖誕快樂！' : '等待主持人繼續') + '</footer>' : ''}</section>`;
+}
+
+function scoring() {
+  const { question: q, phase, number, count, played } = state;
+  const canReview = phase === 'board' || phase === 'final';
+  const review = canReview ? `<label>回顧與改分 <select id="review">
+    ${Array.from({ length: played }, (_, i) => `<option value="${i + 1}" ${i + 1 === number && phase !== 'final' ? 'selected' : ''}>第 ${i + 1} 題</option>`).join('')}
+    ${phase === 'final' ? '<option selected disabled>頒獎</option>' : ''}</select></label>` : '';
+  if (phase === 'final') return `<aside class="paper">${review}${button('reset', '另開新場', 'wide')}</aside>`;
+  const open = phase === 'open';
+  return `<aside class="paper">
+    <div class="between"><h2>主持控制</h2>${review}</div>
+    ${open ? button('close', '截止作答', 'primary wide') :
+    `<div class="controls">${button('responses', '展示作答', phase === 'responses' ? 'selected' : '')}
+      ${button('solution', '公布解答', phase === 'solution' ? 'selected' : '')}</div>`}
+    <div class="solution"><b>主持人解答</b><p class="lines">${esc(state.solution)}</p></div>
+    <h3>本題給分</h3>
+    ${teamNames.map((name, i) => `<div class="award">${mitten(i)}<b>${name}</b>
+      ${q.units ? `<select aria-label="${name}答對數" data-team="${i}" ${open ? 'disabled' : ''}>
+      ${Array.from({ length: q.units + 1 }, (_, n) => `<option value="${n * q.points}" ${draft[i] === n * q.points ? 'selected' : ''}>${n} 項　+${n * q.points} 分</option>`).join('')}</select>` :
+      button('award-' + i, (draft[i] ? '✓ ' : '') + '+' + q.points + ' 分', draft[i] ? 'selected' : '', open)}</div>`).join('')}
+    ${open ? '<small>截止後可按隊給分</small>' : button('score', '確認給分並公布排行榜', 'wide ' + (canReview ? '' : 'primary'))}
+    ${canReview ? button('next', number === count ? '公布冠軍　✦' : (number < played ? '回到第 ' : '開始第 ') + (number + 1) + ' 題　→', 'primary wide') : ''}
+  </aside>`;
+}
+
+function showError(message) {
+  notice.textContent = message;
+  notice.hidden = !message;
+}
+notice.onclick = () => showError('');
+function render(force = false) {
+  if (!state) return;
+  me = state.players.find(p => p.id === identity.id);
+  const joining = playing && (!me || (editing && state.phase === 'lobby'));
+  const key = [state.room, state.number, state.phase, joining, state.submitted?.includes(identity.id)].join('/');
+  nav.innerHTML = host ? button('invite', '加入碼', 'ghost') +
+    `<a class="ghost" href="${esc(joinUrl)}&screen" target="_blank" rel="noopener">投影畫面 ↗</a>` + button('reset', '新場次', 'ghost') :
+    screen ? button('invite', '加入碼', 'ghost') : me ? visibleName(me) + ' · ' + teamNames[me.team] : '';
+  // Other submissions must never replace a focused text field, IME session or score draft.
+  if (force || key !== lastKey || (!joining && (state.phase === 'lobby' || host))) {
+    if (key !== lastKey) {
+      order = [];
+      window.scrollTo(0, 0);
+    }
+    lastKey = key;
+    const ranking = ['board', 'final'].includes(state.phase);
+    if (joining) main.innerHTML = enter();
+    else if (state.phase === 'lobby') main.innerHTML = lobby();
+    else if (host) main.innerHTML = `<div class="console"><div>${ranking ? board() : question()}
+      ${state.phase !== 'final' ? '<div class="paper">' + (ranking ? '<h3>' + esc(state.question.prompt) + '</h3>' : '') + responses() + '</div>' : ''}</div>${scoring()}</div>`;
+    else main.innerHTML = ranking ? board() : question();
+    drawOrder();
+  }
+  document.querySelectorAll('[data-size]').forEach(el => { el.textContent = members(+el.dataset.size).length + ' 人'; });
+  const count = document.querySelector('[data-count]');
+  if (count) count.textContent = (state.submitted?.length || 0) + ' / ' + state.players.length + ' 人已' + (state.question.type === 'buzz' ? '搶答' : '作答');
+  tick();
+}
+
+function receive(next, now) {
+  showError('');
+  if (!next) {
+    state = null;
+    dialog.close();
+    main.innerHTML = '<p class="paper">此場次已結束，請掃描新的加入碼。</p>';
+    return;
+  }
+  clockOffset = now - Date.now();
+  if (next.room !== state?.room && !playing) {
+    dialog.close();
+    const url = new URL(document.body.dataset.lan || './', location.href);
+    url.searchParams.set('room', next.room);
+    joinUrl = url.href;
+    qr = makeQR(joinUrl);
+  }
+  if (host && (next.room !== state?.room || next.number !== state.number ||
+    (next.phase === 'board' && next.revision !== state.revision))) draft = next.scores?.slice() || [];
+  state = next;
+  render();
+}
+
+function tick() {
+  if (!state?.end || state.phase !== 'open') return;
+  const left = timeLeft();
+  const label = document.querySelector('[data-clock]');
+  if (label) label.textContent = left ? ' · ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') : ' · 時間到';
+  if (!left) {
+    const form = document.querySelector('#answer');
+    if (form) form.innerHTML = '<p>時間到，等待主持人公布結果。</p>';
+    if (host && !busy && !autoClosing) {
+      autoClosing = true;
+      command('close').finally(() => { setTimeout(() => { autoClosing = false; }, 2000); });
+    }
+  }
+}
+setInterval(tick, 250);
+
+async function command(action, extra = {}) {
+  if (busy || !post || !state) return;
+  busy = true;
+  showError('');
+  main.inert = true;
+  try {
+    const { number, room, revision } = state;
+    const result = await post({ action, room, revision, number, ...extra, ...(playing ? { token: identity.token } : {}) });
+    if (playing) {
+      identity.id = result.id;
+      editing = false;
+      if (action === 'submit') {
+        identity.number = number;
+        identity.value = Array.isArray(extra.value) ? extra.value.join(' · ') : extra.value;
+      }
+      localStorage.setItem(key, JSON.stringify(identity));
+      render(true);
+    }
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    busy = false;
+    main.inert = false;
+  }
+}
+
+main.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  if (event.target.id === 'join') return command('join', { name: data.get('name'), team: +data.get('team') });
+  const q = state.question;
+  const value = q.type === 'order' ? order : q.fields ? data.getAll('answer') : data.get('answer');
+  command('submit', { value });
+});
+
+main.addEventListener('change', event => {
+  const el = event.target;
+  if (el.dataset.team != null) draft[+el.dataset.team] = +el.value;
+  if (el.id === 'review') command('review', { number: +el.value });
+});
+
+document.addEventListener('click', event => {
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  if (!action || busy) return;
+  const [kind, index] = action.split('-');
+  switch (kind) {
+    case 'login': return loginAction().catch(() => showError('登入未完成，請再試一次。'));
+    case 'invite':
+      dialog.querySelector('div').innerHTML = invite();
+      return dialog.showModal();
+    case 'edit': editing = true; return render(true);
+    case 'buzz': return command('submit');
+    case 'order': {
+      const v = state.question.options[index];
+      order = order.includes(v) ? order.filter(item => item !== v) : [...order, v];
+      return drawOrder();
+    }
+    case 'award':
+      draft[index] = draft[index] ? 0 : state.question.points;
+      return render(true);
+    case 'score': return command('score', { scores: draft });
+    case 'reset':
+      if (!confirm('另開新場會清除全部作答與分數，所有人需重新掃碼。確定繼續？')) return;
+      break;
+    case 'next':
+      if (state.phase === 'board' && draft.some((v, i) => v !== state.scores[i])) {
+        return showError('有尚未確認的分數，請先公布排行榜。');
+      }
+  }
+  command(action);
+});
+
+function login(callback, denied) {
+  loginAction = callback;
+  main.innerHTML = `<section class="paper enter">${title('主持台')}<p>${denied ? '請切換到網站管理員帳號。' : '請使用網站管理員帳號登入。'}</p>
+    ${button('login', '使用 Google 登入', 'primary wide')}</section>`;
+}
+
+if (!host && !/^[a-f0-9]{24}$/.test(room)) {
+  main.innerHTML = `<section class="paper enter">${title('分組問答賽')}<p>請掃描主持人畫面上的 QR Code 加入本場。</p>
+    <a href="?host">主持台 ↗</a></section>`;
+} else {
+  try { post = await connect({ host, room, receive, error: showError, login }); }
+  catch (error) { main.textContent = ''; showError(error.message); }
+}

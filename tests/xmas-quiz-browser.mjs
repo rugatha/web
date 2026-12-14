@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import { chromium } from '@playwright/test';
+import { quizServer } from '../scripts/xmas-quiz.mjs';
+
+const server = quizServer({ address: '127.0.0.1' });
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const origin = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch({ channel: process.env.RUGATHA_TEST_BROWSER_CHANNEL || 'chrome', headless: true });
+const errors = [];
+async function page(url, width = 1280, height = 820) {
+  const p = await browser.newPage({ viewport: { width, height } });
+  p.setDefaultTimeout(4500);
+  p.on('pageerror', error => errors.push(error.message));
+  await p.goto(url);
+  return p;
+}
+async function check(p, name) {
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), p.viewportSize().width, name);
+  if (process.env.QUIZ_SHOTS) await p.screenshot({ path: process.env.QUIZ_SHOTS + '/' + name + '.png', fullPage: true });
+}
+const click = (p, action) => p.locator('[data-action="' + action + '"]').click();
+try {
+  const host = await page(origin + '/?host');
+  await host.waitForSelector('.qr');
+  await check(host, 'host');
+  const url = await host.locator('.invite a').getAttribute('href');
+  const screen = await page(url + '&screen');
+  const one = await page(url, 375, 740);
+  const two = await page(url, 320, 660);
+  await one.waitForSelector('.team');
+  await check(one, 'player');
+  for (const [p, name, team] of [[one, 'Player A', 0], [two, 'Player B', 2]]) {
+    await p.locator('[name=name]').fill(name);
+    await p.locator('.team').nth(team).click();
+    await p.locator('#join button').click();
+    await p.waitForSelector('.roster');
+  }
+  await host.getByText('2 人已加入').waitFor();
+  await check(screen, 'projection');
+  for (let n = 1; n <= 20; n++) {
+    await click(host, 'next');
+    await one.getByText('第 ' + n + ' / 20 題', { exact: false }).waitFor();
+    await check(one, 'question-' + n);
+    if (n <= 8) await one.locator('.options label').nth(2).click();
+    else if (n === 11) {
+      for (const i of [6, 5, 4, 3, 2, 1, 0]) await click(one, 'order-' + i);
+    } else if (n < 17) {
+      await one.locator('[name=answer]').first().fill(n === 9 ? '42' : '<b>測試</b>');
+      if (n === 12) {
+        await two.locator('textarea').fill('另一個 NPC');
+        await two.locator('#answer button').click();
+        await one.getByText('1 / 2 人已作答').waitFor();
+        assert.equal(await one.locator('textarea').inputValue(), '<b>測試</b>');
+      }
+    }
+    if (n >= 17) {
+      await click(two, 'buzz');
+      await host.getByText('最快').waitFor();
+      await click(one, 'buzz');
+      assert.match(await host.locator('.response').first().textContent(), /Player B/);
+    } else await one.locator('#answer .primary').click();
+    await one.locator('.solution').waitFor();
+    await host.locator('.response').first().waitFor();
+    assert.equal(await screen.locator('.solution, .response').count(), 0);
+    await click(host, 'close');
+    await click(host, 'responses');
+    await screen.locator('.response').first().waitFor();
+    if (n === 1 || n === 17) await check(screen, 'responses-' + n);
+    await click(host, 'solution');
+    await screen.locator('.solution').waitFor();
+    if (n >= 13 && n <= 16) await host.locator('[data-team="0"]').selectOption({ index: 2 });
+    else await click(host, 'award-0');
+    if (n === 1 || n === 17) await check(host, 'score-' + n);
+    await click(host, 'score');
+    await one.waitForSelector('.rank');
+    if (n === 1) {
+      await one.reload();
+      await one.waitForSelector('.rank');
+      await check(one, 'board');
+      await click(host, 'score');
+      await host.waitForFunction(() => !document.querySelector('main').inert);
+      assert.equal(await host.locator('.rank strong').first().innerText(), '1 分');
+    }
+  }
+  await click(host, 'next');
+  await screen.getByText('恭喜綠手套奪得冠軍！').waitFor();
+  await check(screen, 'final');
+  await host.locator('#review').selectOption('1');
+  await host.getByText('第 1 題 · 排行榜').waitFor();
+  host.once('dialog', dialog => dialog.accept());
+  await click(host, 'reset');
+  await one.getByText('此場次已結束', { exact: false }).waitFor();
+  assert.deepEqual(errors, []);
+  console.log('20 rounds, 2 phones, projector, host, refresh, review and reset passed');
+} finally {
+  await browser.close();
+  server.close();
+}
