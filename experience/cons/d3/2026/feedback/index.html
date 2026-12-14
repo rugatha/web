@@ -20,10 +20,10 @@
   <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
   <link rel="icon" href="/assets/logo/rugatha-favicon.png">
   <link rel="stylesheet" href="/shared/styles/theme.css">
-  <link rel="stylesheet" href="./styles.css?v=20261214-feedback-cloud">
+  <link rel="stylesheet" href="./styles.css?v=20261214-feedback-private">
   <script defer src="/shared/firebase.config.js"></script>
   <script defer src="./marked.min.js"></script>
-  <script type="module" src="./feedback.js?v=20261214-feedback-session"></script>
+  <script type="module" src="./feedback.js?v=20261214-feedback-private"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -60,7 +60,7 @@
         <section class="panel stack" id="write-feedback" aria-labelledby="form-title">
           <div>
             <h2 id="form-title">填寫回饋</h2>
-            <p class="lead">送出後會自動替自己的回饋加一票。Google 電子郵件僅供管理員查閱。</p>
+            <p class="lead">送出公開回饋後，會自動替自己的回饋加一票。</p>
           </div>
           <form class="fields" id="feedback-form">
             <div class="field">
@@ -88,6 +88,11 @@
               <textarea name="body" maxlength="6000" aria-describedby="markdown-help" required></textarea>
             </label>
             <p class="muted" id="markdown-help">支援 Markdown，例如 <code>**粗體**</code>、<code>- 清單</code> 和 <code>&gt; 引用</code>。</p>
+            <label class="privacy-option">
+              <input type="checkbox" name="isPrivate" aria-describedby="privacy-help">
+              不公開回饋
+            </label>
+            <p class="muted" id="privacy-help">勾選後只有你能查看內容，其他人只會看到遮蔽的卡片。</p>
             <button class="button" type="submit">送出回饋</button>
             <p id="submit-status" class="muted" role="status"></p>
           </form>

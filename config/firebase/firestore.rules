@@ -937,39 +937,59 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    // The first feedback board is archived and available only to administrators.
     match /d3StaffFeedback/{id} {
+      allow read: if isAdmin();
+
+      match /private/author {
+        allow read: if isAdmin();
+      }
+    }
+
+    match /d3FeedbackVoters/{uid}/votes/{id} {
+      allow read: if isOwner(uid) && isD3FeedbackUser();
+    }
+
+    function validD3FeedbackContent(data) {
+      return data.category in ['booth', 'interaction', 'character', 'staffing', 'dinner', 'other']
+        && data.rating in ['happy', 'calm', 'sad', 'angry']
+        && data.body is string && data.body.size() <= 6000 && data.body.matches('(?s).*[^\\s].*');
+    }
+
+    match /d3StaffFeedbackEntries/{id} {
       function feedbackPath() {
-        return /databases/$(database)/documents/d3StaffFeedback/$(id);
+        return /databases/$(database)/documents/d3StaffFeedbackEntries/$(id);
       }
 
       function authorPath() {
-        return /databases/$(database)/documents/d3StaffFeedback/$(id)/private/author;
+        return /databases/$(database)/documents/d3StaffFeedbackEntries/$(id)/private/author;
+      }
+
+      function privateEntryPath() {
+        return /databases/$(database)/documents/d3FeedbackAccounts/$(request.auth.uid)/privateEntries/$(id);
       }
 
       function votePath() {
-        return /databases/$(database)/documents/d3FeedbackVoters/$(request.auth.uid)/votes/$(id);
-      }
-
-      function validText(value, maximum) {
-        return value is string && value.size() <= maximum && value.matches('(?s).*[^\\s].*');
+        return /databases/$(database)/documents/d3FeedbackAccounts/$(request.auth.uid)/votes/$(id);
       }
 
       function validFeedback() {
         let data = request.resource.data;
-        let fields = ['category', 'rating', 'body', 'votes', 'createdAt'];
-        return id.matches('[a-zA-Z0-9]{20}')
-          && data.keys().hasOnly(fields) && data.keys().hasAll(fields)
-          && data.category in ['booth', 'interaction', 'character', 'staffing', 'dinner', 'other']
-          && data.rating in ['happy', 'calm', 'sad', 'angry']
-          && validText(data.body, 6000)
-          && data.votes is int && data.votes == 1 && data.createdAt == request.time
-          && getAfter(authorPath()).data.createdAt == request.time
-          && getAfter(votePath()).data.createdAt == request.time;
+        let fields = ['category', 'rating', 'body', 'votes', 'createdAt', 'visibility'];
+        return id.matches('[a-zA-Z0-9]{20}') && data.createdAt == request.time
+          && getAfter(votePath()).data.createdAt == request.time
+          && ((data.visibility == 'public' && data.keys().hasOnly(fields)
+            && validD3FeedbackContent(data)
+            && data.votes is int && data.votes == 1
+            && getAfter(authorPath()).data.createdAt == request.time)
+          || (data.visibility == 'private' && data.keys().hasOnly(['visibility', 'createdAt'])
+            && getAfter(privateEntryPath()).data.createdAt == request.time));
       }
 
       function validVoteIncrement() {
         let data = request.resource.data;
-        return data.diff(resource.data).affectedKeys().hasOnly(['votes'])
+        return resource.data.visibility == 'public'
+          && data.diff(resource.data).affectedKeys().hasOnly(['votes'])
           && data.votes is int && data.votes == resource.data.votes + 1
           && !exists(votePath())
           && getAfter(votePath()).data.createdAt == request.time;
@@ -985,28 +1005,55 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['email', 'createdAt'])
           && request.resource.data.email == request.auth.token.email
           && request.resource.data.createdAt == request.time
-          && !exists(feedbackPath()) && getAfter(feedbackPath()).data.createdAt == request.time;
+          && !exists(feedbackPath())
+          && getAfter(feedbackPath()).data.visibility == 'public'
+          && getAfter(feedbackPath()).data.createdAt == request.time;
       }
     }
 
-    match /d3FeedbackVoters/{uid}/votes/{id} {
-      function feedbackPath() {
-        return /databases/$(database)/documents/d3StaffFeedback/$(id);
+    match /d3FeedbackAccounts/{uid} {
+      function feedbackPath(id) {
+        return /databases/$(database)/documents/d3StaffFeedbackEntries/$(id);
       }
 
-      function incrementsFeedback() {
-        let after = getAfter(feedbackPath()).data;
-        return exists(feedbackPath())
-          ? after.votes == get(feedbackPath()).data.votes + 1
-          : after.createdAt == request.time && after.votes == 1;
+      function privateEntryPath(id) {
+        return /databases/$(database)/documents/d3FeedbackAccounts/$(uid)/privateEntries/$(id);
       }
 
-      allow read: if isOwner(uid) && isD3FeedbackUser();
-      allow create: if isOwner(uid) && isD3FeedbackUser()
-        && id.matches('[a-zA-Z0-9]{20}')
-        && request.resource.data.keys().hasOnly(['createdAt'])
-        && request.resource.data.createdAt == request.time
-        && incrementsFeedback();
+      function ownsFeedbackAccount() {
+        return isOwner(uid) && isD3FeedbackUser();
+      }
+
+      match /privateEntries/{id} {
+        allow read: if ownsFeedbackAccount();
+        allow create: if ownsFeedbackAccount()
+          && request.resource.data.keys().hasOnly(['email', 'category', 'rating', 'body', 'createdAt'])
+          && request.resource.data.email == request.auth.token.email
+          && validD3FeedbackContent(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && !exists(feedbackPath(id))
+          && getAfter(feedbackPath(id)).data.visibility == 'private'
+          && getAfter(feedbackPath(id)).data.createdAt == request.time;
+      }
+
+      match /votes/{id} {
+        function validFeedbackVote() {
+          let after = getAfter(feedbackPath(id)).data;
+          return exists(feedbackPath(id))
+            ? after.visibility == 'public' && after.votes == get(feedbackPath(id)).data.votes + 1
+            : after.createdAt == request.time
+              && ((after.visibility == 'public' && after.votes == 1)
+                || (after.visibility == 'private'
+                  && getAfter(privateEntryPath(id)).data.createdAt == request.time));
+        }
+
+        allow read: if ownsFeedbackAccount();
+        allow create: if ownsFeedbackAccount()
+          && id.matches('[a-zA-Z0-9]{20}')
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.createdAt == request.time
+          && validFeedbackVote();
+      }
     }
 
     match /experienceEvents/{eventId} {

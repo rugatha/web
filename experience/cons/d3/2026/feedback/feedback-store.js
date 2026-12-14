@@ -1,22 +1,28 @@
-const collectionName = 'd3StaffFeedback';
+const collectionName = 'd3StaffFeedbackEntries';
 
-export async function submitFeedback(db, { category, rating, body }, { uid, email }, sdk) {
+export async function submitFeedback(db, { category, rating, body, isPrivate }, { uid, email }, sdk) {
   const feedback = sdk.doc(sdk.collection(db, collectionName));
   const batch = sdk.writeBatch(db);
-  batch.set(feedback, { category, rating, body, votes: 1, createdAt: sdk.serverTimestamp() });
-  batch.set(sdk.doc(feedback, 'private', 'author'), { email, createdAt: sdk.serverTimestamp() });
-  batch.set(sdk.doc(voteCollection(db, uid, sdk), feedback.id), { createdAt: sdk.serverTimestamp() });
+  const createdAt = sdk.serverTimestamp();
+  if (isPrivate) {
+    batch.set(feedback, { visibility: 'private', createdAt });
+    batch.set(sdk.doc(accountCollection(db, uid, 'privateEntries', sdk), feedback.id), { category, rating, body, email, createdAt });
+  } else {
+    batch.set(feedback, { visibility: 'public', category, rating, body, votes: 1, createdAt });
+    batch.set(sdk.doc(feedback, 'private', 'author'), { email, createdAt });
+  }
+  batch.set(sdk.doc(accountCollection(db, uid, 'votes', sdk), feedback.id), { createdAt });
   await batch.commit();
   return feedback.id;
 }
 
-function voteCollection(db, uid, sdk) {
-  return sdk.collection(db, 'd3FeedbackVoters', uid, 'votes');
+function accountCollection(db, uid, subcollection, sdk) {
+  return sdk.collection(db, 'd3FeedbackAccounts', uid, subcollection);
 }
 
 export async function addFeedbackVote(db, feedbackId, uid, sdk) {
   const feedback = sdk.doc(db, collectionName, feedbackId);
-  const receipt = sdk.doc(voteCollection(db, uid, sdk), feedbackId);
+  const receipt = sdk.doc(accountCollection(db, uid, 'votes', sdk), feedbackId);
   const batch = sdk.writeBatch(db);
   batch.set(receipt, { createdAt: sdk.serverTimestamp() });
   batch.update(feedback, { votes: sdk.increment(1) });
@@ -31,7 +37,11 @@ export async function addFeedbackVote(db, feedbackId, uid, sdk) {
 }
 
 export function watchFeedbackVotes(db, uid, sdk, onChange, onError) {
-  return sdk.onSnapshot(voteCollection(db, uid, sdk), onChange, onError);
+  return sdk.onSnapshot(accountCollection(db, uid, 'votes', sdk), onChange, onError);
+}
+
+export function watchPrivateFeedback(db, uid, sdk, onChange, onError) {
+  return sdk.onSnapshot(accountCollection(db, uid, 'privateEntries', sdk), onChange, onError);
 }
 
 export function watchFeedback(db, sdk, onChange, onError) {

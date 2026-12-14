@@ -17,7 +17,7 @@ p { margin: 0; }
 .muted, .lead { color: var(--muted); }
 .fields { display: grid; gap: 18px; max-width: 720px; }
 label, .field { display: grid; gap: 6px; }
-input:not([type="radio"]), select, textarea {
+select, textarea {
   width: 100%;
   min-width: 0;
   padding: 10px;
@@ -57,6 +57,9 @@ textarea { min-height: 160px; resize: vertical; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .account { overflow-wrap: anywhere; }
 .field { max-width: 360px; }
+.privacy-option { display: flex; align-items: center; gap: 8px; justify-self: start; cursor: pointer; }
+.privacy-option input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+#privacy-help { margin-top: -12px; }
 .rating-field { padding: 0; margin: 0; border: 0; min-width: 0; }
 .rating-field legend { margin-bottom: 6px; }
 .ratings { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -110,6 +113,19 @@ textarea { min-height: 160px; resize: vertical; }
 .response[data-category="character"] { --category: #94cbff; }
 .response[data-category="staffing"] { --category: #ffcf8d; }
 .response[data-category="dinner"] { --category: #ffa8c0; }
+.response-private { border-style: dashed; }
+.response-masked { --category: #b0bdb7; }
+.private-label { margin-bottom: 8px; color: var(--muted); font-weight: 600; font-size: .88rem; }
+.masked-lines::before, .masked-lines::after {
+  content: "";
+  display: block;
+  height: 8px;
+  margin-block: 10px;
+  border-radius: 8px;
+  background: rgb(209 222 214 / 16%);
+}
+.masked-lines::before { width: 88%; }
+.masked-lines::after { width: 57%; }
 .category-label { color: var(--category); font-weight: 600; font-size: .9rem; }
 .response-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; margin-top: 8px; }
 .response-face { margin-top: .2em; }

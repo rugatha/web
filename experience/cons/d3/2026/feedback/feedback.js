@@ -2,7 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebas
 import * as authSdk from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import * as sdk from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
 import { getSiteAuth } from '/shared/auth-session.js?v=20261019-character-books-1';
-import { addFeedbackVote, submitFeedback, watchFeedback, watchFeedbackVotes } from './feedback-store.js?v=20261214-feedback-cloud';
+import { addFeedbackVote, submitFeedback, watchFeedback, watchFeedbackVotes, watchPrivateFeedback } from './feedback-store.js?v=20261214-feedback-private';
 
 const $ = id => document.getElementById(id);
 const responses = $('responses');
@@ -19,6 +19,7 @@ const categories = new Map([...form.elements.category.options].map(option => [op
 const ratings = new Map([...form.elements.rating].map(input => [input.value, input]));
 const renderer = new window.marked.Renderer();
 const cards = new Map();
+const privateEntries = new Map();
 let account = null;
 let votedIds = new Set();
 let votesReady = false;
@@ -46,13 +47,9 @@ renderer.link = function ({ href, tokens }) {
   return label;
 };
 
-function hasLegacyVote(id) {
-  try { return localStorage.getItem(`rugatha-d3-feedback-voted:${id}`) === '1'; }
-  catch { return false; }
-}
-
-function updateVoteButton({ id, vote, count, legacyVote }) {
-  const voted = legacyVote || votedIds.has(id);
+function updateVoteButton({ id, vote, count }) {
+  if (!vote) return;
+  const voted = votedIds.has(id);
   vote.textContent = `${voted ? '已 +1' : '+1'} · ${count}`;
   vote.setAttribute('aria-pressed', String(voted));
   vote.disabled = !votesReady || voted || vote.dataset.pending === 'true';
@@ -67,6 +64,7 @@ function connectAccount(app, db) {
   const provider = new authSdk.GoogleAuthProvider();
   let stopFeedback;
   let stopVotes;
+  let stopPrivate;
   let tokenCheck = 0;
 
   function showAccount(next) {
@@ -74,7 +72,9 @@ function connectAccount(app, db) {
     account = next;
     stopFeedback?.();
     stopVotes?.();
+    stopPrivate?.();
     cards.clear();
+    privateEntries.clear();
     responses.replaceChildren();
     votesReady = false;
     votedIds.clear();
@@ -103,6 +103,20 @@ function connectAccount(app, db) {
       votesReady = false;
       refreshVoteButtons();
       voteStatus.textContent = '無法載入投票紀錄，請重新整理後再試。';
+    });
+    stopPrivate = watchPrivateFeedback(db, next.uid, sdk, snapshot => {
+      if (account !== next) return;
+      for (const { type, doc } of snapshot.docChanges()) {
+        if (type === 'removed') privateEntries.delete(doc.id);
+        else privateEntries.set(doc.id, doc.data());
+        const previous = cards.get(doc.id);
+        if (!previous?.isPrivate) continue;
+        const entry = createCard(doc.id, { visibility: 'private' }, db);
+        previous.card.replaceWith(entry.card);
+        cards.set(doc.id, entry);
+      }
+    }, () => {
+      if (account === next) voteStatus.textContent = '無法載入自己的不公開回饋，請重新整理後再試。';
     });
   }
 
@@ -141,9 +155,28 @@ function connectAccount(app, db) {
   });
 }
 
-function createCard(id, data, db) {
+function createCard(id, feedback, db) {
   const card = document.createElement('article');
   card.className = 'response';
+  const isPrivate = feedback.visibility === 'private';
+  const entry = { id, card, isPrivate };
+  const data = isPrivate ? privateEntries.get(id) : feedback;
+  if (isPrivate) {
+    card.classList.add('response-private');
+    const badge = document.createElement('p');
+    badge.className = 'private-label';
+    badge.textContent = data ? '不公開回饋 · 只有你看得到' : '不公開回饋';
+    card.append(badge);
+    if (!data) {
+      card.classList.add('response-masked');
+      const placeholder = document.createElement('div');
+      placeholder.className = 'masked-lines';
+      placeholder.setAttribute('aria-hidden', 'true');
+      card.append(placeholder);
+      return entry;
+    }
+  }
+
   card.dataset.category = data.category;
 
   const category = document.createElement('p');
@@ -161,10 +194,15 @@ function createCard(id, data, db) {
   const body = document.createElement('div');
   body.className = 'markdown';
   body.innerHTML = window.marked.parse(data.body, { renderer, breaks: true });
+  row.append(face, body);
+  card.append(category, row);
+  if (isPrivate) return entry;
+
   const vote = document.createElement('button');
   vote.type = 'button';
   vote.className = 'button vote';
-  const entry = { id, card, vote, count: data.votes, legacyVote: hasLegacyVote(id) };
+  entry.vote = vote;
+  entry.count = data.votes;
   vote.addEventListener('click', async () => {
     const voter = account;
     if (!voter || vote.disabled) return;
@@ -184,8 +222,7 @@ function createCard(id, data, db) {
       updateVoteButton(entry);
     }
   });
-  row.append(face, body, vote);
-  card.append(category, row);
+  row.append(vote);
   return entry;
 }
 
@@ -231,12 +268,13 @@ function connect() {
     submitButton.disabled = true;
     submitStatus.textContent = '正在送出…';
     try {
-      const id = await submitFeedback(db, { body, category: data.get('category'), rating: data.get('rating') }, author, sdk);
+      const isPrivate = data.has('isPrivate');
+      const id = await submitFeedback(db, { body, category: data.get('category'), rating: data.get('rating'), isPrivate }, author, sdk);
       if (account !== author) return;
       votedIds.add(id);
       refreshVoteButtons();
       form.reset();
-      submitStatus.textContent = '回饋已送出，並已替這則回饋加 1 票。';
+      submitStatus.textContent = isPrivate ? '不公開回饋已送出，只有你看得到。' : '回饋已送出，並已替這則回饋加 1 票。';
     } catch {
       if (account === author) submitStatus.textContent = '回饋送出失敗，請重試。';
     } finally {
