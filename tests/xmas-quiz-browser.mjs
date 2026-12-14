@@ -85,7 +85,9 @@ try {
   await click(host, 'next');
   await screen.getByText('恭喜綠手套奪得冠軍！').waitFor();
   await check(screen, 'final');
-  await host.locator('#review').selectOption('1');
+  // The projector can render the final scores before the host request finishes.
+  await host.getByText('恭喜綠手套奪得冠軍！').waitFor();
+  await host.locator('main:not([inert]) #review').selectOption('1');
   await host.getByText('第 1 題 · 排行榜').waitFor();
   host.once('dialog', dialog => dialog.accept());
   await click(host, 'reset');
