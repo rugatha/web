@@ -126,7 +126,7 @@ function privateEntry(db, uid, id) {
   return sdk.doc(db, 'd3FeedbackAccounts', uid, 'privateEntries', id);
 }
 
-test('private feedback exposes only a placeholder and only its author can read the content', async () => {
+test('private feedback exposes only a placeholder and its body is restricted to the author and designated account', async () => {
   const row = await createFeedback(true);
   const owner = googleAccount(author.uid);
   const peer = googleAccount('peer');
@@ -140,13 +140,27 @@ test('private feedback exposes only a placeholder and only its author can read t
   assert.equal(ownEntry.email, author.email);
   const ownPrivate = sdk.collection(owner, 'd3FeedbackAccounts', author.uid, 'privateEntries');
   assert.equal((await sdk.getDocs(ownPrivate)).size, 1);
-  for (const account of [visitor, peer, admin]) {
+  const reviewer = (verified, provider) => env.authenticatedContext('reviewer', {
+    email: 'rugathadnd@gmail.com',
+    email_verified: verified,
+    firebase: { sign_in_provider: provider }
+  }).firestore();
+  const designated = reviewer(true, 'google.com');
+  const list = db => sdk.getDocs(sdk.collectionGroup(db, 'privateEntries'));
+  const reviewed = await assertSucceeds(list(designated));
+  assert.equal(reviewed.size, 1);
+  assert.equal(reviewed.docs[0].data().body, feedback.body);
+  assert.equal((await assertSucceeds(sdk.getDoc(privateEntry(designated, author.uid, row.id)))).data().body, feedback.body);
+  for (const account of [visitor, peer, admin, reviewer(false, 'google.com'), reviewer(true, 'password')]) {
     await assertFails(sdk.getDoc(privateEntry(account, author.uid, row.id)));
     await assertFails(sdk.getDocs(sdk.collection(account, 'd3FeedbackAccounts', author.uid, 'privateEntries')));
+    await assertFails(list(account));
   }
+  await assertFails(list(owner));
 
   const peerCard = sdk.doc(peer, collection, row.id);
   await assertFails(addFeedbackVote(peer, row.id, 'peer', sdk));
+  await assertFails(addFeedbackVote(designated, row.id, 'reviewer', sdk));
   await assertFails(sdk.updateDoc(peerCard, { votes: 1 }));
   assert.equal((await sdk.getDoc(receipt(owner, author.uid, row.id))).exists(), true);
   assert.equal(await addFeedbackVote(owner, row.id, author.uid, sdk), false);

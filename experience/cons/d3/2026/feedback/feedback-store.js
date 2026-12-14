@@ -40,8 +40,11 @@ export function watchFeedbackVotes(db, uid, sdk, onChange, onError) {
   return sdk.onSnapshot(accountCollection(db, uid, 'votes', sdk), onChange, onError);
 }
 
-export function watchPrivateFeedback(db, uid, sdk, onChange, onError) {
-  return sdk.onSnapshot(accountCollection(db, uid, 'privateEntries', sdk), onChange, onError);
+export function watchPrivateFeedback(db, { uid, email }, sdk, onChange, onError) {
+  const entries = email === 'rugathadnd@gmail.com'
+    ? sdk.collectionGroup(db, 'privateEntries')
+    : accountCollection(db, uid, 'privateEntries', sdk);
+  return sdk.onSnapshot(entries, onChange, onError);
 }
 
 export function watchFeedback(db, sdk, onChange, onError) {

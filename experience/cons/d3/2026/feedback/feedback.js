@@ -2,7 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebas
 import * as authSdk from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import * as sdk from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
 import { getSiteAuth } from '/shared/auth-session.js?v=20261019-character-books-1';
-import { addFeedbackVote, submitFeedback, watchFeedback, watchFeedbackVotes, watchPrivateFeedback } from './feedback-store.js?v=20261214-feedback-private';
+import { addFeedbackVote, submitFeedback, watchFeedback, watchFeedbackVotes, watchPrivateFeedback } from './feedback-store.js?v=20261214-feedback-review';
 
 const $ = id => document.getElementById(id);
 const responses = $('responses');
@@ -104,11 +104,11 @@ function connectAccount(app, db) {
       refreshVoteButtons();
       voteStatus.textContent = '無法載入投票紀錄，請重新整理後再試。';
     });
-    stopPrivate = watchPrivateFeedback(db, next.uid, sdk, snapshot => {
+    stopPrivate = watchPrivateFeedback(db, next, sdk, snapshot => {
       if (account !== next) return;
       for (const { type, doc } of snapshot.docChanges()) {
         if (type === 'removed') privateEntries.delete(doc.id);
-        else privateEntries.set(doc.id, doc.data());
+        else privateEntries.set(doc.id, { content: doc.data(), owner: doc.ref.parent.parent.id });
         const previous = cards.get(doc.id);
         if (!previous?.isPrivate) continue;
         const entry = createCard(doc.id, { visibility: 'private' }, db);
@@ -116,7 +116,7 @@ function connectAccount(app, db) {
         cards.set(doc.id, entry);
       }
     }, () => {
-      if (account === next) voteStatus.textContent = '無法載入自己的不公開回饋，請重新整理後再試。';
+      if (account === next) voteStatus.textContent = '無法載入不公開回饋，請重新整理後再試。';
     });
   }
 
@@ -160,12 +160,18 @@ function createCard(id, feedback, db) {
   card.className = 'response';
   const isPrivate = feedback.visibility === 'private';
   const entry = { id, card, isPrivate };
-  const data = isPrivate ? privateEntries.get(id) : feedback;
+  const privateEntry = privateEntries.get(id);
+  const data = isPrivate ? privateEntry?.content : feedback;
   if (isPrivate) {
     card.classList.add('response-private');
     const badge = document.createElement('p');
     badge.className = 'private-label';
-    badge.textContent = data ? '不公開回饋 · 只有你看得到' : '不公開回饋';
+    badge.textContent = '不公開回饋';
+    if (privateEntry) {
+      badge.textContent += privateEntry.owner === account?.uid
+        ? ' · 僅你與管理員可見'
+        : ' · 管理員檢視';
+    }
     card.append(badge);
     if (!data) {
       card.classList.add('response-masked');
@@ -274,7 +280,7 @@ function connect() {
       votedIds.add(id);
       refreshVoteButtons();
       form.reset();
-      submitStatus.textContent = isPrivate ? '不公開回饋已送出，只有你看得到。' : '回饋已送出，並已替這則回饋加 1 票。';
+      submitStatus.textContent = isPrivate ? '不公開回饋已送出，僅你與管理員可查看。' : '回饋已送出，並已替這則回饋加 1 票。';
     } catch {
       if (account === author) submitStatus.textContent = '回饋送出失敗，請重試。';
     } finally {

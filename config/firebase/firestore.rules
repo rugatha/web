@@ -1011,6 +1011,11 @@ service cloud.firestore {
       }
     }
 
+    // Only the designated Google account may query private D3 feedback across owners.
+    match /{path=**}/privateEntries/{id} {
+      allow read: if isD3FeedbackUser() && request.auth.token.email == 'rugathadnd@gmail.com';
+    }
+
     match /d3FeedbackAccounts/{uid} {
       function feedbackPath(id) {
         return /databases/$(database)/documents/d3StaffFeedbackEntries/$(id);
