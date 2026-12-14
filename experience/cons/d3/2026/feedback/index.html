@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 D3 工作人員回饋 | Rugatha</title>
+  <meta name="description" content="2026 龍山地下城活動工作人員回饋。">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <link rel="canonical" href="https://rugatha.com/experience/cons/d3/2026/feedback/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rugatha">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="2026 D3 工作人員回饋 | Rugatha">
+  <meta property="og:description" content="2026 龍山地下城活動工作人員回饋。">
+  <meta property="og:url" content="https://rugatha.com/experience/cons/d3/2026/feedback/">
+  <meta property="og:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 D3 工作人員回饋 | Rugatha">
+  <meta name="twitter:description" content="2026 龍山地下城活動工作人員回饋。">
+  <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
+  <link rel="icon" href="/assets/logo/rugatha-favicon.png">
+  <link rel="stylesheet" href="/shared/styles/theme.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="/shared/firebase.config.js"></script>
+  <script defer src="./marked.min.js"></script>
+  <script type="module" src="./feedback.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <div class="page">
+    <header class="banner">
+      <a class="banner-link" href="/" aria-label="Rugatha 首頁">
+        <img src="/assets/banner/rugatha-banner-trademark-transparent.png" width="3627" height="2600" alt="Rugatha">
+      </a>
+    </header>
+    <main id="main" class="stack">
+      <header class="panel page-heading">
+        <h1>2026 D3 工作人員回饋</h1>
+        <p class="lead">分享這次活動的想法，也可以對有共鳴的回饋按 +1。</p>
+      </header>
+      <section class="panel stack" aria-labelledby="responses-title">
+        <header class="section-heading">
+          <h2 id="responses-title">回饋內容</h2>
+          <a class="button" href="#write-feedback">填寫回饋</a>
+        </header>
+        <p id="responses-status" class="muted" role="status">正在載入回饋…</p>
+        <div class="voting-controls">
+          <p id="vote-help" class="muted">每個 Google 帳號可對每則回饋按一次 +1。</p>
+          <button id="vote-login" class="button" type="button" disabled>使用 Google 登入以按 +1</button>
+          <p id="vote-status" class="muted" role="status"></p>
+        </div>
+        <div id="responses" class="stack"></div>
+      </section>
+      <section class="panel stack" id="write-feedback" aria-labelledby="form-title">
+        <div>
+          <h2 id="form-title">填寫回饋</h2>
+          <p class="lead">回饋清單會顯示完整內容，填答者姓名僅供管理員查閱。</p>
+        </div>
+        <form class="fields" id="feedback-form">
+          <div class="fields-row">
+            <div class="field">
+              <label for="feedback-author">填答者</label>
+              <select id="feedback-author" name="author" required>
+                <option value="">請選擇</option>
+                <option>韋韶</option><option>Nathan</option><option>腦洞</option><option>潘奶</option>
+                <option>折遠</option><option>阿流</option><option>蓋蓋</option><option>詠淳</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="feedback-category">類型</label>
+              <select id="feedback-category" name="category" required>
+                <option value="">請選擇</option>
+                <option value="booth">攤位與展品</option>
+                <option value="interaction">互動環節</option>
+                <option value="character">創角活動</option>
+                <option value="staffing">排班與人力</option>
+                <option value="dinner">慶功宴</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+            <label id="other-author" hidden>填答者姓名
+              <input name="customAuthor" maxlength="80" disabled>
+            </label>
+          </div>
+          <fieldset class="rating-field">
+            <legend>評價</legend>
+            <div class="ratings">
+              <label class="rating happy"><input type="radio" name="rating" value="happy" required aria-label="笑臉"><span class="face" aria-hidden="true"></span></label>
+              <label class="rating calm"><input type="radio" name="rating" value="calm" aria-label="平靜"><span class="face" aria-hidden="true"></span></label>
+              <label class="rating sad"><input type="radio" name="rating" value="sad" aria-label="哭臉"><span class="face" aria-hidden="true"></span></label>
+              <label class="rating angry"><input type="radio" name="rating" value="angry" aria-label="怒臉"><span class="face" aria-hidden="true"><span class="brows"></span></span></label>
+            </div>
+          </fieldset>
+          <label>回饋內容
+            <textarea name="body" maxlength="6000" aria-describedby="markdown-help" required></textarea>
+          </label>
+          <p class="muted" id="markdown-help">支援 Markdown，例如 <code>**粗體**</code>、<code>- 清單</code> 和 <code>&gt; 引用</code>。</p>
+          <button class="button" type="submit">送出回饋</button>
+          <p id="submit-status" class="muted" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

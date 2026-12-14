@@ -28,6 +28,10 @@ service cloud.firestore {
       return isAdmin() || (signedIn() && request.auth.uid == 'd3-helper-2026');
     }
 
+    function isGoogleVoter() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
     function memberPath(uid) {
       return /databases/$(database)/documents/members/$(memberKey(uid));
     }
@@ -928,6 +932,69 @@ service cloud.firestore {
       allow update: if canManageD3() && validOrder()
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.updatedAt == request.time;
+    }
+
+    match /d3StaffFeedback/{id} {
+      function feedbackPath() {
+        return /databases/$(database)/documents/d3StaffFeedback/$(id);
+      }
+
+      function authorPath() {
+        return /databases/$(database)/documents/d3StaffFeedback/$(id)/private/author;
+      }
+
+      function votePath() {
+        return /databases/$(database)/documents/d3FeedbackVoters/$(request.auth.uid)/votes/$(id);
+      }
+
+      function validText(value, maximum) {
+        return value is string && value.size() <= maximum && value.matches('(?s).*[^\\s].*');
+      }
+
+      function validFeedback() {
+        let data = request.resource.data;
+        let fields = ['category', 'rating', 'body', 'votes', 'createdAt'];
+        return id.matches('[a-zA-Z0-9]{20}')
+          && data.keys().hasOnly(fields) && data.keys().hasAll(fields)
+          && data.category in ['booth', 'interaction', 'character', 'staffing', 'dinner', 'other']
+          && data.rating in ['happy', 'calm', 'sad', 'angry']
+          && validText(data.body, 6000)
+          && data.votes is int && data.votes == 0 && data.createdAt == request.time
+          && getAfter(authorPath()).data.createdAt == request.time;
+      }
+
+      function validVoteIncrement() {
+        let data = request.resource.data;
+        return data.diff(resource.data).affectedKeys().hasOnly(['votes'])
+          && data.votes is int && data.votes == resource.data.votes + 1
+          && !exists(votePath())
+          && getAfter(votePath()).data.createdAt == request.time;
+      }
+
+      allow read: if true;
+      allow create: if validFeedback();
+      allow update: if isGoogleVoter() && validVoteIncrement();
+
+      match /private/author {
+        allow read: if isAdmin();
+        allow create: if request.resource.data.keys().hasOnly(['name', 'createdAt'])
+          && validText(request.resource.data.name, 80)
+          && request.resource.data.createdAt == request.time
+          && !exists(feedbackPath()) && getAfter(feedbackPath()).data.createdAt == request.time;
+      }
+    }
+
+    match /d3FeedbackVoters/{uid}/votes/{id} {
+      function feedbackPath() {
+        return /databases/$(database)/documents/d3StaffFeedback/$(id);
+      }
+
+      allow read: if isOwner(uid) && isGoogleVoter();
+      allow create: if isOwner(uid) && isGoogleVoter()
+        && id.matches('[a-zA-Z0-9]{20}')
+        && request.resource.data.keys().hasOnly(['createdAt'])
+        && request.resource.data.createdAt == request.time
+        && getAfter(feedbackPath()).data.votes == get(feedbackPath()).data.votes + 1;
     }
 
     match /experienceEvents/{eventId} {

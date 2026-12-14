@@ -207,10 +207,12 @@ function route() {
   const requested=location.hash.slice(1);screen=screens[requested]?requested:'overview';
   document.querySelectorAll('[data-screen]').forEach(node=>node.hidden=node.dataset.screen!==screen);
   document.querySelectorAll('[data-nav]').forEach(node=>{if(node.dataset.nav===screen)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');});
-  if (['experience','feedback','d3'].includes(screen)) $('forms-navigation').open=true;
+  if (['experience','feedback'].includes(screen)) $('forms-navigation').open=true;
   if(screen==='subscriptions') $('subscriptions-navigation').open=true;
+  if(screen==='d3') $('archive-navigation').open=true;
   $('admin-mobile-title').textContent=screens[screen][0];
-  $('breadcrumb').textContent=(['experience','feedback','d3'].includes(screen)?'報名與表單 / ':screen==='subscriptions'?'訂閱 / ':'')+screens[screen][0];$('screen-title').textContent=screens[screen][0];$('screen-description').textContent=screens[screen][1];
+  const section={experience:'報名與表單',feedback:'報名與表單',subscriptions:'訂閱',d3:'封存'}[screen];
+  $('breadcrumb').textContent=section?section+' / '+screens[screen][0]:screens[screen][0];$('screen-title').textContent=screens[screen][0];$('screen-description').textContent=screens[screen][1];
   document.title=screens[screen][0]+' | Rugatha';
   $('date-controls').hidden = ['experience','feedback','d3','subscriptions'].includes(screen);
   document.querySelectorAll('[data-time-field]').forEach(node=>node.hidden=node.dataset.timeField!==screen);

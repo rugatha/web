@@ -41,6 +41,24 @@
     "zh": "Rugatha 的里程碑",
     "en": "Rugatha MILESTONES"
   },
+  "d3-2026": {
+    "zh": "2026 龍山地下城",
+    "en": "2026 D3 Convention"
+  },
+  "d3-2026-copy": {
+    "zh": [
+      "Rugatha D&D 帶領客人進行龍與地下城第五版一等角色的角色卡創建、使用 Hero Forge 捏出角色外型，並由繪師進行速寫",
+      "本次活動也提供加價 3D 印製的服務"
+    ],
+    "en": [
+      "Rugatha D&D guided guests through creating character sheets for level 1 Dungeons & Dragons Fifth Edition characters and designing their characters' appearances in Hero Forge. Artists then sketched the characters.",
+      "3D printing was available for an additional fee."
+    ]
+  },
+  "d3-2026-quote": {
+    "zh": "——「喲，伙計！就缺你一個，我們就能出航啦！」",
+    "en": "—“Ahoy, matey! You're the last one we need before we set sail!”"
+  },
   "hsinchu": {
     "zh": "2026 5月新竹推廣會",
     "en": "May 2026 Hsinchu TRPG Showcase"

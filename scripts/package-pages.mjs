@@ -16,6 +16,13 @@ const publicDirectories = new Set([
   'shared', 'species', 'styles', 'timeline', 'toolbox'
 ]);
 const publicRootFiles = new Set(['CNAME', 'index.html', 'manifest.webmanifest', 'sw.js']);
+const archivedD3Directory = 'experience/cons/d3/2026/';
+const retainedD3Files = new Set([
+  'pricing.js', 'registration-store.js', 'schedule.js', // Used by the admin dashboard.
+  'helper/sw.js', // Retires the previously installed helper PWA.
+  'feedback/index.html', 'feedback/styles.css', 'feedback/marked.min.js',
+  'feedback/feedback.js', 'feedback/feedback-store.js'
+]);
 const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
   cwd: root, encoding: 'utf8'
 }).split('\0').filter(Boolean);
@@ -26,6 +33,7 @@ for (const file of new Set(files)) {
   const parts = file.split('/');
   const allowed = parts.length === 1 ? publicRootFiles.has(file) : publicDirectories.has(parts[0]);
   if (!allowed || parts.some(part => part.startsWith('.') || ['tests', '__tests__', '__pycache__'].includes(part))) continue;
+  if (file.startsWith(archivedD3Directory) && !retainedD3Files.has(file.slice(archivedD3Directory.length))) continue;
   // The Yair original is archived in Storage; exclude it even if tracked again.
   if (file === 'assets/TheSearchForYair.jpg') continue;
   if (file.startsWith('shared/scripts/') || /(?:\.(?:test|spec)\.[cm]?js|\.(?:md|py|pyc|log))$/i.test(file)) continue;

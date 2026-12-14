@@ -47,6 +47,24 @@ try {
     const guest=await open(user);await guest.page.waitForURL(base+'/404/');assert.equal((await guest.page.reload()).status(),404);await guest.context.close();
   }
   const {context,page,errors}=await open(admin);await ready(page);
+  const archive=page.locator('#archive-navigation');
+  const d3Link=archive.getByRole('link',{name:'2026 D3'});
+  assert.equal(await archive.getAttribute('open'),null);
+  assert.equal(await d3Link.isVisible(),false);
+  await archive.locator('summary').click();
+  await d3Link.click();
+  await page.locator('#screen-d3').waitFor();
+  assert.equal(await page.locator('#breadcrumb').textContent(),'封存 / 2026 D3');
+  assert.equal(await page.locator('#screen-d3 a[href*="/d3/2026/"]').count(),0);
+  await page.setViewportSize({width:390,height:844});
+  await page.reload();
+  await ready(page);
+  await page.locator('#admin-menu-open').click();
+  assert.equal(await d3Link.getAttribute('aria-current'),'page');
+  assert.equal(await d3Link.isVisible(),true);
+  await page.locator('#admin-menu-close').click();
+  await page.setViewportSize({width:1512,height:1050});
+  await navigate(page,'overview');
   assert.equal(await page.locator('#overview-members').textContent(),'28');assert.equal(await page.locator('#overview-characters').textContent(),'2');assert.equal(await page.locator('#overview-npcs, #overview-arcs, #overview-chapters').count(),0);
   assert.equal(await page.locator('#overview-experience').textContent(),'3 / 6');
   assert.match(await page.locator('#overview-experience-note').textContent(),/總覽測試場次/);

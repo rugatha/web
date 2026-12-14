@@ -197,8 +197,10 @@ self.addEventListener("fetch", (event) => {
   }
 
   const pathname = new URL(request.url).pathname;
-  // Never replay an authenticated workspace or a missing-page redirect offline.
-  if (pathname.startsWith("/admin/") || pathname.startsWith("/404/")) {
+  // Never replay an authenticated workspace, a missing-page redirect or archived D3 pages.
+  if (pathname.startsWith("/admin/") || pathname.startsWith("/404/")
+      || pathname === "/experience/cons/d3/2026" || pathname.startsWith("/experience/cons/d3/2026/")
+      || pathname === "/2026-d3-helper.html") {
     event.respondWith(fetch(request, { cache: "no-store" }));
     return;
   }
