@@ -1129,7 +1129,7 @@
     "plus-c08-chpt01": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-01%2Fthumb-638bd2ad.webp?alt=media",
     "plus-c08-chpt06": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-06%2Fthumb-94a87d89.webp?alt=media",
     "plus-c08-chpt07": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-07%2Fthumb-a827fd70.webp?alt=media",
-    "plus-c08-chpt08": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Fthumb-7a08ee79.webp?alt=media",
+    "plus-c08-chpt08": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Fthumb-f423a195.webp?alt=media",
     "plus-c08-chpt05": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-05%2Fthumb-71bf8392.webp?alt=media",
     "plus-c08-chpt04": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-04%2Fthumb-2d912d2e.webp?alt=media",
     "plus-c08-chpt03": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-03%2Fthumb-9a9d6eaf.webp?alt=media",

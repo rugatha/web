@@ -6980,36 +6980,36 @@
         "plus-c08-chpt08"
       ],
       "original": {
-        "bytes": 2301435,
-        "sha256": "d30bd528408cee0fc31222f75a17446ce6f066f036839aeec54542820c55102e",
+        "bytes": 2236932,
+        "sha256": "c8d1e0e6115b16c005f6632e1ad5be8a95abd48b97e0e32ed4a442617b0ef063",
         "width": 1672,
         "height": 941,
         "archive": {
-          "object": "image-originals/chapters/plus/c08/chapter-08/original-d30bd528.png",
-          "sha256": "d30bd528408cee0fc31222f75a17446ce6f066f036839aeec54542820c55102e",
-          "bytes": 2301435,
+          "object": "image-originals/chapters/plus/c08/chapter-08/original-c8d1e0e6.png",
+          "sha256": "c8d1e0e6115b16c005f6632e1ad5be8a95abd48b97e0e32ed4a442617b0ef063",
+          "bytes": 2236932,
           "contentType": "image/png",
           "cacheControl": "private, no-store",
           "storageClass": "STANDARD",
-          "generation": "1797428924769617"
+          "generation": "1797430257660152"
         }
       },
       "variants": {
         "thumb": {
-          "object": "public-images/chapters/plus/c08/chapter-08/thumb-7a08ee79.webp",
-          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Fthumb-7a08ee79.webp?alt=media",
-          "sha256": "7a08ee791b272d3ba10f931e3dde77e7620f561367815141ada472657bb7d057",
-          "bytes": 22890,
+          "object": "public-images/chapters/plus/c08/chapter-08/thumb-f423a195.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Fthumb-f423a195.webp?alt=media",
+          "sha256": "f423a195a4735ded5c4e16f81756479460d4e3d1ed460e3b5b95cfbb62d4c687",
+          "bytes": 20716,
           "width": 480,
           "height": 270,
           "contentType": "image/webp",
           "cacheControl": "public, max-age=31536000, immutable"
         },
         "reading": {
-          "object": "public-images/chapters/plus/c08/chapter-08/reading-10d2bb8b.webp",
-          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Freading-10d2bb8b.webp?alt=media",
-          "sha256": "10d2bb8b4c29870618297f58fabd0ae103e489e606bb37a40eae1158837167c4",
-          "bytes": 163052,
+          "object": "public-images/chapters/plus/c08/chapter-08/reading-9ec0a2f4.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Freading-9ec0a2f4.webp?alt=media",
+          "sha256": "9ec0a2f4eea298c7e004f60071cb7a34c98e78a8ff17070d07a7735041461ed1",
+          "bytes": 142322,
           "width": 1600,
           "height": 900,
           "contentType": "image/webp",
