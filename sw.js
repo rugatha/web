@@ -204,11 +204,11 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(fetch(request, { cache: "no-store" }));
     return;
   }
-  // Fresh chapter JSON exposes new reading links immediately while retaining
-  // the last successful body for a previously visited chapter offline.
+  // Keep localized titles and chapter bodies current, with offline fallback.
   if (request.mode === "navigate" || pathname === "/shared/firebase.config.js"
     || pathname === "/shared/auth.js" || pathname === "/shared/auth-browser.js"
     || pathname === "/campaigns/data/chapter-content.json"
+    || pathname === "/campaigns/data/chapter-titles.json"
     || pathname.startsWith("/campaigns/data/chapters/")
     || pathname === "/campaigns/data/plus-08-multiple-choices.json"
     || pathname === "/campaigns/data/plus-08-chpt02-multiple-choices.json"

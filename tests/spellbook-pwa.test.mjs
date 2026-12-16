@@ -69,15 +69,16 @@ test('feature flags use fresh network configuration instead of one-navigation-ol
   for (const path of paths) assert.equal(await (await w.fetch(path)).text(), 'version-2');
 });
 
-test('chapter bodies use fresh network JSON and retain the last successful version offline', async () => {
-  const w = worker();
-  const path = '/campaigns/data/chapter-content.json';
-  assert.equal(await (await w.fetch(path)).text(), 'version-1');
-  w.version(2);
-  assert.equal(await (await w.fetch(path)).text(), 'version-2');
-  w.offline(true);
-  assert.equal(await (await w.fetch(path)).text(), 'version-2');
-});
+for (const path of ['/campaigns/data/chapter-content.json', '/campaigns/data/chapter-titles.json?v=arc']) {
+  test(`${path} uses fresh network JSON and retains the last successful version offline`, async () => {
+    const w = worker();
+    assert.equal(await (await w.fetch(path)).text(), 'version-1');
+    w.version(2);
+    assert.equal(await (await w.fetch(path)).text(), 'version-2');
+    w.offline(true);
+    assert.equal(await (await w.fetch(path)).text(), 'version-2');
+  });
+}
 
 test('uncached offline JavaScript is not replaced with homepage HTML; cached navigation still works', async () => {
   const w = worker();
