@@ -26,11 +26,41 @@ function readAnswer(q, value) {
   }
   if (q.fields) {
     check(Array.isArray(value) && value.length === q.fields.length &&
-      value.every(v => typeof v === 'string' && v.length <= 40) && value.some(v => v.trim()), '請至少填一項');
+      value.every(v => typeof v === 'string' && v.length <= 40 && !/[\r\n]/.test(v)) && value.some(v => v.trim()), '請至少填一項');
     return q.fields.map((label, i) => label + ' · ' + (value[i].trim() || '—')).join('\n');
   }
   check(typeof value === 'string' && value.trim() && value.length <= (q.long ? 800 : 80), '請確認答案長度');
   return value.trim();
+}
+
+function normalize(value) {
+  return value.normalize('NFKC').toLowerCase().replace(/[\s「」『』《》]/g, '').replace(/[。.!！]+$/, '');
+}
+
+// Count a correct item only once per team, including aliases submitted by teammates.
+// Use the stored answer format so the host can regrade earlier rounds, too.
+function suggestScores(q, players, answers) {
+  const hits = [new Set(), new Set(), new Set(), new Set()];
+  const keys = q.answerKey.map(aliases => new Set(aliases.map(normalize)));
+  // Keep multi-word names intact while also accepting space-separated lists.
+  const split = value => value.split(/[、,，;；/／\r\n]+/).flatMap(entry =>
+    [normalize(entry), ...entry.split(/\s+/).map(normalize)]);
+  for (const { id, value } of answers) {
+    const { team } = players.find(p => p.id === id);
+    if (q.fields) {
+      const lines = value.split('\n');
+      q.fields.forEach((field, i) => {
+        const entry = (lines[i] || '').slice((field + ' · ').length);
+        if (keys[i].has(normalize(entry)) || split(entry).some(v => keys[i].has(v))) hits[team].add(i);
+      });
+    } else {
+      const entries = q.units ? split(value) : [normalize(value)];
+      keys.forEach((key, i) => {
+        if (entries.some(v => key.has(v))) hits[team].add(i);
+      });
+    }
+  }
+  return hits.map(items => items.size * q.points);
 }
 
 function playerAction(game, data, now) {
@@ -111,6 +141,7 @@ export function applyAction(game, data, host, now = Date.now()) {
       '請確認各隊得分');
       // Replace this round so repeated corrections never add the same points twice.
       round.scores = data.scores;
+      round.scored = true;
       game.phase = 'board';
       break;
     }
@@ -126,11 +157,18 @@ export function view(game, host = false) {
   const state = { room, players, phase, number, count: questions.length, revision,
     totals: [0, 1, 2, 3].map(i => Object.values(rounds).reduce((sum, r) => sum + r.scores[i], 0)) };
   if (!current) return state;
-  const { solution, ...question } = questions[number - 1];
+  const { solution, answerKey, ...question } = questions[number - 1];
   const { start, end, scores, answers } = current;
   Object.assign(state, { question, start, end, scores, submitted: answers.map(a => a.id).sort() });
   if (host || phase === 'solution') state.solution = solution;
   if (host || phase === 'responses') state.answers = answers;
-  if (host) state.played = Object.keys(rounds).length;
+  if (host) {
+    state.played = Object.keys(rounds).length;
+    state.scored = !!current.scored || phase === 'board' || phase === 'final' ||
+      number < state.played || scores.some(score => score > 0);
+    if (answerKey && phase !== 'open') {
+      state.suggestedScores = suggestScores(questions[number - 1], players, answers);
+    }
+  }
   return state;
 }

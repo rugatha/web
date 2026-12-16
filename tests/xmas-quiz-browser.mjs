@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from '@playwright/test';
 import { quizServer } from '../scripts/xmas-quiz.mjs';
+import { questions } from '../functions/quiz/questions.js';
 
 const server = quizServer({ address: '127.0.0.1' });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -41,11 +42,12 @@ try {
     await click(host, 'next');
     await one.getByText('第 ' + n + ' / 20 題', { exact: false }).waitFor();
     await check(one, 'question-' + n);
-    if (n <= 8) await one.locator('.options label').nth(2).click();
+    const q = questions[n - 1];
+    if (n <= 8) await one.locator('.options label').nth(q.options.indexOf(q.answerKey[0][0])).click();
     else if (n === 11) {
-      for (const i of [6, 5, 4, 3, 2, 1, 0]) await click(one, 'order-' + i);
+      for (const v of q.answerKey[0][0].split(' → ')) await click(one, 'order-' + q.options.indexOf(v));
     } else if (n < 17) {
-      await one.locator('[name=answer]').first().fill(n === 9 ? '42' : '<b>測試</b>');
+      await one.locator('[name=answer]').first().fill(q.answerKey?.[0][0] ?? '<b>測試</b>');
       if (n === 12) {
         await two.locator('textarea').fill('另一個 NPC');
         await two.locator('#answer button').click();
@@ -68,12 +70,31 @@ try {
     if (n === 1 || n === 17) await check(screen, 'responses-' + n);
     await click(host, 'solution');
     await screen.locator('.solution').waitFor();
-    if (n >= 13 && n <= 16) await host.locator('[data-team="0"]').selectOption({ index: 2 });
-    else await click(host, 'award-0');
+    await host.locator('main:not([inert]) [data-action="solution"].selected').waitFor();
+    if (n <= 11) {
+      assert.equal(await host.locator('[data-action="award-0"].selected').count(), 1);
+      assert.equal(await host.locator('.award .selected').count(), 1);
+    } else if (q.units) {
+      const select = host.locator('[data-team="0"]');
+      assert.equal(await select.inputValue(), n === 19 ? '0' : String(q.points));
+      if (n === 19) {
+        assert.equal(await select.locator('option').count(), 11);
+        await select.selectOption({ index: 3 });
+        assert.equal(await select.inputValue(), '6');
+        await check(host, 'locations');
+      } else await select.selectOption({ index: 2 });
+    } else await click(host, 'award-0');
     if (n === 1 || n === 17) await check(host, 'score-' + n);
     await click(host, 'score');
     await one.waitForSelector('.rank');
     if (n === 1) {
+      await one.locator('.rank.first strong').filter({ hasText: '1 分' }).first().waitFor();
+      await click(host, 'award-0');
+      await click(host, 'score');
+      for (const p of [one, screen]) await p.locator('.rank strong').filter({ hasText: '0 分' }).nth(3).waitFor();
+      await click(host, 'suggest');
+      await click(host, 'score');
+      await screen.getByText('1 分', { exact: true }).first().waitFor();
       await one.reload();
       await one.waitForSelector('.rank');
       await check(one, 'board');
@@ -81,6 +102,7 @@ try {
       await host.waitForFunction(() => !document.querySelector('main').inert);
       assert.equal(await host.locator('.rank strong').first().innerText(), '1 分');
     }
+    if (n === 19) await one.getByText('+6', { exact: true }).waitFor();
   }
   await click(host, 'next');
   await screen.getByText('恭喜綠手套奪得冠軍！').waitFor();

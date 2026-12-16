@@ -82,3 +82,63 @@ test('20 questions and server-ranked buzzes, even when commits arrive out of ord
   assert.deepEqual(game.players, []);
   assert.throws(() => player(1, 'join', { team: 1, name: 'A' }), QuizError);
 });
+
+test('suggestions merge each item once per team and remain private until the host scores', () => {
+  for (const [i, q] of questions.entries()) {
+    const { game, host, player, advance } = session();
+    player(3, 'join', { name: 'C', team: 1 });
+    advance(i + 1);
+    assert.equal(view(game).question.answerKey, undefined);
+    if (!q.answerKey) {
+      host('close');
+      assert.equal(view(game, true).suggestedScores, undefined);
+      continue;
+    }
+    assert.equal(q.answerKey.length, q.units ?? 1);
+    const answers = q.answerKey.map(row => row[0]);
+    const value = q.type === 'order' ? answers[0].split(' → ') : q.fields ? answers : answers.join('、');
+    for (const id of [1, 2, 3]) player(id, 'submit', { value });
+    host('close');
+    const max = q.points * (q.units ?? 1);
+    assert.deepEqual(view(game, true).suggestedScores, [max, max, 0, 0], 'Question ' + (i + 1));
+    assert.equal(view(game).suggestedScores, undefined);
+    assert.deepEqual(view(game).totals, [0, 0, 0, 0]);
+    host('score', { scores: [max, 0, 0, 0] });
+    assert.deepEqual(view(game).totals, [max, 0, 0, 0]);
+    assert.equal(view(game, true).scored, true);
+  }
+});
+
+test('wrong choices earn no points and aliases never double-count', () => {
+  const { game, host, player, advance } = session();
+  const q = questions[0];
+  advance(1);
+  player(1, 'submit', { value: q.options.find(v => !q.answerKey[0].includes(v)) });
+  host('close');
+  assert.deepEqual(view(game, true).suggestedScores, [0, 0, 0, 0]);
+  host('score', { scores: [0, 0, 0, 0] });
+  advance(16);
+  const [a, b, c] = questions[15].answerKey;
+  player(1, 'submit', { value: [a[0], b[0]].join('，') });
+  player(2, 'submit', { value: [a[1].toUpperCase(), c[0]].join('\n') });
+  host('close');
+  assert.deepEqual(view(game, true).suggestedScores, [3, 0, 0, 0]);
+});
+
+test('question 19 retains buzz order and scores 0–10 locations at two points each', () => {
+  const { game, host, player, advance } = session();
+  advance(19);
+  player(2, 'submit');
+  host('close');
+  const { question, answers } = view(game, true);
+  assert.equal(question.type, 'buzz');
+  assert.equal(answers.length, 1);
+  assert.deepEqual([question.points, question.units], [2, 10]);
+  for (const value of [1, 5, 21, 22, -2]) {
+    assert.throws(() => host('score', { scores: [0, value, 0, 0] }), QuizError);
+  }
+  host('score', { scores: [6, 20, 0, 2] });
+  assert.deepEqual(view(game).totals, [6, 20, 0, 2]);
+  host('score', { scores: [4, 20, 0, 2] });
+  assert.deepEqual(view(game).totals, [4, 20, 0, 2]);
+});

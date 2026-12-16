@@ -86,7 +86,7 @@ function lobby() {
 function questionHeader() {
   const q = state.question;
   return `<div class="between meta"><span>第 ${state.number} / ${state.count} 題　·　${typeNames[q.type]}</span>
-    <span>${q.units ? '每' + (q.fields ? '小題' : '個答案') : ''}${q.points} 分</span></div>
+    <span>${q.units ? '每' + (q.fields ? '小題' : q.type === 'buzz' ? '個地點' : '個答案') : ''}${q.points} 分</span></div>
     <div class="track"><div style="width:${100 * state.number / state.count}%"></div></div>
     <h2 class="prompt">${esc(q.prompt)}</h2>
     <div class="between status"><b>${phaseNames[state.phase]} <span data-clock></span></b><span data-count></span></div>`;
@@ -166,13 +166,20 @@ function board() {
 }
 
 function scoring() {
-  const { question: q, phase, number, count, played } = state;
+  const { question: q, phase, number, count, played, suggestedScores, scored } = state;
   const canReview = phase === 'board' || phase === 'final';
   const review = canReview ? `<label>回顧與改分 <select id="review">
     ${Array.from({ length: played }, (_, i) => `<option value="${i + 1}" ${i + 1 === number && phase !== 'final' ? 'selected' : ''}>第 ${i + 1} 題</option>`).join('')}
     ${phase === 'final' ? '<option selected disabled>頒獎</option>' : ''}</select></label>` : '';
   if (phase === 'final') return `<aside class="paper">${review}${button('reset', '另開新場', 'wide')}</aside>`;
   const open = phase === 'open';
+  const locations = q.type === 'buzz' && q.units;
+  const hint = locations ? '依口答選擇各隊答對的地點數，每個 2 分。'
+    : q.units ? '依各隊答對的項目數計分，同一項只算一次。'
+    : '點「給分」選取隊伍，再點一次取消。每隊只計一次。';
+  const changed = draft.some((v, i) => v !== state.scores[i]);
+  const legacyScore = v => v % q.points !== 0;
+  const needsReview = draft.some(legacyScore);
   return `<aside class="paper">
     <div class="between"><h2>主持控制</h2>${review}</div>
     ${open ? button('close', '截止作答', 'primary wide') :
@@ -180,11 +187,16 @@ function scoring() {
       ${button('solution', '公布解答', phase === 'solution' ? 'selected' : '')}</div>`}
     <div class="solution"><b>主持人解答</b><p class="lines">${esc(state.solution)}</p></div>
     <h3>本題給分</h3>
+    ${open ? '' : `<p class="score-hint">${suggestedScores ? (scored ? '已保留原分數。' : '系統已預填建議分數。') : '主持人判定。'}${hint}</p>
+    ${suggestedScores ? button('suggest', '套用建議分數', 'plain', draft.every((v, i) => v === suggestedScores[i])) : ''}`}
     ${teamNames.map((name, i) => `<div class="award">${mitten(i)}<b>${name}</b>
       ${q.units ? `<select aria-label="${name}答對數" data-team="${i}" ${open ? 'disabled' : ''}>
-      ${Array.from({ length: q.units + 1 }, (_, n) => `<option value="${n * q.points}" ${draft[i] === n * q.points ? 'selected' : ''}>${n} 項　+${n * q.points} 分</option>`).join('')}</select>` :
-      button('award-' + i, (draft[i] ? '✓ ' : '') + '+' + q.points + ' 分', draft[i] ? 'selected' : '', open)}</div>`).join('')}
-    ${open ? '<small>截止後可按隊給分</small>' : button('score', '確認給分並公布排行榜', 'wide ' + (canReview ? '' : 'primary'))}
+      ${legacyScore(draft[i]) ? `<option selected disabled>原得 ${draft[i]} 分</option>` : ''}
+      ${Array.from({ length: q.units + 1 }, (_, n) => `<option value="${n * q.points}" ${draft[i] === n * q.points ? 'selected' : ''}>${n} ${locations ? '處' : '項'}　+${n * q.points} 分</option>`).join('')}</select>` :
+      button('award-' + i, draft[i] ? '✓ +' + q.points + ' 分' : '給分 +' + q.points, draft[i] ? 'selected' : '', open)}</div>`).join('')}
+    ${open ? '<small>截止後可按隊給分</small>' : `<small aria-live="polite">${needsReview ? '舊分數無法換算，請重新選擇答對數。' :
+      scored && !changed ? '本題已計入總分' : '待確認 · ' + draft.filter(Boolean).length + ' 隊得分'}</small>
+      ${button('score', '確認給分並公布排行榜', 'wide ' + (canReview && !changed ? '' : 'primary'), needsReview)}`}
     ${canReview ? button('next', number === count ? '公布冠軍　✦' : (number < played ? '回到第 ' : '開始第 ') + (number + 1) + ' 題　→', 'primary wide') : ''}
   </aside>`;
 }
@@ -198,7 +210,8 @@ function render(force = false) {
   if (!state) return;
   me = state.players.find(p => p.id === identity.id);
   const joining = playing && (!me || (editing && state.phase === 'lobby'));
-  const key = [state.room, state.number, state.phase, joining, state.submitted?.includes(identity.id)].join('/');
+  const key = [state.room, state.number, state.phase, joining, state.submitted?.includes(identity.id),
+    state.phase === 'board' ? state.revision : ''].join('/');
   nav.innerHTML = host ? button('invite', '加入碼', 'ghost') +
     `<a class="ghost" href="${esc(joinUrl)}&screen" target="_blank" rel="noopener">投影畫面 ↗</a>` + button('reset', '新場次', 'ghost') :
     screen ? button('invite', '加入碼', 'ghost') : me ? visibleName(me) + ' · ' + teamNames[me.team] : '';
@@ -240,7 +253,11 @@ function receive(next, now) {
     qr = makeQR(joinUrl);
   }
   if (host && (next.room !== state?.room || next.number !== state.number ||
-    (next.phase === 'board' && next.revision !== state.revision))) draft = next.scores?.slice() || [];
+    (state.phase === 'open' && next.phase !== 'open') ||
+    (next.phase === 'board' && next.revision !== state.revision))) {
+    const initial = !next.scored && next.suggestedScores ? next.suggestedScores : next.scores;
+    draft = initial?.slice() || [];
+  }
   state = next;
   render();
 }
@@ -298,7 +315,11 @@ main.addEventListener('submit', event => {
 
 main.addEventListener('change', event => {
   const el = event.target;
-  if (el.dataset.team != null) draft[+el.dataset.team] = +el.value;
+  if (el.dataset.team != null) {
+    draft[+el.dataset.team] = +el.value;
+    render(true);
+    document.querySelector(`[data-team="${el.dataset.team}"]`)?.focus({ preventScroll: true });
+  }
   if (el.id === 'review') command('review', { number: +el.value });
 });
 
@@ -320,6 +341,9 @@ document.addEventListener('click', event => {
     }
     case 'award':
       draft[index] = draft[index] ? 0 : state.question.points;
+      return render(true);
+    case 'suggest':
+      draft = state.suggestedScores.slice();
       return render(true);
     case 'score': return command('score', { scores: draft });
     case 'reset':

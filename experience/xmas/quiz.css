@@ -116,6 +116,9 @@ form small, aside > small { display: block; margin-top: .9em }
 aside select { font-size: .9em; padding: .3em .55em }
 aside .between label { font-size: .82em }
 .award { margin: .5em 0 }
+.score-hint { font-size: .9em; color: #645e4e }
+.award button { min-width: 6em }
+aside [data-action="suggest"] { text-decoration: underline; text-underline-offset: 4px; font-size: .9em }
 .award .mitten { width: 2.4em }
 .award :last-child { margin-left: auto; padding: .4em 1em }
 .solution { margin-top: 1em; background: #e7eddf; border-radius: 12px; padding: 1em; overflow-wrap: anywhere }
