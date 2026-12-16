@@ -213,3 +213,6 @@ aside [data-action="suggest"] { text-decoration: underline; text-underline-offse
 .result.hit { background: var(--ink); color: var(--cream) }
 .result.miss { background: var(--red); color: white }
 .console .question { min-width: 0 }
+.buzz-status { margin: 1em 0; padding: 1em; background: #f9dda1; border-radius: 12px; overflow-wrap: anywhere }
+.buzz-status h3 { margin: 0; font-size: 1.3em }
+.reopen:enabled { background: var(--ink); color: var(--cream) }

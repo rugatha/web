@@ -21,7 +21,8 @@ async function commit(db, data, host, now) {
     if (data?.action === 'start' && host) game ??= newGame();
     else {
       if (!game) throw new QuizError('尚未開場');
-      result = applyAction(game, data, host, data?.action === 'next' ? Date.now() : now);
+      const starting = data?.action === 'next' || data?.action === 'reopen';
+      result = applyAction(game, data, host, starting ? Date.now() : now);
     }
     if (previous && previous !== game.room) tx.delete(db.doc('xmasScreens/' + previous));
     tx.set(gameRef, game);

@@ -121,7 +121,6 @@ function options(q, active) {
 }
 
 function answerForm(q) {
-  if (q.type === 'buzz') return `<p>按下按鈕後，等待主持人點名，再說出答案。</p>${button('buzz', '搶答！', 'buzz')}`;
   let fields;
   if (q.type === 'choice') fields = options(q, true);
   else if (q.type === 'order') fields = '<p>依序點選，點已選項目可取消。</p><div id="order"></div>';
@@ -141,6 +140,18 @@ function drawOrder() {
   document.querySelector('#answer .primary').disabled = order.length !== state.question.options.length;
 }
 
+function buzzPanel() {
+  const winner = state.players.find(p => p.id === state.buzzer);
+  if (winner) {
+    const mine = winner.id === me?.id;
+    const title = mine ? '你搶到了！' : teamNames[winner.team] + ' · ' + esc(winner.name) + ' 搶到了！';
+    return `<div class="buzz-status" role="status"><h3>${title}</h3>
+      <p>${mine ? '請說出你的答案。' : '等待主持人判定，重新開放後可再搶答。'}</p></div>`;
+  }
+  const label = state.buzzRound > 1 ? '已重新開放搶答' : '開放搶答';
+  return `<h3 role="status">${label}</h3>${playing ? button('buzz', '搶答！', 'buzz') : '<p>請在手機上搶答。</p>'}`;
+}
+
 function responses() {
   const { answers, players, question: q } = state;
   const buzz = q.type === 'buzz';
@@ -150,11 +161,12 @@ function responses() {
   }).join('') : '';
   const list = answers.map((a, i) => {
     const player = players.find(p => p.id === a.id);
-    return `<div class="response">${buzz ? '<b>' + (i === 0 ? '最快' : '#' + (i + 1)) + '</b>' : ''}
+    return `<div class="response">${buzz ? '<b>第 ' + (i + 1) + ' 輪</b>' : ''}
       <div>${visibleName(player)} <small>${teamNames[player.team]}</small></div>
       <span class="lines">${buzz ? (a.ms / 1000).toFixed(3) + ' 秒' : esc(a.value)}</span></div>`;
-  }).join('');
-  return `<section class="responses"><h3>${buzz ? '搶答順序' : '作答狀況'}</h3>${bars}${list || '<p>尚無人作答</p>'}</section>`;
+  });
+  if (buzz) list.reverse();
+  return `<section class="responses"><h3>${buzz ? '各輪搶答紀錄' : '作答狀況'}</h3>${bars}${list.join('') || '<p>尚無人作答</p>'}</section>`;
 }
 
 function personalResult() {
@@ -187,14 +199,16 @@ function question() {
   if (phase === 'responses') content = responses();
   else if (phase === 'solution') content = `${personalResult()}
     <div class="solution"><b>公布解答</b><p class="lines">${esc(solution)}</p></div>`;
+  else if (phase === 'open' && q.type === 'buzz') {
+    content = buzzPanel();
+    if (host && state.answers?.length) content += responses();
+  }
   else if (playing && phase === 'open' && !done) content = answerForm(q);
-  else if (playing && done) content = `<div class="solution">✓ ${q.type === 'buzz' ? '已搶答，請等候點名' : '已送出答案'}
+  else if (playing && done) content = `<div class="solution">✓ 已送出答案
     <p class="lines">${identity.number === state.number ? esc(identity.value || '') : ''}</p></div>`;
   else if (playing) content = '<p>作答已截止，請等候主持人。</p>';
   else if (q.options) content = options(q, false);
   else if (q.fields) content = '<h3>' + q.fields.join('　·　') + '</h3>';
-  else if (q.type === 'buzz' && host) content = responses();
-  else if (q.type === 'buzz' && screen) content = '<h3>請在手機上搶答</h3>';
   return `<section class="paper question">${questionHeader()}${content}</section>`;
 }
 
@@ -231,6 +245,7 @@ function scoring() {
       <small>截止時會同步公布解答並計分。</small></aside>`;
   }
   const locations = q.type === 'buzz' && q.units;
+  const buzzing = open && q.type === 'buzz';
   const hint = locations ? '依口答選擇各隊答對的地點數，每個 2 分。'
     : q.units ? '依各隊答對的項目數計分，同一項只算一次。'
     : '點「給分」選取隊伍，再點一次取消。每隊只計一次。';
@@ -239,11 +254,12 @@ function scoring() {
   const needsReview = draft.some(legacyScore);
   return `<aside class="paper">
     <div class="between"><h2>主持控制</h2>${review}</div>
+    ${buzzing ? button('reopen', '重新開放搶答', 'wide reopen', !state.buzzer) : ''}
     ${open ? '' :
     `<div class="controls">${button('responses', '展示作答', phase === 'responses' ? 'selected' : '')}
       ${button('solution', '顯示解答', phase === 'solution' ? 'selected' : '')}</div>`}
     <h3>${open ? '先選得分隊伍' : scored ? '本題得分' : '本題給分'}</h3>
-    ${open ? `<p class="score-hint">${hint}截止時會公布解答並計入所選分數，也可稍後評分。</p>` : `<p class="score-hint">${hint}</p>
+    ${open ? `<p class="score-hint">${buzzing ? (locations ? '重開會保留已選地點數。' : '答錯就重開，答對請選隊後再截止。') : ''}${hint}截止時會公布解答並計分。</p>` : `<p class="score-hint">${hint}</p>
     ${suggestedScores ? button('suggest', '套用建議分數', 'plain', draft.every((v, i) => v === suggestedScores[i])) : ''}`}
     ${teamNames.map((name, i) => `<div class="award">${mitten(i)}<b>${name}</b>
       ${q.units ? `<select aria-label="${name}答對數" data-team="${i}">
@@ -267,7 +283,7 @@ function render(force = false) {
   me = state.players.find(p => p.id === identity.id);
   const joining = playing && (!me || (editing && state.phase === 'lobby'));
   const key = [state.room, state.number, state.phase, joining, state.submitted?.includes(identity.id),
-    state.phase === 'board' ? state.revision : ''].join('/');
+    state.phase === 'board' ? state.revision : '', state.buzzRound, state.buzzer].join('/');
   nav.innerHTML = host ? button('invite', '加入碼', 'ghost') +
     `<a class="ghost" href="${esc(joinUrl)}&screen" target="_blank" rel="noopener">投影畫面 ↗</a>` + button('reset', '新場次', 'ghost') :
     screen ? button('invite', '加入碼', 'ghost') : me ? visibleName(me) + ' · ' + teamNames[me.team] : '';
@@ -287,7 +303,8 @@ function render(force = false) {
   }
   updateGloves();
   const count = document.querySelector('[data-count]');
-  if (count) count.textContent = (state.submitted?.length || 0) + ' / ' + state.players.length + ' 隊已' + (state.question.type === 'buzz' ? '搶答' : '作答');
+  if (count) count.textContent = state.buzzRound ? '第 ' + state.buzzRound + ' 輪搶答' :
+    (state.submitted?.length || 0) + ' / ' + state.players.length + ' 隊已' + (state.question.type === 'buzz' ? '搶答' : '作答');
   tick();
 }
 
@@ -307,11 +324,11 @@ function receive(next, now) {
     joinUrl = url.href;
     qr = makeQR(joinUrl);
   }
-  if (host && (next.room !== state?.room || next.number !== state.number ||
+  if (host && (next.room !== state?.room || next.number !== state.number || next.buzzRound !== state.buzzRound ||
     (state.phase === 'open' && next.phase !== 'open') ||
     (next.phase === 'board' && next.revision !== state.revision))) {
     const initial = !next.scored && next.suggestedScores ? next.suggestedScores : next.scores;
-    draft = initial?.slice() || [];
+    draft = (next.pendingScores ?? initial)?.slice() || [];
   }
   state = next;
   render();
@@ -340,7 +357,8 @@ async function command(action, extra = {}) {
   main.inert = true;
   try {
     const { number, room, revision } = state;
-    if (action === 'close' && state.manual && draft.some(Boolean)) extra.scores = draft;
+    if (action === 'close' && state.manual && (draft.some(Boolean) || state.pendingScores)) extra.scores = draft;
+    if (action === 'reopen' && state.question.units) extra.scores = draft;
     const result = await post({ action, room, revision, number, ...extra, ...(playing ? { token: identity.token } : {}) });
     if (playing) {
       identity.id = result.id;

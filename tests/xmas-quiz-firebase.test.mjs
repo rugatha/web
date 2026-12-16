@@ -59,7 +59,29 @@ test('only admins read control, players get a limited room view and cannot chang
     assert.equal((await getDoc(screen)).data().solution, questions[0].solution);
     await quizCommand(db, { room, action: 'score', revision: 2, scores: suggestedScores }, true);
     assert.deepEqual((await getDoc(screen)).data().totals, [1, 0, 1, 0]);
-    await quizCommand(db, { room, action: 'reset', revision: 3 }, true);
+    let revision = 3;
+    const command = action => quizCommand(db, { room, action, revision: revision++ }, true);
+    for (let n = 2; n <= 16; n++) {
+      await command('next');
+      await command('close');
+      if (n === 16) assert.equal((await getDoc(screen)).data().solution.split('\n').length, 28);
+      await quizCommand(db, { room, action: 'score', revision: revision++, scores: [0, 0, 0, 0] }, true);
+    }
+    await command('next');
+    const race = async () => {
+      const taps = await Promise.allSettled(players.map(p =>
+        quizCommand(db, { ...p, action: 'submit', revision, number: 17 }, false)));
+      assert.equal(taps.filter(t => t.status === 'fulfilled').length, 1);
+      const state = (await getDoc(screen)).data();
+      assert.equal(state.buzzer, taps.find(t => t.status === 'fulfilled').value.id);
+      assert.equal(state.solution, undefined);
+    };
+    await race();
+    await command('reopen');
+    assert.equal((await getDoc(screen)).data().buzzer, null);
+    await race();
+    assert.equal((await getDoc(control)).data().answers.length, 2);
+    await command('reset');
     assert.equal((await db.doc('xmasScreens/' + room).get()).exists, false);
   } finally {
     await env.cleanup();

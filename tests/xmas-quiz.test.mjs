@@ -9,7 +9,7 @@ function session() {
   const host = (action, data = {}, time = 1000) =>
     applyAction(game, { room, action, revision: game.revision, ...data }, true, time);
   const player = (i, action, data = {}, time = 1100) => applyAction(game, {
-    room, action, token: String(i).repeat(32), number: game.number, ...data
+    room, action, token: String(i).repeat(32), number: game.number, revision: game.revision, ...data
   }, false, time);
   const { id } = player(1, 'join', { name: 'A', team: 0 });
   player(2, 'join', { name: 'B', team: 1 });
@@ -70,14 +70,32 @@ test('server rejects late submissions, invalid bonus points and repeated scoring
   assert.deepEqual(view(game).totals, [0, 12, 0, 0]);
 });
 
-test('20 questions and server-ranked buzzes, even when commits arrive out of order', () => {
+test('only the first tap wins, and only the host can start another race on the same question', () => {
   assert.equal(questions.length, 20);
   const { game, host, player, id, advance, room } = session();
   advance(17);
-  player(2, 'submit', { ms: 1 }, 1600);
-  player(1, 'submit', { ms: 0 }, 1350);
-  assert.deepEqual(view(game, true).answers[0], { id, ms: 350, value: '' });
-  assert.throws(() => player(1, 'submit'), QuizError);
+  const revision = game.revision;
+  assert.throws(() => host('reopen'), QuizError);
+  player(2, 'submit', { ms: 1 }, 1300);
+  assert.throws(() => player(1, 'submit', { ms: 0 }, 1350), /已有隊伍/);
+  assert.throws(() => player(1, 'reopen'), /主持人/);
+  host('reopen', {}, 1500);
+  assert.equal(view(game).buzzer, null);
+  assert.equal(view(game).buzzRound, 2);
+  assert.equal(view(game).phase, 'open');
+  assert.equal(view(game).number, 17);
+  assert.equal(view(game, true).solution, undefined);
+  assert.throws(() => player(1, 'submit', { revision }, 1600), /重新開放/);
+  player(2, 'submit', {}, 1700);
+  host('reopen', {}, 1900);
+  player(1, 'submit', {}, 2150);
+  assert.equal(view(game).buzzer, id);
+  assert.deepEqual(view(game, true).answers.map(a => a.ms), [300, 200, 250]);
+  assert.deepEqual(view(game).totals, [0, 0, 0, 0]);
+  host('close', { scores: [3, 0, 0, 0] });
+  assert.equal(view(game).solution, questions[16].solution);
+  assert.deepEqual(view(game).totals, [3, 0, 0, 0]);
+  assert.throws(() => host('reopen'), QuizError);
   host('reset');
   assert.notEqual(game.room, room);
   assert.deepEqual(game.players, []);
@@ -124,10 +142,14 @@ test('wrong choices earn no points and aliases never double-count', () => {
   assert.deepEqual(view(game, true).suggestedScores, [0, 0, 0, 0]);
   host('score', { scores: [0, 0, 0, 0] });
   advance(16);
+  assert.throws(() => host('reopen'), QuizError);
   const [a, b, c] = questions[15].answerKey;
   player(1, 'submit', { value: [a[0], a[1].toUpperCase(), b[0]].join('，') });
   player(2, 'submit', { value: [a[1].toUpperCase(), c[0]].join('\n') });
   host('close');
+  const lines = view(game).solution.split('\n');
+  assert.equal(lines.length, 28);
+  assert.deepEqual(lines.map(line => line.split('／')), questions[15].answerKey);
   assert.deepEqual(view(game, true).suggestedScores, [2, 2, 0, 0]);
 });
 
@@ -135,15 +157,20 @@ test('question 19 retains buzz order and scores 0–10 locations at two points e
   const { game, host, player, advance } = session();
   advance(19);
   player(2, 'submit');
+  host('reopen', { scores: [0, 6, 0, 0] }, 1200);
+  assert.deepEqual(view(game, true).pendingScores, [0, 6, 0, 0]);
+  assert.equal(view(game).pendingScores, undefined);
+  assert.deepEqual(view(game).totals, [0, 0, 0, 0]);
+  player(1, 'submit', {}, 1400);
   assert.throws(() => host('close', { scores: [0, 5, 0, 0] }), QuizError);
   assert.equal(view(game).phase, 'open');
-  host('close', { scores: [0, 6, 0, 0] });
+  host('close');
   assert.deepEqual(view(game).totals, [0, 6, 0, 0]);
   assert.equal(view(game).phase, 'solution');
   host('responses');
   const { question, answers } = view(game, true);
   assert.equal(question.type, 'buzz');
-  assert.equal(answers.length, 1);
+  assert.equal(answers.length, 2);
   assert.deepEqual([question.points, question.units], [2, 10]);
   for (const value of [1, 5, 21, 22, -2]) {
     assert.throws(() => host('score', { scores: [0, value, 0, 0] }), QuizError);

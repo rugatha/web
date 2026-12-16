@@ -62,12 +62,39 @@ try {
       }
     }
     if (n >= 17) {
-      await click(two, 'buzz');
-      await host.getByText('最快').waitFor();
+      for (let race = 1; race <= (n === 17 ? 2 : 1); race++) {
+        await click(two, 'buzz');
+        await two.getByText('你搶到了！').waitFor();
+        for (const p of [one, host, screen]) await p.locator('.buzz-status').waitFor();
+        assert.equal(await one.locator('.buzz').count(), 0);
+        if (n === 19) await host.locator('[data-team="2"]').selectOption({ index: 1 });
+        if (n === 17) {
+          await click(host, 'award-2');
+          await check(host, 'buzz-locked');
+        }
+        await click(host, 'reopen');
+        for (const p of [host, screen]) await p.getByText('已重新開放搶答').waitFor();
+        for (const p of [one, two]) await p.locator('.buzz').waitFor();
+        assert.equal(await host.locator('.solution, .award .selected').count(), 0);
+      }
+      if (n === 17) {
+        await one.getByText('第 3 輪搶答').waitFor();
+        await check(one, 'buzz-reopened');
+      }
+      if (n === 19) {
+        await host.reload();
+        await host.locator('[data-team="2"]').waitFor();
+        assert.equal(await host.locator('[data-team="2"]').inputValue(), '2');
+      }
       await click(one, 'buzz');
-      assert.match(await host.locator('.response').first().textContent(), /Player B/);
-    } else await one.locator('#answer .primary').click();
-    await one.locator('.solution').waitFor();
+      await one.getByText('你搶到了！').waitFor();
+      await host.locator('.buzz-status').waitFor();
+      assert.match(await host.locator('.response').first().textContent(), /Player A/);
+      assert.equal(await host.locator('.response').count(), n === 17 ? 3 : 2);
+    } else {
+      await one.locator('#answer .primary').click();
+      await one.locator('.solution').waitFor();
+    }
     if (n === 1) {
       await two.locator('.options label').nth(q.options.findIndex(v => v !== q.answerKey[0][0])).click();
       await two.locator('#answer .primary').click();
@@ -93,6 +120,19 @@ try {
     }
     if (n === 2) await two.getByText('未作答', { exact: true }).waitFor();
     if (n === 12) await one.getByText('等待主持人評分').waitFor();
+    if (n === 16) {
+      for (const p of [host, screen, one, two]) {
+        const names = await p.locator('.solution p.lines').innerText();
+        assert.equal(names.split('\n').length, 28);
+        assert.ok(!names.includes('、'));
+      }
+      await check(one, 'names');
+      await check(host, 'names-host');
+    }
+    if (n === 17) {
+      await one.locator('.result.hit').waitFor();
+      await two.locator('.result.miss').waitFor();
+    }
     if (n === 19) assert.match(await one.locator('.result').textContent(), /3 \/ 10 處.*\+6 分/s);
     await click(host, 'responses');
     await screen.locator('.response').first().waitFor();

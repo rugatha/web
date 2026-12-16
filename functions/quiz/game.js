@@ -89,8 +89,15 @@ function playerAction(game, data, now) {
     const round = game.rounds[game.number];
     check(game.phase === 'open' && data.number === game.number && now >= round.start &&
       (!round.end || now < round.end), '這題已截止');
-    check(!round.answers.some(a => a.id === id), '你已經送出過了');
-    const value = readAnswer(questions[game.number - 1], data.value);
+    const q = questions[game.number - 1];
+    if (q.type === 'buzz') {
+      // A late tap from the previous race must never win the new one.
+      check(data.revision === game.revision, '搶答已重新開放，請再按一次');
+      check(!round.answers.length, '已有隊伍搶到，請等待主持人判定');
+    } else {
+      check(!round.answers.some(a => a.id === id), '你已經送出過了');
+    }
+    const value = readAnswer(q, data.value);
     round.answers.push({ id, value, ms: now - round.start });
     // Backend arrival time, with commit order as a stable tie breaker.
     round.answers.sort((a, b) => a.ms - b.ms);
@@ -98,11 +105,15 @@ function playerAction(game, data, now) {
   return { id };
 }
 
-function recordScores(round, question, scores) {
+function validateScores(question, scores) {
   const { points, units = 1 } = question;
   check(Array.isArray(scores) && scores.length === 4 &&
     scores.every(v => Number.isInteger(v) && v >= 0 && v <= points * units && v % points === 0),
   '請確認各隊得分');
+}
+
+function recordScores(round, question, scores) {
+  validateScores(question, scores);
   // Corrections replace this round rather than adding it again.
   round.scores = scores;
   round.scored = true;
@@ -141,14 +152,30 @@ export function applyAction(game, data, host, now = Date.now()) {
       game.number = data.number;
       game.phase = 'board';
       break;
+    case 'reopen': {
+      const q = questions[number - 1];
+      check(phase === 'open' && q.type === 'buzz' && round.answers.length, '目前沒有可重新開放的搶答');
+      // Multi-item oral questions may already have earned credit in earlier races.
+      if (q.units && data.scores !== undefined) {
+        validateScores(q, data.scores);
+        if (data.scores.some(Boolean)) round.pendingScores = data.scores;
+        else delete round.pendingScores;
+      }
+      round.buzzHistory ??= [];
+      round.buzzHistory.push(round.answers[0]);
+      round.answers = [];
+      round.start = now;
+      break;
+    }
     case 'close': {
       check(phase === 'open', '本題已截止');
       const q = questions[number - 1];
       if (q.answerKey) {
         recordScores(round, q, suggestScores(q, game.players, round.answers));
-      } else if (data.scores !== undefined || !round.answers.length) {
-        recordScores(round, q, data.scores ?? round.scores);
+      } else if (data.scores !== undefined || round.pendingScores || !round.answers.length) {
+        recordScores(round, q, data.scores ?? round.pendingScores ?? round.scores);
       }
+      delete round.pendingScores;
       game.phase = 'solution';
       break;
     }
@@ -177,11 +204,18 @@ export function view(game, host = false) {
     totals: [0, 1, 2, 3].map(i => Object.values(rounds).reduce((sum, r) => sum + r.scores[i], 0)) };
   if (!current) return state;
   const { solution, answerKey, ...question } = questions[number - 1];
-  const { start, end, scores, answers } = current;
-  Object.assign(state, { question, start, end, scores, submitted: answers.map(a => a.id).sort() });
+  const { start, end, scores, answers, buzzHistory = [] } = current;
+  const attempts = [...buzzHistory, ...answers];
+  const submitted = [...new Set(attempts.map(a => a.id))].sort();
+  Object.assign(state, { question, start, end, scores, submitted });
+  if (question.type === 'buzz' && phase === 'open') {
+    state.buzzRound = buzzHistory.length + 1;
+    state.buzzer = answers[0]?.id ?? null;
+    if (host && current.pendingScores) state.pendingScores = current.pendingScores;
+  }
   if (phase === 'solution') state.solution = solution;
   if (phase === 'responses' || (host && question.type === 'buzz' && phase === 'open')) {
-    state.answers = answers.filter(a => players.some(p => p.id === a.id));
+    state.answers = attempts.filter(a => players.some(p => p.id === a.id));
   }
   state.scored = !!current.scored || phase === 'board' || phase === 'final' ||
     number < Object.keys(rounds).length || scores.some(score => score > 0);
