@@ -127,7 +127,7 @@ function answerForm(q) {
   else if (q.fields) fields = q.fields.map(f => `<label>${f}<input name="answer" maxlength="40"></label>`).join('');
   else fields = q.long ? '<textarea name="answer" rows="7" maxlength="800" placeholder="輸入答案，可分行填寫" required></textarea>' :
     `<input aria-label="答案" name="answer" maxlength="80" placeholder="你的答案" ${q.numeric ? 'inputmode="numeric"' : ''} required>`;
-  return `<form id="answer">${fields}<button class="primary wide">送出答案</button><small>每人限送出一次</small></form>`;
+  return `<form id="answer">${fields}<button class="primary wide">送出答案</button><small>每隊限送出一次，截止後全場都會看到各隊答案。</small></form>`;
 }
 
 function drawOrder() {
@@ -155,18 +155,21 @@ function buzzPanel() {
 function responses() {
   const { answers, players, question: q } = state;
   const buzz = q.type === 'buzz';
-  const bars = q.type === 'choice' ? q.options.map((v, i) => {
+  const bars = q.type === 'choice' && state.phase === 'responses' ? q.options.map((v, i) => {
     const n = answers.filter(a => a.value === v).length;
-    return `<div class="bar"><span style="width:${100 * n / (answers.length || 1)}%"></span>${'ABCD'[i]} · ${esc(v)}<b>${n} 人</b></div>`;
+    return `<div class="bar"><span style="width:${100 * n / (answers.length || 1)}%"></span>${'ABCD'[i]} · ${esc(v)}<b>${n} 隊</b></div>`;
   }).join('') : '';
-  const list = answers.map((a, i) => {
-    const player = players.find(p => p.id === a.id);
-    return `<div class="response">${buzz ? '<b>第 ' + (i + 1) + ' 輪</b>' : ''}
+  const rows = buzz
+    ? answers.map((a, i) => ({ player: players.find(p => p.id === a.id), round: i + 1, value: (a.ms / 1000).toFixed(3) + ' 秒' })).reverse()
+    : [...players].sort((a, b) => a.team - b.team).map(player => ({
+      player, value: answers.find(a => a.id === player.id)?.value
+    }));
+  const list = rows.map(({ player, round, value }) => {
+    return `<div class="response">${buzz ? '<b>第 ' + round + ' 輪</b>' : ''}
       <div>${visibleName(player)} <small>${teamNames[player.team]}</small></div>
-      <span class="lines">${buzz ? (a.ms / 1000).toFixed(3) + ' 秒' : esc(a.value)}</span></div>`;
+      <span class="lines">${value == null ? '<small>未作答</small>' : esc(value)}</span></div>`;
   });
-  if (buzz) list.reverse();
-  return `<section class="responses"><h3>${buzz ? '各輪搶答紀錄' : '作答狀況'}</h3>${bars}${list.join('') || '<p>尚無人作答</p>'}</section>`;
+  return `<section class="responses"><h3>${buzz ? '各輪搶答紀錄' : '各隊答案'}</h3>${bars}${list.join('') || '<p>尚無人作答</p>'}</section>`;
 }
 
 function personalResult() {
@@ -198,7 +201,10 @@ function question() {
   let content = '';
   if (phase === 'responses') content = responses();
   else if (phase === 'solution') content = `${personalResult()}
-    <div class="solution"><b>公布解答</b><p class="lines">${esc(solution)}</p></div>`;
+    <div class="reveal${q.long && q.units ? ' long-list' : ''}">
+      <div class="solution"><b>公布解答</b><p class="lines">${esc(solution)}</p></div>
+      ${state.answers ? responses() : ''}
+    </div>`;
   else if (phase === 'open' && q.type === 'buzz') {
     content = buzzPanel();
     if (host && state.answers?.length) content += responses();
@@ -242,7 +248,7 @@ function scoring() {
         return `<div class="award">${mitten(i)}<b>${name}</b><span class="${done ? 'ready' : ''}">${!player ? '未加入' : done ? '✓ 已送出' : '作答中'}</span></div>`;
       }).join('')}
       ${button('close', '截止作答', 'primary wide')}
-      <small>截止時會同步公布解答並計分。</small></aside>`;
+      <small>截止時會公布解答與各隊答案，並自動計分。</small></aside>`;
   }
   const locations = q.type === 'buzz' && q.units;
   const buzzing = open && q.type === 'buzz';
@@ -256,8 +262,8 @@ function scoring() {
     <div class="between"><h2>主持控制</h2>${review}</div>
     ${buzzing ? button('reopen', '重新開放搶答', 'wide reopen', !state.buzzer) : ''}
     ${open ? '' :
-    `<div class="controls">${button('responses', '展示作答', phase === 'responses' ? 'selected' : '')}
-      ${button('solution', '顯示解答', phase === 'solution' ? 'selected' : '')}</div>`}
+    `<div class="controls">${button('responses', '只看作答', phase === 'responses' ? 'selected' : '')}
+      ${button('solution', '解答與作答', phase === 'solution' ? 'selected' : '')}</div>`}
     <h3>${open ? '先選得分隊伍' : scored ? '本題得分' : '本題給分'}</h3>
     ${open ? `<p class="score-hint">${buzzing ? (locations ? '重開會保留已選地點數。' : '答錯就重開，答對請選隊後再截止。') : ''}${hint}截止時會公布解答並計分。</p>` : `<p class="score-hint">${hint}</p>
     ${suggestedScores ? button('suggest', '套用建議分數', 'plain', draft.every((v, i) => v === suggestedScores[i])) : ''}`}

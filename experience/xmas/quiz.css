@@ -124,6 +124,17 @@ aside [data-action="suggest"] { text-decoration: underline; text-underline-offse
 .solution { margin-top: 1em; background: #e7eddf; border-radius: 12px; padding: 1em; overflow-wrap: anywhere }
 .lines { white-space: pre-line; overflow-wrap: anywhere }
 .responses h3 { margin-top: .4em }
+.reveal .responses { margin-top: 1em }
+.reveal .responses h3 { margin: 0 0 .25em }
+.reveal .response { padding: .5em 0 }
+.reveal .response .lines { text-align: left }
+@media (min-width: 861px) {
+  .reveal.long-list { display: grid; grid-template-columns: 2fr 3fr; align-items: start; gap: 1.2em }
+  .reveal.long-list .responses { display: block }
+  .reveal.long-list .response { flex-wrap: wrap }
+  .reveal.long-list .response > div { max-width: 100% }
+  .reveal.long-list .response .lines { width: 100% }
+}
 .response { border-bottom: 1px solid var(--line); padding: .7em 0; align-items: baseline }
 .response > div { min-width: 23%; max-width: 42% }
 .response > b { color: var(--red); flex-shrink: 0 }

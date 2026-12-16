@@ -56,8 +56,16 @@ test('only admins read control, players get a limited room view and cannot chang
     assert.deepEqual(suggestedScores, [1, 0, 1, 0]);
     assert.equal((await getDoc(screen)).data().suggestedScores, undefined);
     assert.deepEqual((await getDoc(screen)).data().totals, [1, 0, 1, 0]);
-    assert.equal((await getDoc(screen)).data().solution, questions[0].solution);
+    for (const ref of [control, screen]) {
+      const revealed = (await getDoc(ref)).data();
+      assert.equal(revealed.solution, questions[0].solution);
+      assert.equal(revealed.answers.length, 4);
+      for (const { id, team } of revealed.players) {
+        assert.equal(revealed.answers.find(a => a.id === id).value, team % 2 === 0 ? correct : wrong);
+      }
+    }
     await quizCommand(db, { room, action: 'score', revision: 2, scores: suggestedScores }, true);
+    assert.equal((await getDoc(screen)).data().answers, undefined);
     assert.deepEqual((await getDoc(screen)).data().totals, [1, 0, 1, 0]);
     let revision = 3;
     const command = action => quizCommand(db, { room, action, revision: revision++ }, true);

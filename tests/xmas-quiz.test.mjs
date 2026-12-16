@@ -41,13 +41,22 @@ test('only the host can advance or publish, guests have no hidden answers or cre
   assert.equal(view(game, true).solution, undefined);
   assert.equal(view(game, true).answers, undefined);
   host('close');
+  for (const isHost of [false, true]) {
+    const shown = view(game, isHost);
+    assert.equal(shown.solution, questions[0].solution);
+    assert.deepEqual(shown.answers.map(a => a.value), [questions[0].options[0]]);
+    assert.equal(shown.question.answerKey, undefined);
+  }
   assert.throws(() => player(2, 'submit', { value: questions[0].options[1] }), QuizError);
   host('responses');
   assert.equal(view(game).answers.length, 1);
   assert.equal(view(game).solution, undefined);
   host('solution');
   assert.equal(view(game).solution, questions[0].solution);
+  assert.equal(view(game).answers.length, 1);
+  host('score', { scores: view(game).scores });
   assert.equal(view(game).answers, undefined);
+  assert.equal(view(game).solution, undefined);
 });
 
 test('server rejects late submissions, invalid bonus points and repeated scoring', () => {
@@ -94,6 +103,7 @@ test('only the first tap wins, and only the host can start another race on the s
   assert.deepEqual(view(game).totals, [0, 0, 0, 0]);
   host('close', { scores: [3, 0, 0, 0] });
   assert.equal(view(game).solution, questions[16].solution);
+  assert.equal(view(game).answers.length, 3);
   assert.deepEqual(view(game).totals, [3, 0, 0, 0]);
   assert.throws(() => host('reopen'), QuizError);
   host('reset');
@@ -203,6 +213,7 @@ test('manual rounds distinguish pending judgment from a confirmed zero', () => {
   assert.equal(view(game, true).answers, undefined);
   host('close');
   assert.equal(view(game).solution, questions[11].solution);
+  assert.equal(view(game).answers[0].value, 'NPC');
   assert.equal(view(game).scored, false);
   host('score', { scores: [0, 0, 0, 0] });
   assert.equal(view(game).scored, true);

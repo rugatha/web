@@ -214,7 +214,7 @@ export function view(game, host = false) {
     if (host && current.pendingScores) state.pendingScores = current.pendingScores;
   }
   if (phase === 'solution') state.solution = solution;
-  if (phase === 'responses' || (host && question.type === 'buzz' && phase === 'open')) {
+  if (phase === 'solution' || phase === 'responses' || (host && question.type === 'buzz' && phase === 'open')) {
     state.answers = attempts.filter(a => players.some(p => p.id === a.id));
   }
   state.scored = !!current.scored || phase === 'board' || phase === 'final' ||

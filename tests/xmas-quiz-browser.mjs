@@ -108,17 +108,35 @@ try {
     else if (n >= 17) await click(host, 'award-0');
     assert.equal(await screen.locator('.solution, .response').count(), 0);
     await click(host, 'close');
-    for (const p of [host, screen, one, two]) await p.getByText('公布解答', { exact: true }).waitFor();
+    for (const p of [host, screen, one, two]) {
+      await p.getByText('公布解答', { exact: true }).waitFor();
+      const rows = p.locator('.reveal .response');
+      assert.equal(await rows.count(), n === 17 ? 3 : 2);
+      assert.match(await rows.first().textContent(), /Player A.*綠手套/);
+      assert.match(await rows.last().textContent(), /Player B.*紅手套/);
+      if (n === 1) {
+        assert.equal(await rows.first().locator('.lines').textContent(), q.answerKey[0][0]);
+        assert.equal(await rows.last().locator('.lines').textContent(), q.options.find(v => v !== q.answerKey[0][0]));
+      } else if (n === 12) {
+        assert.equal(await rows.first().locator('.lines').textContent(), '<b>測試</b>');
+        assert.equal(await rows.last().locator('.lines').textContent(), '另一個 NPC');
+        assert.equal(await rows.locator('.lines b').count(), 0);
+      } else if (n < 17) assert.equal(await rows.last().locator('.lines').textContent(), '未作答');
+      else assert.match(await rows.first().textContent(), /秒/);
+    }
     if (n === 1) {
       await one.locator('.result.hit').getByText('答對了！').waitFor();
       await two.locator('.result.miss').getByText('答錯了').waitFor();
       assert.match(await one.locator('.result').textContent(), /累計 1 分/);
       await check(one, 'correct');
       await check(two, 'wrong');
+      await check(screen, 'combined-screen');
+      await check(host, 'combined-host');
       await one.reload();
       await one.locator('.result.hit').waitFor();
+      assert.equal(await one.locator('.reveal .response').count(), 2);
     }
-    if (n === 2) await two.getByText('未作答', { exact: true }).waitFor();
+    if (n === 2) await two.locator('.result').getByText('未作答', { exact: true }).waitFor();
     if (n === 12) await one.getByText('等待主持人評分').waitFor();
     if (n === 16) {
       for (const p of [host, screen, one, two]) {
@@ -135,7 +153,8 @@ try {
     }
     if (n === 19) assert.match(await one.locator('.result').textContent(), /3 \/ 10 處.*\+6 分/s);
     await click(host, 'responses');
-    await screen.locator('.response').first().waitFor();
+    await screen.locator('.question > .responses .response').first().waitFor();
+    assert.equal(await screen.locator('.solution').count(), 0);
     if (n === 1 || n === 17) await check(screen, 'responses-' + n);
     await click(host, 'solution');
     await screen.locator('.solution').waitFor();
