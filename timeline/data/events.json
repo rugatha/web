@@ -871,6 +871,26 @@
   {
     "type": "event",
     "era": "new-dranison",
+    "tag": "rugatha-plus",
+    "date": "15051.05.21",
+    "titleZh": "龍恩化為巫妖",
+    "titleEn": "Ron Becomes a Lich",
+    "descZh": "龍恩挖出左眼，將巫妖之眼嵌入眼窩。與巫妖之眼同調時，他看見過去、現在與未來，也看見本應身在麥克嵩的蘿琳竟然就在尖頂寺。",
+    "descEn": "Ron replaced his left eye with the lich’s eye. As he attuned to it, he saw the past, present, and future. He also saw Roline at Peak Temple, though he thought she was safe in Macksohn."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
+    "tag": "rugatha-plus",
+    "date": "15051.05.22",
+    "titleZh": "尖頂寺的封印之法",
+    "titleEn": "The Price of the Seal at Peak Temple",
+    "descZh": "喜利撞見紐芬長老對住持施咒。李福長老將歷代住持的舍利子拋給喜利，隨即被拖入黑暗。喜利從住持的密文得知，若要將龍恩永遠封印在廳堂內，除了舍利子，還需要兩人自願捨棄肉身，以靈魂看守他。眾人尚未選定人選，龍恩已帶著三頭怪物破門而入。",
+    "descEn": "Siri caught Elder Newfen casting a spell on the abbot. Elder Leef tossed Siri the relics of past abbots just before he was dragged into the dark. Siri deciphered the abbot’s message. To seal Ron in the hall forever, two people would have to give up their bodies willingly and leave their souls to guard him. Before the party could decide who would stay, Ron burst through the doors with three beasts."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
     "titleZh": "抵達覆羽莊園",
     "titleEn": "Arriving the Feathered Estate",
     "tag": "rugatha-lite",

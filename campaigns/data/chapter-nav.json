@@ -867,6 +867,14 @@
       "url": "/campaigns/pages/rugatha-plus/plus-c08/"
     },
     "prev-chapter": "plus-c08-chpt06",
+    "next-chapter": "plus-c08-chpt08"
+  },
+  "plus-c08-chpt08": {
+    "story-arc": {
+      "id": "plus-c08",
+      "url": "/campaigns/pages/rugatha-plus/plus-c08/"
+    },
+    "prev-chapter": "plus-c08-chpt07",
     "next-chapter": null
   }
 }

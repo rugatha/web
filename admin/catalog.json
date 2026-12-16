@@ -237,7 +237,7 @@
         {
           "id": "plus-c08",
           "title": "名為家的地方",
-          "chapters": 7,
+          "chapters": 8,
           "chapterList": [
             {
               "id": "plus-c08-chpt01",
@@ -273,6 +273,11 @@
               "id": "plus-c08-chpt07",
               "title": "第七章：為什麼你會在這裡？",
               "url": "/campaigns/pages/rugatha-plus/plus-c08/chpt07.html"
+            },
+            {
+              "id": "plus-c08-chpt08",
+              "title": "第八章：寂靜之頂",
+              "url": "/campaigns/pages/rugatha-plus/plus-c08/chpt08.html"
             }
           ],
           "url": "/campaigns/pages/rugatha-plus/plus-c08/"

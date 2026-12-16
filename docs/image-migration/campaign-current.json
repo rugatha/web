@@ -6971,6 +6971,51 @@
           "cacheControl": "public, max-age=31536000, immutable"
         }
       }
+    },
+    {
+      "source": "campaigns/chapter-banners/plus-c08-chpt08.png",
+      "id": "plus-c08-chpt08-f6a01a37ff",
+      "category": "chapters",
+      "entityIds": [
+        "plus-c08-chpt08"
+      ],
+      "original": {
+        "bytes": 2301435,
+        "sha256": "d30bd528408cee0fc31222f75a17446ce6f066f036839aeec54542820c55102e",
+        "width": 1672,
+        "height": 941,
+        "archive": {
+          "object": "image-originals/chapters/plus/c08/chapter-08/original-d30bd528.png",
+          "sha256": "d30bd528408cee0fc31222f75a17446ce6f066f036839aeec54542820c55102e",
+          "bytes": 2301435,
+          "contentType": "image/png",
+          "cacheControl": "private, no-store",
+          "storageClass": "STANDARD",
+          "generation": "1797428924769617"
+        }
+      },
+      "variants": {
+        "thumb": {
+          "object": "public-images/chapters/plus/c08/chapter-08/thumb-7a08ee79.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Fthumb-7a08ee79.webp?alt=media",
+          "sha256": "7a08ee791b272d3ba10f931e3dde77e7620f561367815141ada472657bb7d057",
+          "bytes": 22890,
+          "width": 480,
+          "height": 270,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "reading": {
+          "object": "public-images/chapters/plus/c08/chapter-08/reading-10d2bb8b.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Freading-10d2bb8b.webp?alt=media",
+          "sha256": "10d2bb8b4c29870618297f58fabd0ae103e489e606bb37a40eae1158837167c4",
+          "bytes": 163052,
+          "width": 1600,
+          "height": 900,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
     }
   ]
 }
