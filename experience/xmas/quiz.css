@@ -199,3 +199,17 @@ aside [data-action="suggest"] { text-decoration: underline; text-underline-offse
   .host footer { margin-top: 1em; padding-top: .6em }
   header { padding-block: .65rem }
 }
+.team:has(:disabled) { background: #ece7dc; cursor: not-allowed; color: #716b5e }
+.team:has(:disabled) .mitten { opacity: .45 }
+.team:has(:disabled) small, #availability { color: var(--red) }
+#availability:empty { display: none }
+.ready { color: #126246; font-weight: 700 }
+.result {
+  display: flex; align-items: center; justify-content: space-between; gap: .3em 1em;
+  flex-wrap: wrap; border-radius: 12px; background: #f6e2b4; padding: .85em 1em;
+  margin: 1em 0; font-weight: 650;
+}
+.result strong { font-size: 1.17em }
+.result.hit { background: var(--ink); color: var(--cream) }
+.result.miss { background: var(--red); color: white }
+.console .question { min-width: 0 }

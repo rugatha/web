@@ -37,7 +37,7 @@ function normalize(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[\s「」『』《》]/g, '').replace(/[。.!！]+$/, '');
 }
 
-// Count a correct item only once per team, including aliases submitted by teammates.
+// Count a correct item only once, even when submitted with multiple aliases.
 // Use the stored answer format so the host can regrade earlier rounds, too.
 function suggestScores(q, players, answers) {
   const hits = [new Set(), new Set(), new Set(), new Set()];
@@ -63,19 +63,26 @@ function suggestScores(q, players, answers) {
   return hits.map(items => items.size * q.points);
 }
 
+// Older rooms may have had multiple players on a team. Retain their history
+// but only the first registered device for each glove can still participate.
+function activePlayers(game) {
+  return game.players.filter((p, i, all) => all.findIndex(other => other.team === p.team) === i);
+}
+
 function playerAction(game, data, now) {
   check(typeof data.token === 'string' && /^[a-f0-9]{32}$/.test(data.token), '請重新加入');
   const id = createHash('sha256').update(data.token).digest('hex').slice(0, 24);
-  const player = game.players.find(p => p.id === id);
+  const player = activePlayers(game).find(p => p.id === id);
   if (data.action === 'join') {
     check(!player || game.phase === 'lobby', '開始後不能換隊');
-    check(player || game.players.length < 32, '本場已額滿');
     check(game.phase !== 'final', '本場已結束');
+    check([0, 1, 2, 3].includes(data.team), '請選擇手套隊伍');
+    check(!game.players.some(p => p.id !== id && p.team === data.team), '這隻手套已有人使用，請選其他顏色');
     const name = typeof data.name === 'string' && data.name.trim();
     check(name && name.length <= 16 && !/[\p{C}]/u.test(name), '請輸入 1 到 16 字的暱稱');
-    check(!game.players.some(p => p !== player && p.name.toLowerCase() === name.toLowerCase()), '暱稱已有人使用');
-    check([0, 1, 2, 3].includes(data.team), '請選擇手套隊伍');
-    if (player) Object.assign(player, { name, team: data.team });
+    check(!game.players.some(p => p.id !== id && p.name.toLowerCase() === name.toLowerCase()), '暱稱已有人使用');
+    const registered = game.players.find(p => p.id === id);
+    if (registered) Object.assign(registered, { name, team: data.team });
     else game.players.push({ id, name, team: data.team });
   } else {
     check(player, '請先加入隊伍');
@@ -89,6 +96,16 @@ function playerAction(game, data, now) {
     round.answers.sort((a, b) => a.ms - b.ms);
   }
   return { id };
+}
+
+function recordScores(round, question, scores) {
+  const { points, units = 1 } = question;
+  check(Array.isArray(scores) && scores.length === 4 &&
+    scores.every(v => Number.isInteger(v) && v >= 0 && v <= points * units && v % points === 0),
+  '請確認各隊得分');
+  // Corrections replace this round rather than adding it again.
+  round.scores = scores;
+  round.scored = true;
 }
 
 export function applyAction(game, data, host, now = Date.now()) {
@@ -124,10 +141,17 @@ export function applyAction(game, data, host, now = Date.now()) {
       game.number = data.number;
       game.phase = 'board';
       break;
-    case 'close':
+    case 'close': {
       check(phase === 'open', '本題已截止');
-      game.phase = 'closed';
+      const q = questions[number - 1];
+      if (q.answerKey) {
+        recordScores(round, q, suggestScores(q, game.players, round.answers));
+      } else if (data.scores !== undefined || !round.answers.length) {
+        recordScores(round, q, data.scores ?? round.scores);
+      }
+      game.phase = 'solution';
       break;
+    }
     case 'responses':
     case 'solution':
       check(round && phase !== 'final' && phase !== 'open', '請先截止作答');
@@ -135,13 +159,7 @@ export function applyAction(game, data, host, now = Date.now()) {
       break;
     case 'score': {
       check(round && phase !== 'open' && phase !== 'final', '請先截止作答');
-      const { points, units = 1 } = questions[number - 1];
-      check(Array.isArray(data.scores) && data.scores.length === 4 &&
-        data.scores.every(v => Number.isInteger(v) && v >= 0 && v <= points * units && v % points === 0),
-      '請確認各隊得分');
-      // Replace this round so repeated corrections never add the same points twice.
-      round.scores = data.scores;
-      round.scored = true;
+      recordScores(round, questions[number - 1], data.scores);
       game.phase = 'board';
       break;
     }
@@ -152,7 +170,8 @@ export function applyAction(game, data, host, now = Date.now()) {
 }
 
 export function view(game, host = false) {
-  const { room, players, phase, number, rounds, revision } = game;
+  const { room, phase, number, rounds, revision } = game;
+  const players = activePlayers(game);
   const current = rounds[number];
   const state = { room, players, phase, number, count: questions.length, revision,
     totals: [0, 1, 2, 3].map(i => Object.values(rounds).reduce((sum, r) => sum + r.scores[i], 0)) };
@@ -160,14 +179,17 @@ export function view(game, host = false) {
   const { solution, answerKey, ...question } = questions[number - 1];
   const { start, end, scores, answers } = current;
   Object.assign(state, { question, start, end, scores, submitted: answers.map(a => a.id).sort() });
-  if (host || phase === 'solution') state.solution = solution;
-  if (host || phase === 'responses') state.answers = answers;
+  if (phase === 'solution') state.solution = solution;
+  if (phase === 'responses' || (host && question.type === 'buzz' && phase === 'open')) {
+    state.answers = answers.filter(a => players.some(p => p.id === a.id));
+  }
+  state.scored = !!current.scored || phase === 'board' || phase === 'final' ||
+    number < Object.keys(rounds).length || scores.some(score => score > 0);
   if (host) {
     state.played = Object.keys(rounds).length;
-    state.scored = !!current.scored || phase === 'board' || phase === 'final' ||
-      number < state.played || scores.some(score => score > 0);
+    state.manual = !answerKey;
     if (answerKey && phase !== 'open') {
-      state.suggestedScores = suggestScores(questions[number - 1], players, answers);
+      state.suggestedScores = suggestScores(questions[number - 1], game.players, answers);
     }
   }
   return state;

@@ -30,13 +30,19 @@ try {
   const two = await page(url, 320, 660);
   await one.waitForSelector('.team');
   await check(one, 'player');
+  await two.locator('.team').first().click();
   for (const [p, name, team] of [[one, 'Player A', 0], [two, 'Player B', 2]]) {
+    if (p === two) {
+      await two.locator('input[name=team][value="0"]:disabled').waitFor({ state: 'attached' });
+      assert.equal(await two.locator('input[name=team]:checked').count(), 0);
+      await check(two, 'occupied');
+    }
     await p.locator('[name=name]').fill(name);
     await p.locator('.team').nth(team).click();
     await p.locator('#join button').click();
     await p.waitForSelector('.roster');
   }
-  await host.getByText('2 人已加入').waitFor();
+  await host.getByText('2 隊已加入').waitFor();
   await check(screen, 'projection');
   for (let n = 1; n <= 20; n++) {
     await click(host, 'next');
@@ -51,7 +57,7 @@ try {
       if (n === 12) {
         await two.locator('textarea').fill('另一個 NPC');
         await two.locator('#answer button').click();
-        await one.getByText('1 / 2 人已作答').waitFor();
+        await one.getByText('1 / 2 隊已作答').waitFor();
         assert.equal(await one.locator('textarea').inputValue(), '<b>測試</b>');
       }
     }
@@ -62,9 +68,32 @@ try {
       assert.match(await host.locator('.response').first().textContent(), /Player B/);
     } else await one.locator('#answer .primary').click();
     await one.locator('.solution').waitFor();
-    await host.locator('.response').first().waitFor();
+    if (n === 1) {
+      await two.locator('.options label').nth(q.options.findIndex(v => v !== q.answerKey[0][0])).click();
+      await two.locator('#answer .primary').click();
+      await two.locator('.solution').waitFor();
+      await check(host, 'open');
+    }
+    if (n < 17) assert.equal(await host.locator('.response, .bar').count(), 0);
+    assert.equal(await host.locator('.solution').count(), 0);
+    assert.equal((await host.locator('body').innerText()).includes('主持人解答'), false);
+    if (n === 19) await host.locator('[data-team="0"]').selectOption({ index: 3 });
+    else if (n >= 17) await click(host, 'award-0');
     assert.equal(await screen.locator('.solution, .response').count(), 0);
     await click(host, 'close');
+    for (const p of [host, screen, one, two]) await p.getByText('公布解答', { exact: true }).waitFor();
+    if (n === 1) {
+      await one.locator('.result.hit').getByText('答對了！').waitFor();
+      await two.locator('.result.miss').getByText('答錯了').waitFor();
+      assert.match(await one.locator('.result').textContent(), /累計 1 分/);
+      await check(one, 'correct');
+      await check(two, 'wrong');
+      await one.reload();
+      await one.locator('.result.hit').waitFor();
+    }
+    if (n === 2) await two.getByText('未作答', { exact: true }).waitFor();
+    if (n === 12) await one.getByText('等待主持人評分').waitFor();
+    if (n === 19) assert.match(await one.locator('.result').textContent(), /3 \/ 10 處.*\+6 分/s);
     await click(host, 'responses');
     await screen.locator('.response').first().waitFor();
     if (n === 1 || n === 17) await check(screen, 'responses-' + n);
@@ -76,14 +105,12 @@ try {
       assert.equal(await host.locator('.award .selected').count(), 1);
     } else if (q.units) {
       const select = host.locator('[data-team="0"]');
-      assert.equal(await select.inputValue(), n === 19 ? '0' : String(q.points));
+      assert.equal(await select.inputValue(), n === 19 ? '6' : String(q.points));
       if (n === 19) {
         assert.equal(await select.locator('option').count(), 11);
-        await select.selectOption({ index: 3 });
-        assert.equal(await select.inputValue(), '6');
         await check(host, 'locations');
       } else await select.selectOption({ index: 2 });
-    } else await click(host, 'award-0');
+    } else if (n === 12) await click(host, 'award-0');
     if (n === 1 || n === 17) await check(host, 'score-' + n);
     await click(host, 'score');
     await one.waitForSelector('.rank');
@@ -98,8 +125,7 @@ try {
       await one.reload();
       await one.waitForSelector('.rank');
       await check(one, 'board');
-      await click(host, 'score');
-      await host.waitForFunction(() => !document.querySelector('main').inert);
+      await host.locator('main:not([inert]) .rank.first strong').filter({ hasText: '1 分' }).waitFor();
       assert.equal(await host.locator('.rank strong').first().innerText(), '1 分');
     }
     if (n === 19) await one.getByText('+6', { exact: true }).waitFor();

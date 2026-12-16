@@ -28,32 +28,38 @@ test('only admins read control, players get a limited room view and cannot chang
     await assertFails(getDoc(doc(guest, 'xmasQuiz/private')));
     await assertFails(getDocs(collection(guest, 'xmasScreens')));
     await assertFails(setDoc(screen, { phase: 'final' }));
-    const players = Array.from({ length: 12 }, (_, i) => ({
+    const candidates = Array.from({ length: 12 }, (_, i) => ({
       room, team: i % 4, name: 'player' + i, token: i.toString(16).repeat(32)
     }));
-    await Promise.all(players.map(p => quizCommand(db, { ...p, action: 'join' }, false)));
+    const attempts = await Promise.allSettled(candidates.map(p => quizCommand(db, { ...p, action: 'join' }, false)));
+    const players = candidates.filter((_, i) => attempts[i].status === 'fulfilled');
+    assert.equal(players.length, 4);
+    assert.equal(new Set(players.map(p => p.team)).size, 4);
+    for (const failure of attempts.filter(r => r.status === 'rejected')) {
+      assert.match(failure.reason.message, /手套已有人/);
+    }
     await quizCommand(db, { room, action: 'next', revision: 0 }, true);
     const correct = questions[0].answerKey[0][0];
     const wrong = questions[0].options.find(v => v !== correct);
     await Promise.all(players.map(p => quizCommand(db, { ...p, action: 'submit', number: 1,
       value: p.team % 2 === 0 ? correct : wrong }, false)));
     const audience = (await getDoc(screen)).data();
-    assert.equal(audience.submitted.length, 12);
+    assert.equal(audience.submitted.length, 4);
     assert.equal(audience.answers, undefined);
     assert.equal(audience.solution, undefined);
     assert.equal(audience.question.answerKey, undefined);
     const live = (await getDoc(control)).data();
-    assert.equal(live.answers.length, 12);
-    assert.equal(live.solution, questions[0].solution);
+    assert.equal(live.answers, undefined);
+    assert.equal(live.solution, undefined);
     await quizCommand(db, { room, action: 'close', revision: 1 }, true);
     const { suggestedScores } = (await getDoc(control)).data();
     assert.deepEqual(suggestedScores, [1, 0, 1, 0]);
     assert.equal((await getDoc(screen)).data().suggestedScores, undefined);
-    await quizCommand(db, { room, action: 'solution', revision: 2 }, true);
-    assert.equal((await getDoc(screen)).data().solution, questions[0].solution);
-    await quizCommand(db, { room, action: 'score', revision: 3, scores: suggestedScores }, true);
     assert.deepEqual((await getDoc(screen)).data().totals, [1, 0, 1, 0]);
-    await quizCommand(db, { room, action: 'reset', revision: 4 }, true);
+    assert.equal((await getDoc(screen)).data().solution, questions[0].solution);
+    await quizCommand(db, { room, action: 'score', revision: 2, scores: suggestedScores }, true);
+    assert.deepEqual((await getDoc(screen)).data().totals, [1, 0, 1, 0]);
+    await quizCommand(db, { room, action: 'reset', revision: 3 }, true);
     assert.equal((await db.doc('xmasScreens/' + room).get()).exists, false);
   } finally {
     await env.cleanup();
