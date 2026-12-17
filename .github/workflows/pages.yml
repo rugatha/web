@@ -37,6 +37,9 @@ jobs:
       - name: Prepare production site
         run: node scripts/package-pages.mjs "$RUNNER_TEMP/site"
 
+      - name: Check published chapter release requirements
+        run: python3 scripts/check-chapter-release.py --root "$RUNNER_TEMP/site"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
