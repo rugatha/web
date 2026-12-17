@@ -9,7 +9,7 @@
 | 章節登場角色 | [PC](../../campaigns/pages/pcs.json)、[Guest](../../campaigns/pages/guest.json)、[NPC](../../campaigns/pages/npcs.json) | 團錄相關角色、人物頁的出演連結 |
 | PC 或 NPC 角色介紹 | [PC 主資料](../../pc/pc_lib)、[NPC 主資料](../../npc/data/characters.json) | [PC 文章](../../pc/articles/)、[NPC 頁](../../npc/npc_page/pages/)；有靜態介紹的 NPC 頁需同步 |
 | 地點與其相關章節 | [地點主資料](../../map/location/assets/location.json)；[地圖用資料](../../map/assets/locations.json) 另有用途 | [地點生成頁](../../map/location/)，不要手改生成頁 |
-| 神祇、種族、世界時間線 | [神祇資料](../../deities/data/)、[種族資料](../../species/data/)、[時間線事件](../../timeline/data/events.json) | [神祇](../../deities/)、[種族](../../species/)、[帝王](../../emperors/)、[時間線](../../timeline/) |
+| 神祇、種族、世界時間線 | [神祇資料](../../deities/data/)、[種族資料](../../species/data/)、[時間線事件](../../timeline/data/events.json) | [神祇](../../deities/)、[種族](../../species/)（尚未納入首頁導覽）、[帝王](../../emperors/)、[時間線](../../timeline/) |
 | 體驗團與報名 | [目前活動與報名設定](../../experience/register/experience_info.json) | [體驗團](../../experience/)、[報名頁](../../experience/register/)；Firestore 報名設定是獨立流程 |
 | 網站共用元件或 PWA | [共用前端](../../shared/)、[樣式](../../styles/)、[網站素材](../../assets/)、[Service Worker](../../sw.js) | 多頁共用；先查引用與快取，不用搬檔來統一命名 |
 | 會員、管理、角色卡、骰子等工具 | [會員](../../member/)、[管理](../../admin/)、[工具箱](../../toolbox/)、[骰子](../../d20/) | 可載入的頁面殼不代表資料已公開；權限由既有 Firebase Rules 管理 |
