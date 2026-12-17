@@ -40,6 +40,9 @@ jobs:
       - name: Check published chapter release requirements
         run: python3 scripts/check-chapter-release.py --root "$RUNNER_TEMP/site"
 
+      - name: Report Pages artifact footprint
+        run: node scripts/report-pages-artifact.mjs "$RUNNER_TEMP/site" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

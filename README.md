@@ -6,6 +6,12 @@ Rugatha Web 是 Rugatha 世界觀、團錄與社群工具的官方網站。前�
 
 - `https://rugatha.com`
 
+## 先找對入口
+
+- [網站與 repo 地圖](docs/maintenance/repository-map.md)：依工作找頁面、來源資料、模板與生成檔。
+- [維護工具](scripts/README.md)、[測試](tests/README.md)、[Pages 部署與體積檢查](docs/maintenance/pages-artifact.md)。
+- 用 Codex 維護時先讀 [AGENTS.md](AGENTS.md)，依頁型選 [發布 skills](.agents/skills/)。
+
 ## 本機預覽
 
 在專案根目錄執行，並保持終端機運作：
@@ -67,182 +73,21 @@ GitHub Pages workflow 位於：
 部署流程：
 
 1. `main` 分支有更新時自動觸發。
-2. GitHub Actions 更新管理內容清單與章節獨立資料檔。
-3. 打包網站執行檔後，上傳為 Pages artifact 並部署。
+2. GitHub Actions 重建管理清單、逐章資料及公開的快報通知頁。
+3. 打包網站，檢查正式成品的章節並產出體積摘要，通過後再上傳部署。
 
 ## 目錄結構
 
-- `index.html`
-  網站首頁。
-
-- `assets/`
-  全站共用圖片、icon、PWA icon 與首頁視覺素材。
-
-- `styles/`
-  首頁與全站層級樣式。
-
-- `shared/`
-  全站共用設定、Firebase data adapter、登入、收藏、角色卡儲存、語言切換、PWA、字典與共用樣式。
-  語言偏好統一使用 localStorage 的 `rugatha-language`（`zh`／`en`），沒有有效設定時預設中文，不依瀏覽器語言自動切換。
-  新頁面可使用 `RugathaLanguageToggle.getLanguage()` 初始化，並在使用者切換時呼叫 `setLanguage()` 保存選擇；不要另外建立頁面專屬的語言記錄。
-
-- `campaigns/`
-  團務入口、章節頁、故事弧頁、團錄資料、banner、logo、章節導覽與相關腳本。
-
-- `npc/`
-  NPC 資料庫、NPC 主資料、圖片、個別 NPC 頁面與登場時間線。
-
-- `pc/`
-  PC 首頁、角色文章、圖片、三視圖、玩家提供圖片與角色資料來源。
-
-- `characters/`
-  角色總覽與相關入口頁。
-
-- `toolbox/`
-  工具箱入口，以及角色卡、角色建立 / 升級、法術、武器、護甲、種族、職業、背景、專長、裝備包與擲骰工具。
-
-- `timeline/`
-  世界時間線頁面、事件資料與渲染腳本。
-
-- `map/`
-  地圖頁、地圖圖片與地點資料。
-
-- `deities/`
-  神祇列表、神祇資料、個別神祇頁、banner 與腳本。
-
-- `emperors/`
-  帝王 / 歷史人物相關頁面、圖片與腳本。
-
-- `relation-graph/`
-  角色關係圖頁面、樣式與互動腳本。
-
-- `experience/`
-  體驗 / 回饋展示頁與公開留言 CSV。
-
-- `about-us/`
-  關於我們頁與社群 / 聯絡素材。
-
-- `member/`
-  會員頁、個人資料、收藏、角色卡清單與成就 CSV。
-
-- `config/firebase/`
-  Firestore / Storage Rules、Firestore indexes 與 Storage CORS。
-
-- `config/python/`
-  Firebase 管理工具的 Python 依賴清單。
-
-- `scripts/`
-  Plus 08 章節角色授權與作答設定的管理工具。
-
-- `tests/`
-  Firestore / Storage Rules 測試。
-
-- `docs/`
-  Plus 08 測試頁的設定與維護說明。
+- **網站功能**：`campaigns/`、`pc/`、`npc/`、`map/`、`timeline/`、`experience/`、`toolbox/` 等。公開網址沿用現有結構。
+- **共用前端**：`shared/`、`assets/`、`styles/`、`sw.js`。語言偏好使用共用的 `RugathaLanguageToggle` 與 `rugatha-language`，預設中文。
+- **維護**：`docs/`、`scripts/`、`tests/`、`.agents/`、`.github/`。這些不隨網站公開。
+- **Firebase**：`functions/`、`config/firebase/`、`firebase.json`；依各自機制部署，不等於 Pages 更新。
 
 ## 核心資料檔
 
-內容更新時，最常需要同步檢查這些檔案：
+[網站與 repo 地圖](docs/maintenance/repository-map.md) 列出每個頁型的來源檔、對應路徑及生成步驟。角色收藏、會員個資、QA 統計與已儲存的角色卡存於 Firestore；會員和角色圖片使用 Cloud Storage，不是 repo 裡的靜態檔。
 
-1. `shared/rugatha.config.js`
-   Campaign 清單、故事弧圖譜、章節節點、URL override、章節圖片對應與全站共用設定。
-
-2. `campaigns/data/chapter-content.json`
-   團錄章節正文資料來源。章節頁 HTML 只保留頁面骨架，實際中英內文、日期段落、引用與少數文內 HTML 都由這個 JSON 提供。修改後執行 `npm run chapters:build`，產生供各章節單獨載入的 `campaigns/data/chapters/`；部署流程也會自動重建。
-
-3. `campaigns/data/campaigns.js`
-   Campaign 頁面的活動資料。
-
-4. `campaigns/data/chapter-nav.json`
-   章節上一章 / 下一章導覽。
-
-5. `campaigns/data/chapter-titles.json`
-   章節中英文標題。
-
-6. `campaigns/data/story-arc-titles.json`
-   故事弧中英文標題。
-
-7. `campaigns/pages/pcs.json`
-   章節出現的 PC。
-
-8. `campaigns/pages/guest.json`
-   章節出現的 Guest。
-
-9. `campaigns/pages/npcs.json`
-   章節出現的 NPC。
-
-10. `npc/data/characters.json`
-   NPC 主資料來源，包含名稱、介紹、關聯、地點、圖片與「命運的抉擇」。
-
-11. `pc/pc_lib`
-    PC 資料來源。
-
-12. `timeline/data/events.json`
-    世界時間線事件資料。
-
-13. `deities/data/deities.json`
-    神祇資料來源。
-
-14. `map/assets/locations.json`
-    地圖地點資料。
-
-15. `member/achievements.csv`
-    會員成就資料。
-
-16. `experience/exp_public_comment.csv`
-    體驗頁公開留言資料。
-
-17. `shared/calendar-events.json`
-    首頁行事曆事件資料。
-
-18. `shared/firebase.config.js`
-    Firebase 前端設定與功能旗標。目前正式資料後端為 `firestore`，寫入功能開啟。
-
-角色收藏、會員資料、QA 統計與已儲存的角色卡不是 repository 內的靜態資料，實際存放於 Firestore；會員與角色圖片存放於 Cloud Storage。
-
-## 本機預覽
-
-請使用本機 HTTP server 預覽，不建議直接用 `file://` 開啟，因為部分頁面會透過 `fetch` 載入資料。
-
-單純預覽靜態網站不需要安裝 npm dependencies。在專案根目錄執行：
-
-```bash
-python3 -m http.server 8000
-```
-
-開啟：
-
-```text
-http://localhost:8000
-```
-
-常用入口：
-
-```text
-http://localhost:8000/campaigns/
-http://localhost:8000/npc/
-http://localhost:8000/pc/
-http://localhost:8000/timeline/
-http://localhost:8000/relation-graph/
-http://localhost:8000/toolbox/spells/
-http://localhost:8000/toolbox/character_sheet/
-```
-
-其他可用的靜態 server：
-
-```bash
-npx serve .
-```
-
-```bash
-npx http-server .
-```
-
-注意事項：
-
-1. 登入功能依賴 Firebase 設定；本機環境若缺少設定或授權網域，登入可能無法完整測試。
-2. Service worker 可能快取舊檔，測試 PWA 或靜態資源時可在瀏覽器 DevTools 清除 site data。
-3. 本專案沒有固定 build step，修改後主要透過瀏覽器與資料格式檢查驗證。
+預覽請用上面的本機 HTTP 指令，不要直接雙擊 HTML。登入、資料寫入和 Service Worker 快取需要獨立驗收。
 
 ## 開發環境與測試
 

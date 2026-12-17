@@ -1,6 +1,8 @@
 # 專案維護規則
 
-網站內容更新請參照 `shared/update_rules.md`。
+先用 [網站與 repo 地圖](docs/maintenance/repository-map.md) 找到真正的來源、模板及生成物；網站內容更新遵循 `shared/update_rules.md`。
+
+整理目錄時，既有公開路徑、相對引用、PWA 和部署入口都是相容性界線。純維護整理應用 [Pages 產物比對](docs/maintenance/pages-artifact.md) 驗證對外路徑與檔案內容皆未變。
 
 新增、修改或發布網站頁面前，先依 [Rugatha 官網發布 skill](.agents/skills/rugatha-site-publishing/SKILL.md) 選擇符合頁型的流程。
 
