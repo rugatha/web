@@ -2,7 +2,7 @@
 
 Rugatha Web 是 Rugatha 世界觀、團錄與社群工具的官方網站。前端以原生 `HTML / CSS / JavaScript` 製作並由 GitHub Pages 提供；會員登入、個人資料、收藏、QA、角色卡與圖片儲存則整合 Firebase Authentication、Cloud Firestore 與 Cloud Storage。
 
-**正式網站：[rugatha.com](https://rugatha.com)** · [GitHub Pages 部署紀錄](../../actions/workflows/pages.yml)
+**正式網站：[rugatha.com](https://rugatha.com)** · [GitHub Pages 部署紀錄](https://github.com/rugatha/web/actions/workflows/pages.yml)
 
 種族頁仍在準備，尚未納入首頁導覽。頁面或素材已存在於 repo，不等於已正式開放。
 
@@ -26,56 +26,34 @@ npm run dev
 
 ## 專案概覽
 
-這個 repository 主要負責：
+官網提供中英雙語團錄、世界觀索引、角色與地圖、體驗團活動及 D&D 工具。第一次接手，先分清楚三條流程：
 
-- 世界觀資料展示
-- 團務與章節內容整理
-- PC / NPC / 神祇 / 帝王等角色索引
-- 角色卡、規則查詢與其他 D&D 工具
-- 會員登入、收藏、成就、QA 與角色資料
+| 區塊 | 現在怎麼運作 | 部署到哪裡 |
+| --- | --- | --- |
+| 官網與公開資料 | 瀏覽器讀靜態 HTML、CSS、JS、JSON、CSV。章節等部分資料先由 GitHub Actions 生成，不需前端 bundler。 | GitHub Pages，網址由 `CNAME` 指定 |
+| 會員與權限 | Firebase Auth 登入；會員、收藏、私人角色卡、QA 和同步狀態使用 Firestore，圖片依權限存在 Storage。管理頁可以有公開 HTML 空殼，不代表資料公開。 | Firebase 的 Rules、indexes 與資料獨立維護；不是 Pages 的一部分 |
+| 訂閱與報名 | 體驗團公開頁和設定檔由 Pages 提供；報名提交、名額等由後端資料與權限控制，快報訂閱／退訂還會呼叫 Cloud Functions。 | 改網頁、同步正式報名設定和部署 Function 是不同操作 |
 
-目前包含的主要頁面與功能：
-
-1. 網站首頁與主要導覽。
-2. Campaigns 團務入口、活動分類、章節頁與故事弧頁。
-3. 團錄章節頁，支援中英雙語內容、章節導覽、相關 PC / Guest / NPC 顯示。
-4. NPC 資料庫、個別 NPC 頁面與登場時間線，支援搜尋、分類、排序、隨機探索與「命運的抉擇」內容。
-5. PC 列表、角色文章、圖片、三視圖與角色資料展示。
-6. 世界時間線。
-7. 卓尼森地圖與地點資料。
-8. 神祇、帝王、角色總覽、關係圖等世界觀頁面。
-9. D&D 工具箱，包含角色卡、角色建立 / 升級、法術、武器、護甲、種族、職業、背景、專長、裝備包與擲骰工具。
-10. 會員登入、個人資料、收藏、成就與角色卡管理。
-11. Firestore / Storage 資料存取、Firebase Security Rules 與 Emulator 測試。
-12. PWA manifest、service worker 與離線快取。
+**常見誤會**：報名預覽不會占位；Pages 成功不代表 Firebase 後端已更新；編輯 repo 有的頁面不等於把它加入正式導覽；安裝 GA4 和報表收到瀏覽資料也要分開驗證。
 
 ## 技術與部署
 
-本專案沒有自建 application server，也不靠前端 bundler；正式部署仍有資料生成、打包與驗證步驟。頁面直接由瀏覽器載入 HTML、CSS、JavaScript、JSON、CSV 與圖片資源；需要登入或持久化的功能使用 Firebase managed services。
+日常工具：Node.js 24、Python 3；跑 Firebase Emulator 請備 Java 21 以上。[GitHub Pages workflow](.github/workflows/pages.yml) 是正式網站的發布流程：
 
-- 前端：原生 HTML / CSS / JavaScript
-- 資料：JSON、JS、CSV 與靜態資源
-- 身分驗證：Firebase Authentication
-- 主要資料庫：Cloud Firestore
-- 圖片儲存：Cloud Storage
-- 資料後端：Cloud Firestore（Realtime Database 已停用）
-- 體驗團快報訂閱／退訂：Firebase Cloud Functions，須另行部署；GitHub Pages workflow 僅發布網站。
-- Firebase Web SDK：頁面直接載入官方 ESM modules
-- PWA：`manifest.webmanifest`、`sw.js`、`shared/pwa.js`
-- 工具與測試：Node.js 24、Python 3、Firebase Emulator Suite
-- 部署：GitHub Pages
-- 自訂網域：`CNAME`
+1. `main` 有更新時自動觸發；先重建管理清單、逐章資料與公開快報通知頁。
+2. 依 [打包白名單](scripts/package-pages.mjs) 打包，對正式成品跑章節檢查，並在 Actions Summary 輸出體積摘要。檢查不通過，不會進入部署。
+3. 核對同一個 commit 的 GitHub Actions `deploy` 成功，再從正式網址抽查。推到 `main` 不等於已上線。
+4. Firebase Functions／Rules 若也有改動，依對應流程另外驗收。不要用正式帳號或名額測試本機流程；涉及寫入時使用 Emulator 或經授權的測試環境。
 
-GitHub Pages workflow 位於：
+## 會影響維護方式的既有變更
 
-- `.github/workflows/pages.yml`
-
-部署流程：
-
-1. `main` 分支有更新時自動觸發。
-2. GitHub Actions 重建管理清單、逐章資料及公開的快報通知頁。
-3. 打包網站，對成品執行章節發布檢查；未通過就不部署。Actions Summary 同時列出各區體積與最大檔案。
-4. 以同一個 commit 的 GitHub Actions `deploy` 成功和正式網址驗收為準；推上 `main` 不等於已上線。體積摘要是未壓縮的部署大小，不是單頁載入速度。
+| 主題 | 接手時要知道 |
+| --- | --- |
+| 後端改用 Firestore | 2026 年 10 月 RTDB 遷移已結案。不要照舊筆記接回 RTDB；獨立部署 Firestore／Storage Rules。 |
+| 法術書與法術資料分開 | 會員法術書在 Firestore；公開法術資料是一組版本化 Storage catalog。訪客資料只有在本人確認匯入後才合併，不等同已同步。見 [同步上線與回退](docs/spellbook-release.md)。 |
+| 公開圖片分流到 Storage | 現用清單與版本化 URL 由 [圖片維護文件](docs/image-migration/README.md) 管理；原圖不為了改頁面放回 repo。不要覆蓋仍在快取的公開圖檔。 |
+| 章節拆成來源、模板與逐章產物 | 正文只改來源 JSON，發布時會重生逐章 JSON。2026 年 12 月補齊 Plus 第八故事弧的章節 GA4，並加上頁型 skills 與部署關卡。 |
+| Repo 整理和體積基準 | 2026 年 12 月新增維護入口和成品比對。改結構時先保持舊路徑；體積摘要是發布檔的大小，不是單頁下載量或載入速度。 |
 
 ## 目錄結構
 
@@ -148,21 +126,7 @@ Service account、RTDB export、migration report 與 rollback 檔案屬於私密
 
 ## 個人法術書同步
 
-法術頁 `toolbox/spells/index.html` 使用 `shared/spellbooks.js`，每個會員一本法術書，路徑為 `members/{memberNo}/spellbooks/default`。會員編號沿用 `shared/member-path.js` 的 UID 對照。文件欄位固定為 `schemaVersion: 1`、`spellIds`、`createdAt` 與 `updatedAt`，時間由伺服器產生；只允許本人 get/create/update，不允許管理員讀取、列出或刪除文件。清空保留空文件。
-
-第一版識別碼固定為 PHB 英文名稱，完整內容改由 Firebase Storage 的版本化公開 JSON 提供，repo 不保存完整來源。Rules 驗證清單最多 500 筆、不重複，且全部位於 PHB 白名單；新增來源或改名時，先擴充 Rules 與識別碼對照，再部署新資料。既有識別碼不可直接刪除或改名；移除顯示資料時仍需保留 Rules 白名單，待明確資料遷移後才能清理。新增法術時需通過 catalog／Rules 一致性測試。
-
-即時訂閱只讀取指定文件，不需要新增索引。先等待共用會員初始化完成，再解析會員編號，避免新會員 UID fallback 的競態。第一次寫入使用 transaction 判斷文件是否存在；後續新增／移除使用 transaction 搭配 `arrayUnion`／`arrayRemove`，避免覆寫其他裝置清單。對同一法術的增刪依伺服器提交順序收斂；清空會清除在它提交之前的所有新增，之後的新增保留。讀取失敗不會初始化文件。
-
-未登入使用 `rugatha.phb.spellbook.guest.v1`。首次開啟訪客頁面時可讀取舊 `rugatha.phb.spellbook`，但後續訪客編輯只寫新 key，舊 key 保留作為復原來源。登入後會提示本機可匯入數量與目前帳號；玩家確認才合併，稍後處理不會刪除來源。未知名稱與損壞資料會提示，原始資料保留，僅可識別名稱送到雲端。損壞的訪客來源在修復前暫停編輯，避免覆蓋復原資料。
-
-匯入紀錄儲存在 `rugatha.phb.spellbook.import.v1.{uid}`，值為舊資料與訪客資料的完整來源指紋。伺服器確認成功才記錄；相同來源之後不再提示或自動匯入，避免刪除的法術復活。另一台裝置有自己的來源與紀錄；舊頁面或訪客資料改變後會再次提示，仍須玩家確認。原始 key 在相容期內不刪除；結束相容期須先完成跨裝置、舊版 PWA 與復原驗收，再另訂清理流程。
-
-離線版僅保留頁面內的待同步操作與 Firebase 記憶體快取，不啟用跨重新啟動的持久化佇列。畫面區分載入、快取、尚未同步、已同步與錯誤；失敗後可手動重試，恢復連線時也會重試。離開有待同步操作的頁面會要求確認；關閉／重新整理後未提交操作可能遺失。登出／切換帳號會解除訂閱並取消舊佇列；已送出的交易可能仍完成於原帳號文件，不會改寫新帳號。
-
-`spellbookSyncEnabled` 已在正式環境開啟，白名單為空代表所有會員可用；若改為 `false`，會員畫面會明確顯示同步停用且不展示訪客備份為雲端資料。已依序部署 Rules／前端，完成專用帳號跨瀏覽器驗收及正式停用演練。`dataWritesEnabled: false` 會暫停所有法術書寫入並保留當頁待同步操作；重新啟用後可按重試。停用同步時保留雲端與本機來源；回退應保留此停用提示，不應直接回退到僅使用舊 key 的前端。PWA cache 版本已升級，但既有開啟頁籤仍需重新整理；已完成本機 Chromium／手機模擬與 worker 驗收；正式網域已驗證 PWA v22 與版本化設定載入；資料來源轉移後 worker 升為 v23，僅額外快取兩個公開 catalog URL，不快取私人 Firebase 請求。Cloudflare 對 JavaScript 的快取可達 4 小時，因此每次變更開關都必須同步更新法術頁 `firebase.config.js?v=…` 的版本參數。
-
-玩家匯入方式：請使用原本儲存法術的瀏覽器與網站登入，按「確認合併匯入」，看到「已同步」後再離開。本機原始來源持續保留，相容期沒有截止日期。正式版本、驗收、觀察及復原程序統一見 [法術書上線與回退](docs/spellbook-release.md)，法術來源維護見 [法術資料來源](docs/spell-catalog-storage.md)。
+登入後以自己的雲端法術書為準；未登入時是該瀏覽器的訪客版本。玩家若要合併舊的本機資料，請使用原瀏覽器登入並確認匯入，等畫面顯示「已同步」再離開。維護時勿更換識別碼或清掉舊本機資料；同步、離線狀態與回退細節見 [法術書上線與回退](docs/spellbook-release.md) 和 [設計說明](docs/character-spellbook-design.md)。
 
 ## 法術參考資料來源
 
@@ -291,4 +255,4 @@ python3 shared/scripts/normalize_site_html.py
 
 ## 公開內容圖片遷移
 
-圖片搬移計畫與 checkbox 進度見 [to-do.md](to-do.md)，發布工具、驗收及回退紀錄見 [圖片遷移文件](docs/image-migration/README.md)。2026-11-06 已完成 Melvin／Plus c08 修復與封面／章節清理，並將 PC、神祇、帝王、地圖及其他頁面圖片搬至雲端。地端網站圖片僅保留根目錄 `assets/` 的 35 張與 `campaigns/campaign-logos/` 的六張；本機工作素材與測試 fixture 保留。完整原圖存於私人 Storage，公開圖片不可由客戶端列出或修改。現用清單為 [campaign-current.json](docs/image-migration/campaign-current.json)、[npc-current.json](docs/image-migration/npc-current.json) 與 [site-current.json](docs/image-migration/site-current.json)；發布與驗收見 [完整遷移紀錄](docs/image-migration/site-migration-2026-11-06.md)。
+圖片搬移計畫與 checkbox 進度見 [to-do.md](to-do.md)，發布工具、驗收及回退紀錄見 [圖片遷移文件](docs/image-migration/README.md)。2026-11-06 已完成 Melvin／Plus c08 修復與封面／章節清理，並將 PC、神祇、帝王、地圖及其他頁面圖片搬至雲端。網站仍保留部分本機素材；要看目前實際發布了什麼，以打包白名單和最近一次 Actions 體積摘要為準。完整原圖存於私人 Storage，公開圖片不可由客戶端列出或修改。現用清單為 [campaign-current.json](docs/image-migration/campaign-current.json)、[npc-current.json](docs/image-migration/npc-current.json) 與 [site-current.json](docs/image-migration/site-current.json)；發布與驗收見 [完整遷移紀錄](docs/image-migration/site-migration-2026-11-06.md)。
