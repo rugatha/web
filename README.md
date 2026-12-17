@@ -2,15 +2,15 @@
 
 Rugatha Web 是 Rugatha 世界觀、團錄與社群工具的官方網站。前端以原生 `HTML / CSS / JavaScript` 製作並由 GitHub Pages 提供；會員登入、個人資料、收藏、QA、角色卡與圖片儲存則整合 Firebase Authentication、Cloud Firestore 與 Cloud Storage。
 
-正式網域：
+**正式網站：[rugatha.com](https://rugatha.com)** · [GitHub Pages 部署紀錄](../../actions/workflows/pages.yml)
 
-- `https://rugatha.com`
+種族頁仍在準備，尚未納入首頁導覽。頁面或素材已存在於 repo，不等於已正式開放。
 
 ## 先找對入口
 
 - [網站與 repo 地圖](docs/maintenance/repository-map.md)：依工作找頁面、來源資料、模板與生成檔。
 - [維護工具](scripts/README.md)、[測試](tests/README.md)、[Pages 部署與體積檢查](docs/maintenance/pages-artifact.md)。
-- 用 Codex 維護時先讀 [AGENTS.md](AGENTS.md)，依頁型選 [發布 skills](.agents/skills/)。
+- 用 VS Code 的 Codex 時，開啟本 repo 並同步目前分支，再依 [AGENTS.md](AGENTS.md) 使用 [頁型發布 skills](.agents/skills/)。想明確指定，可輸入 `$rugatha-site-publishing` 或 `$rugatha-chapter-release`。
 
 ## 本機預覽
 
@@ -20,7 +20,7 @@ Rugatha Web 是 Rugatha 世界觀、團錄與社群工具的官方網站。前�
 npm run dev
 ```
 
-報名頁：`http://localhost:8765/experience/register/`。也可使用 `http://127.0.0.1:8765/experience/register/`。請透過此網址開啟，以正常載入 JSON 與 Firebase 模組；不要直接雙擊 HTML。結束預覽時按 `Ctrl+C`。
+開啟 [本機首頁](http://127.0.0.1:8765/) 或 [報名頁](http://127.0.0.1:8765/experience/register/)。不要直接雙擊 HTML，以免 JSON 和模組載入失敗。結束預覽按 `Ctrl+C`。這是靜態預覽，不用它提交正式報名或測試真實會員寫入。
 
 體驗團快報訂閱／退訂另提供 demo Firebase 預覽：`npm run dev:newsletter`，開啟 `http://127.0.0.1:8766/experience/subscribe/`。需先安裝 `functions/` dependencies 與 Java 21；本機試用、測試及正式部署步驟見 [快報設定說明](docs/experience-newsletter-setup.md)。
 
@@ -51,7 +51,7 @@ npm run dev
 
 ## 技術與部署
 
-本專案沒有自建 application server，也沒有前端 build step。頁面直接由瀏覽器載入 HTML、CSS、JavaScript、JSON、CSV 與圖片資源；需要登入或持久化的功能使用 Firebase managed services。
+本專案沒有自建 application server，也不靠前端 bundler；正式部署仍有資料生成、打包與驗證步驟。頁面直接由瀏覽器載入 HTML、CSS、JavaScript、JSON、CSV 與圖片資源；需要登入或持久化的功能使用 Firebase managed services。
 
 - 前端：原生 HTML / CSS / JavaScript
 - 資料：JSON、JS、CSV 與靜態資源
@@ -74,7 +74,8 @@ GitHub Pages workflow 位於：
 
 1. `main` 分支有更新時自動觸發。
 2. GitHub Actions 重建管理清單、逐章資料及公開的快報通知頁。
-3. 打包網站，檢查正式成品的章節並產出體積摘要，通過後再上傳部署。
+3. 打包網站，對成品執行章節發布檢查；未通過就不部署。Actions Summary 同時列出各區體積與最大檔案。
+4. 以同一個 commit 的 GitHub Actions `deploy` 成功和正式網址驗收為準；推上 `main` 不等於已上線。體積摘要是未壓縮的部署大小，不是單頁載入速度。
 
 ## 目錄結構
 
@@ -228,62 +229,13 @@ python3 shared/scripts/normalize_site_html.py
 
 ## 團錄與章節更新
 
-若更新的是團錄或章節頁，通常要檢查：
-
-1. 團錄正文是否更新在資料檔，而不是直接寫進 HTML：
-   - `campaigns/data/chapter-content.json`
-
-2. 頁面骨架位置是否正確：
-   - `campaigns/pages/**/chpt*.html`
-   - 少數單章節故事可能是 `campaigns/pages/**/index.html`
-   - 頁面應保留 `data-role="chapter-content"` 容器並載入 `campaigns/scripts/chapter-content.js`
-
-3. `chapter-content.json` 的內容格式是否清楚且可維護：
-   - `content.zh` / `content.en` / `content.default` 使用 section 陣列
-   - 每個 section 可有 `date`
-   - 一般段落放在 `paragraphs` 字串陣列
-   - 引言使用 `{ "quote": "...", "cite": "..." }`
-   - 圖片或特殊 HTML 才使用 `{ "html": "..." }`
-
-4. 中英雙語是否完整：
-   - `content.zh`
-   - `content.en`
-   - 單語章節可使用 `content.default`
-
-5. 是否需要同步更新：
-   - `campaigns/data/chapter-nav.json`
-   - `campaigns/data/chapter-titles.json`
-   - `campaigns/data/story-arc-titles.json`
-   - `campaigns/pages/pcs.json`
-   - `campaigns/pages/guest.json`
-   - `campaigns/pages/npcs.json`
-   - `timeline/data/events.json`
-
-6. 若章節圖有新增或替換，請同步檢查：
-   - `campaigns/chapter-banners/`
-   - `campaigns/campaign-banners/`
-   - `campaigns/campaign-logos/`
-   - `shared/rugatha.config.js`
+1. 改 [章節正文 JSON](campaigns/data/chapter-content.json)，不要直接改逐章生成檔。新增頁面時用同類章節作模板；單章 `index.html`、Plus 互動／鎖定章和一般章節的載入方式不同。
+2. 跑 `npm run chapters:build` 重建逐章資料，再跑 `python3 scripts/check-chapter-release.py`。檢查涵蓋 GA4、metadata、模板、導航與資料引用；角色是否真的登場、劇中日期和事件是否應納入時間線，仍須對照正文。
+3. 從故事弧列表點進新章，測前後章、雙語、首圖及人物卡。完整流程見 [章節發布 skill](.agents/skills/rugatha-chapter-release/SKILL.md)；新增故事弧則同查 [故事弧發布 skill](.agents/skills/rugatha-story-arc-release/SKILL.md)。
 
 ## NPC 更新
 
-若更新的是 NPC，通常要檢查：
-
-1. 主資料是否已更新：
-   - `npc/data/characters.json`
-
-2. 個別 NPC 頁面是否已建立或同步修改：
-   - `npc/npc_page/pages/*.html`
-
-3. 若該 NPC 已在團錄中登場，是否同步更新：
-   - `campaigns/pages/npcs.json`
-
-4. 若有新增「命運的抉擇」，是否補上：
-   - `qaZh`
-   - `qaEn`
-
-5. 圖片路徑是否對應到：
-   - NPC 圖片只使用 `npc/data/characters.json` 的雲端網址；現用資產清單見 `docs/image-migration/npc-current.json`。
+先改 [NPC 主資料](npc/data/characters.json)，再比對既有角色頁的雙語靜態介紹、圖片及出演章節。ID、大小寫敏感的檔名和既有連結不要為了改文案而更動。詳見 [NPC 維護入口](npc/README.md) 和 [NPC 發布 skill](.agents/skills/rugatha-npc-release/SKILL.md)。
 
 ## 其他資料更新
 
