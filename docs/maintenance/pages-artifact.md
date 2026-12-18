@@ -32,3 +32,14 @@ node scripts/report-pages-artifact.mjs /tmp/rugatha-after
 - 部署體積不等於一次頁面載入、傳輸量或速度。動手縮圖或調整載入前，先量實際入口在冷快取與回訪時下載了什麼、哪個資源拖延畫面。
 - 優先維持逐章資料、既有縮圖／閱讀圖分流、公開 Storage 路徑、回訪及離線相容性。大檔不代表沒人用，不因排行榜直接刪除或搬動。
 - 任何正式路徑、Firebase 權限、快取或會影響報名／會員行為的變更，另做針對性驗收。頁面正常開啟不代表所有後端操作都已實測。
+
+## 搜尋與社群預覽描述
+
+Pages 白名單打包後，部署流程會在暫存產物執行
+`python3 scripts/update-search-descriptions.py --root <暫存目錄>`。
+入口頁用符合搜尋目的的中英文描述，並同步該頁已有的 Open Graph／Twitter 描述。
+團錄、角色、地點詳情則保留頁面原本的名稱和內容，只在適用處補上 Rugatha 的 D&D／TRPG 脈絡。
+自訂文案可在搜尋描述工具的入口對照表更新；詳情頁仍以來源描述為基礎。
+不要新增 meta keywords；`noindex` 頁、登入工具、私人內容及未上線的種族頁不在這個流程的推廣範圍。
+此步驟不改 URL、canonical、頁面標題或內文。單元測試：
+`python3 -B tests/test_search_descriptions.py`。
