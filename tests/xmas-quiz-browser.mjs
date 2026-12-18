@@ -112,8 +112,8 @@ try {
       await p.getByText('公布解答', { exact: true }).waitFor();
       const rows = p.locator('.reveal .response');
       assert.equal(await rows.count(), n === 17 ? 3 : 2);
-      assert.match(await rows.first().textContent(), /Player A.*綠手套/);
-      assert.match(await rows.last().textContent(), /Player B.*紅手套/);
+      assert.match(await rows.first().textContent(), /Player A.*綠襪/);
+      assert.match(await rows.last().textContent(), /Player B.*紅襪/);
       if (n === 1) {
         assert.equal(await rows.first().locator('.lines').textContent(), q.answerKey[0][0]);
         assert.equal(await rows.last().locator('.lines').textContent(), q.options.find(v => v !== q.answerKey[0][0]));
@@ -190,10 +190,10 @@ try {
     if (n === 19) await one.getByText('+6', { exact: true }).waitFor();
   }
   await click(host, 'next');
-  await screen.getByText('恭喜綠手套奪得冠軍！').waitFor();
+  await screen.getByText('恭喜綠襪奪得冠軍！').waitFor();
   await check(screen, 'final');
   // The projector can render the final scores before the host request finishes.
-  await host.getByText('恭喜綠手套奪得冠軍！').waitFor();
+  await host.getByText('恭喜綠襪奪得冠軍！').waitFor();
   await host.locator('main:not([inert]) #review').selectOption('1');
   await host.getByText('第 1 題 · 排行榜').waitFor();
   host.once('dialog', dialog => dialog.accept());

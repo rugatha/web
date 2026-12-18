@@ -60,7 +60,7 @@ dialog .qr { max-width: 100% }
 .t1 { color: #f6b91e; --thread: #854019 }
 .t2 { color: #be2738; --thread: #fff2cd }
 .t3 { color: #fffef4; --thread: #427269 }
-.mitten { width: 3em; flex: none; transform: rotate(-10deg); filter: drop-shadow(1px 3px 1px #2d211829) }
+.stocking { width: 3em; flex: none; transform: rotate(-10deg); filter: drop-shadow(1px 3px 1px #2d211829) }
 .dot { background: currentColor; width: 1em; height: 1em; border-radius: 50%; box-shadow: inset 0 0 0 1px #65492344; flex: none }
 .name { overflow-wrap: anywhere; gap: .42em; font-weight: bold }
 button, input, textarea, select, .ghost {
@@ -89,7 +89,7 @@ input[type=radio] { position: absolute; width: 1px; height: 1px; min-height: 0; 
 .teams, .options, .controls { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; margin-top: .6em }
 .team, .options > * { background: #faf0dc; border: 1px solid var(--line); border-radius: 13px; margin: 0; position: relative }
 .team { display: grid; grid-template-columns: 1fr auto; align-items: center; justify-items: center; padding: .65em; gap: 0 .2em }
-.team .mitten { grid-row: span 2; width: clamp(44px, 14vw, 74px) }
+.team .stocking { grid-row: span 2; width: clamp(44px, 14vw, 74px) }
 .team small { align-self: start }
 .team b { align-self: end }
 .team:has(:checked) { box-shadow: inset 0 0 0 2px var(--ink); background: #e0eddf }
@@ -119,7 +119,7 @@ aside .between label { font-size: .82em }
 .score-hint { font-size: .9em; color: #645e4e }
 .award button { min-width: 6em }
 aside [data-action="suggest"] { text-decoration: underline; text-underline-offset: 4px; font-size: .9em }
-.award .mitten { width: 2.4em }
+.award .stocking { width: 2.4em }
 .award :last-child { margin-left: auto; padding: .4em 1em }
 .solution { margin-top: 1em; background: #e7eddf; border-radius: 12px; padding: 1em; overflow-wrap: anywhere }
 .lines { white-space: pre-line; overflow-wrap: anywhere }
@@ -177,7 +177,7 @@ aside [data-action="suggest"] { text-decoration: underline; text-underline-offse
   .kicker { font-size: .72rem }
   .team { padding: .65em .45em }
   .rank { gap: .36em; padding: .55em .3em; font-size: 1em }
-  .rank .mitten { width: 2.4em }
+  .rank .stocking { width: 2.4em }
   .options > * { padding: .68em }
   .meta, .status { font-size: .87em }
   .response { flex-wrap: wrap }
@@ -211,7 +211,7 @@ aside [data-action="suggest"] { text-decoration: underline; text-underline-offse
   header { padding-block: .65rem }
 }
 .team:has(:disabled) { background: #ece7dc; cursor: not-allowed; color: #716b5e }
-.team:has(:disabled) .mitten { opacity: .45 }
+.team:has(:disabled) .stocking { opacity: .45 }
 .team:has(:disabled) small, #availability { color: var(--red) }
 #availability:empty { display: none }
 .ready { color: #126246; font-weight: 700 }

@@ -6,7 +6,7 @@ const host = params.has('host');
 const screen = !host && params.has('screen');
 const playing = !host && !screen;
 const room = params.get('room');
-const teamNames = ['綠手套', '黃手套', '紅手套', '白手套'];
+const teamNames = ['綠襪', '黃襪', '紅襪', '白襪'];
 const typeNames = { choice: '選擇題', text: '詳答題', order: '排序題', buzz: '搶答題' };
 const phaseNames = { open: '作答中', closed: '已截止', solution: '解答', responses: '作答狀況', board: '排行榜', final: '頒獎' };
 const main = document.querySelector('main');
@@ -30,13 +30,13 @@ const members = i => state.players.filter(p => p.team === i);
 const timeLeft = () => Math.max(0, Math.ceil((state.end - Date.now() - clockOffset) / 1000));
 const visibleName = p => `<span class="name"><i class="dot t${p.team}"></i>${esc(p.name)}</span>`;
 
-function mitten(i) {
-  return `<svg class="mitten t${i}" aria-hidden="true" viewBox="0 0 100 112" fill="currentColor">
-    <path stroke="#402009" stroke-opacity=".14" stroke-width="2" d="M27 91 7 55C-4 33 14 24 25 39L29 45V30C29 -5 85 -5 85 30V51Q85 69 76 91Z"/>
-    <g fill="none" stroke="var(--thread)" stroke-width="3" stroke-linecap="round">
-      <path d="M31 25h52M31 20h51M23 77h56M57 34v33M43 42l28 17M71 42 43 59M51 37l6 5 6-5M51 64l6-5 6 5M43 48l7-2-2-7M66 62l-2-7 7-1M66 39l-2 7 7 2M43 54l7 1-2 7"/>
-    </g><rect x="21" y="84" width="60" height="23" rx="7" stroke="#402009" stroke-opacity=".2" stroke-width="2"/>
-    <path d="M30 88v15m7 0V88m7 0v15m7 0V88m7 0v15m7 0V88m7 0v15" stroke="var(--thread)" stroke-width="3" opacity=".5"/>
+function stocking(i) {
+  return `<svg class="stocking t${i}" aria-hidden="true" viewBox="0 0 100 112" fill="currentColor">
+    <path stroke="#402009" stroke-opacity=".24" stroke-width="2" d="M46 22h39v42c0 12-5 21-17 28l-33 15c-12 5-25-1-28-13-3-10 2-19 12-24l24-12c2-1 3-3 3-6Z"/>
+    <path fill="var(--thread)" opacity=".32" d="M85 62c-13 0-24 9-24 22l1 11 6-3c12-7 17-16 17-28ZM16 72c11 2 18 12 15 23l-3 13c-9 1-18-5-21-14-3-9 1-17 9-22Z"/>
+    <path fill="none" stroke="var(--thread)" stroke-width="2.8" stroke-linecap="round" d="M65 35v22M55 40l20 12m0-12L55 52m10-14-4-3m4 3 4-3m-4 19-4 3m4-3 4 3"/>
+    <rect x="40" y="7" width="51" height="19" rx="5" fill="var(--thread)" stroke="#402009" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M48 11v11m7-11v11m7-11v11m7-11v11m7-11v11m7-11v11" fill="none" stroke="currentColor" stroke-width="2" opacity=".42"/>
   </svg>`;
 }
 
@@ -60,16 +60,16 @@ function invite() {
 function enter() {
   return `<section class="paper enter">${title('分組問答賽')}
     <form id="join"><label>你的暱稱<input name="name" value="${esc(me?.name || '')}" placeholder="輸入大家認得的名字" required maxlength="16" autocomplete="off"></label>
-      <fieldset><legend>每隊限一支手機，請選擇手套</legend><div class="teams">
+      <fieldset><legend>每隊限一支手機，請選擇聖誕襪</legend><div class="teams">
       ${teamNames.map((name, i) => `<label class="team"><input type="radio" name="team" value="${i}" required ${me?.team === i ? 'checked' : ''}>
-        ${mitten(i)}<b>${name}</b><small data-size="${i}"></small></label>`).join('')}
+        ${stocking(i)}<b>${name}</b><small data-size="${i}"></small></label>`).join('')}
       </div></fieldset>
       <small id="availability" role="status"></small>
       <button class="primary wide">${me ? '確認更改' : '加入遊戲'}　→</button>
     </form></section>`;
 }
 
-function updateGloves() {
+function updateStockings() {
   const form = document.querySelector('#join');
   if (!form) return;
   let taken = false;
@@ -85,13 +85,13 @@ function updateGloves() {
   }
   const full = !form.querySelector('[name=team]:enabled');
   form.querySelector('button').disabled = full;
-  form.querySelector('#availability').textContent = full ? '四隻手套都已有人使用。' :
-    taken ? '這隻手套剛被選走了，請改選其他顏色。' : '';
+  form.querySelector('#availability').textContent = full ? '四隻聖誕襪都已有人使用。' :
+    taken ? '這隻聖誕襪剛被選走了，請改選其他顏色。' : '';
 }
 
 function roster() {
   return `<div class="roster">${teamNames.map((name, i) =>
-    `<div>${mitten(i)}<div><strong>${name}</strong><p>${members(i).map(p => esc(p.name)).join('、') || '等待隊員加入'}</p></div><b>${members(i).length} 人</b></div>`).join('')}</div>`;
+    `<div>${stocking(i)}<div><strong>${name}</strong><p>${members(i).map(p => esc(p.name)).join('、') || '等待隊員加入'}</p></div><b>${members(i).length} 人</b></div>`).join('')}</div>`;
 }
 
 function lobby() {
@@ -227,7 +227,7 @@ function board() {
     ${final ? '' : personalResult()}
     ${final ? `<h2>恭喜${winners.map(i => teamNames[i]).join('、')}${winners.length > 1 ? '並列' : '奪得'}冠軍！</h2>` : ''}
     ${sorted.map(i => `<div class="rank ${winners.includes(i) ? 'first' : ''}">
-      <em>${sorted.findIndex(n => totals[n] === totals[i]) + 1}</em>${mitten(i)}<b>${teamNames[i]}</b>
+      <em>${sorted.findIndex(n => totals[n] === totals[i]) + 1}</em>${stocking(i)}<b>${teamNames[i]}</b>
       <span>${!final ? '+' + scores[i] : ''}</span><strong>${totals[i]} 分</strong></div>`).join('')}
     ${playing ? '<footer>' + (final ? '聖誕快樂！' : '等待主持人繼續') + '</footer>' : ''}</section>`;
 }
@@ -245,7 +245,7 @@ function scoring() {
       ${teamNames.map((name, i) => {
         const player = members(i)[0];
         const done = player && state.submitted.includes(player.id);
-        return `<div class="award">${mitten(i)}<b>${name}</b><span class="${done ? 'ready' : ''}">${!player ? '未加入' : done ? '✓ 已送出' : '作答中'}</span></div>`;
+        return `<div class="award">${stocking(i)}<b>${name}</b><span class="${done ? 'ready' : ''}">${!player ? '未加入' : done ? '✓ 已送出' : '作答中'}</span></div>`;
       }).join('')}
       ${button('close', '截止作答', 'primary wide')}
       <small>截止時會公布解答與各隊答案，並自動計分。</small></aside>`;
@@ -267,7 +267,7 @@ function scoring() {
     <h3>${open ? '先選得分隊伍' : scored ? '本題得分' : '本題給分'}</h3>
     ${open ? `<p class="score-hint">${buzzing ? (locations ? '重開會保留已選地點數。' : '答錯就重開，答對請選隊後再截止。') : ''}${hint}截止時會公布解答並計分。</p>` : `<p class="score-hint">${hint}</p>
     ${suggestedScores ? button('suggest', '套用建議分數', 'plain', draft.every((v, i) => v === suggestedScores[i])) : ''}`}
-    ${teamNames.map((name, i) => `<div class="award">${mitten(i)}<b>${name}</b>
+    ${teamNames.map((name, i) => `<div class="award">${stocking(i)}<b>${name}</b>
       ${q.units ? `<select aria-label="${name}答對數" data-team="${i}">
       ${legacyScore(draft[i]) ? `<option selected disabled>原得 ${draft[i]} 分</option>` : ''}
       ${Array.from({ length: q.units + 1 }, (_, n) => `<option value="${n * q.points}" ${draft[i] === n * q.points ? 'selected' : ''}>${n} ${locations ? '處' : '項'}　+${n * q.points} 分</option>`).join('')}</select>` :
@@ -280,7 +280,7 @@ function scoring() {
 }
 
 function showError(message) {
-  notice.textContent = message;
+  notice.textContent = String(message).replaceAll('手套', '聖誕襪');
   notice.hidden = !message;
 }
 notice.onclick = () => showError('');
@@ -307,7 +307,7 @@ function render(force = false) {
     else main.innerHTML = ranking ? board() : question();
     drawOrder();
   }
-  updateGloves();
+  updateStockings();
   const count = document.querySelector('[data-count]');
   if (count) count.textContent = state.buzzRound ? '第 ' + state.buzzRound + ' 輪搶答' :
     (state.submitted?.length || 0) + ' / ' + state.players.length + ' 隊已' + (state.question.type === 'buzz' ? '搶答' : '作答');
@@ -388,7 +388,7 @@ main.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(event.target);
   if (event.target.id === 'join') {
-    if (!data.has('team')) return showError('請選擇可加入的手套');
+    if (!data.has('team')) return showError('請選擇可加入的聖誕襪');
     return command('join', { name: data.get('name'), team: +data.get('team') });
   }
   const q = state.question;
