@@ -4,32 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#153f34">
-  <title>Rugatha 小學堂｜聖誕分組問答賽</title>
-  <meta name="description" content="選一隻聖誕襪，加入 Rugatha 小學堂的分組問答賽！">
+  <title>Rugatha 小學堂｜聖誕問答・單人版</title>
+  <meta name="description" content="自己玩 Rugatha 聖誕小學堂的 20 道題：先想想，再翻開答案。不用分組或登入。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://rugatha.com/experience/xmas/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rugatha">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="zh_TW">
-  <meta property="og:title" content="Rugatha 小學堂｜聖誕分組問答賽">
-  <meta property="og:description" content="選一隻聖誕襪，加入 Rugatha 小學堂的分組問答賽！">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Rugatha 小學堂｜聖誕問答・單人版">
+  <meta property="og:description" content="自己玩 Rugatha 聖誕小學堂的 20 道題：先想想，再翻開答案。不用分組或登入。">
   <meta property="og:url" content="https://rugatha.com/experience/xmas/">
   <meta property="og:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rugatha 小學堂｜聖誕分組問答賽">
-  <meta name="twitter:description" content="選一隻聖誕襪，加入 Rugatha 小學堂的分組問答賽！">
+  <meta name="twitter:title" content="Rugatha 小學堂｜聖誕問答・單人版">
+  <meta name="twitter:description" content="自己玩 Rugatha 聖誕小學堂的 20 道題：先想想，再翻開答案。不用分組或登入。">
   <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
-  <link rel="stylesheet" href="./quiz.css?v=20261218-stockings">
+  <link rel="stylesheet" href="./quiz.css?v=20261220-solo">
 </head>
 <body>
   <header>
     <span class="wordmark">✦　Rugatha <i>Christmas Party</i></span>
-    <nav aria-label="場次資訊"></nav>
+    <nav aria-label="小學堂導覽"></nav>
   </header>
-  <main><section class="paper"><p>選一隻聖誕襪，加入 Rugatha 小學堂的分組問答賽！</p>正在連線…</section></main>
+  <main id="quiz-main">
+    <section class="paper">
+      <h1>Rugatha 小學堂</h1>
+      <p id="quiz-loading" role="status">正在載入聖誕問答…</p>
+      <noscript><p>請啟用 JavaScript，就能逐題翻開答案。</p></noscript>
+    </section>
+  </main>
   <div id="notice" role="alert" hidden></div>
   <dialog><button class="plain" autofocus>關閉 ×</button><div></div></dialog>
-  <script type="module" src="./app.js?v=20261218-stockings"></script>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const live = document.body.dataset.lan || ['host', 'screen', 'room'].some(key => params.has(key));
+    if (!live) document.body.classList.add('solo');
+    const start = live ? import('./app.js?v=20261218-stockings') : import('./solo.js?v=20261220');
+    start.catch(error => {
+      const status = document.querySelector('#quiz-loading');
+      if (status) status.textContent = '問答載入失敗，請重新整理後再試。';
+      console.error(error);
+    });
+  </script>
 </body>
 </html>

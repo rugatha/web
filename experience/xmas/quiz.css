@@ -227,3 +227,27 @@ aside [data-action="suggest"] { text-decoration: underline; text-underline-offse
 .buzz-status { margin: 1em 0; padding: 1em; background: #f9dda1; border-radius: 12px; overflow-wrap: anywhere }
 .buzz-status h3 { margin: 0; font-size: 1.3em }
 .reopen:enabled { background: var(--ink); color: var(--cream) }
+
+/* Solo recap stays independent of the live scoreboard and sign-in. */
+.solo main { max-width: 720px }
+.solo .heading { margin-bottom: 1.15em }
+.solo .heading p { color: #645e4e; margin-top: .85em }
+.solo-meta { display: flex; align-items: center; justify-content: space-between; gap: .5em }
+.solo-meta label { font-size: .9em; font-weight: bold }
+.solo-meta select { font-size: .9em; max-width: 66%; background: #fffdf5 }
+.solo progress {
+  display: block; width: 100%; height: .55em; margin: .6em 0 1.5em;
+  border: 0; border-radius: 20px; background: #e5dbbf; overflow: hidden;
+}
+.solo progress::-webkit-progress-bar { background: #e5dbbf }
+.solo progress::-webkit-progress-value { background: var(--gold) }
+.solo progress::-moz-progress-bar { background: var(--gold) }
+.solo .prompt { overflow-wrap: anywhere; scroll-margin-block: 1em }
+.solo-choices { display: grid; gap: .4em; padding: 0; list-style: none; margin: .9em 0 }
+.solo-choices li { padding: .5em .85em; background: #faf0dc; border: 1px solid var(--line); border-radius: 11px; overflow-wrap: anywhere }
+.solo-choices.lettered { list-style: upper-alpha inside }
+.solo .solution h3 { margin: 0 0 .35em }
+.solo .solution a { display: inline-block; margin-top: .65em }
+.solo .solution[hidden] { display: none }
+.solo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; margin-top: 1.25em }
+.solo-actions button:not(:disabled):hover { background: #f5edd9 }

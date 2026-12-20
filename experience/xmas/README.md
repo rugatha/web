@@ -1,5 +1,9 @@
 # Rugatha 小學堂
 
+## 單人回顧（官網預設）
+
+`/experience/xmas/` 預設一次顯示一題，可以跳題、看答案或收起答案。不需登入、分組、提交答案或使用 Firebase。題目與解答使用獨立的 `solo-questions.js` 公開摘錄：去掉主持評分、私人名單與私人場地，不引用完整的主持題庫，也不載入舊場次的作答。
+
 ## 現場開場
 
 1. 主持電腦連上現場 Wi-Fi，在專案根目錄執行 `npm run quiz`。開啟 <http://127.0.0.1:8787/?host>，主持台限本機存取。
@@ -14,9 +18,9 @@
 
 區網版使用 HTTP，請在可信任且允許裝置彼此連線的 Wi-Fi 使用。若有多個網卡，請用 `QUIZ_IP=192.168.1.100 npm run quiz` 指定現場電腦實際的區網 IPv4。更換網路後請重啟並重新掃碼。玩家重連時請使用原本瀏覽器與網址。
 
-## 官網模式
+## 官網分組主持模式（相容舊連結）
 
-同一套前端由 Pages 發布至 `/experience/xmas/`，需同步部署 Firebase 的 `xmasQuiz` callable（現有 newsletter codebase）和 `config/firebase/firestore.rules`。請確認部署差異後僅發布需更新的函式與規則。用網站管理員 Google 帳號開啟 `/experience/xmas/?host`，玩家免登入。官網與區網的場次及分數彼此獨立。
+舊的 `?host`、`?room=…`、`?screen` 連結仍用分組前端。分組模式依賴 Firebase 的 `xmasQuiz` callable（現有 newsletter codebase）和 `config/firebase/firestore.rules`。只有分組功能需要修改後端時才另行部署函式或規則；單人版的變更只需部署 Pages。用網站管理員 Google 帳號開啟 `/experience/xmas/?host`，玩家免登入。官網與區網的場次及分數彼此獨立。
 
 同時一個場次。暱稱會出現在隊伍名單，作答內容（含創作）會在截止時提供給持有場次連結的人，勿輸入私人資料。官網場次畫面在最後一次更新 12 小時後停止公開讀取，私人記錄保留到開新場。結束後建議開新場清除資料。完整題庫 `functions/quiz/questions.js` 僅保留在主持電腦與 Firebase Functions，已從公開 Git 和 Pages 排除。換電腦時請私下複製這個檔案，再執行區網版、測試或重新部署問答函式。
 
@@ -24,3 +28,4 @@
 
 - `npm run test:quiz` 執行遊戲規則和本機 Chrome 四視窗測試。
 - `npx firebase emulators:exec --project demo-rugatha-quiz --only firestore "node --test tests/xmas-quiz-firebase.test.mjs"` 檢查 Firestore 權限、12 人同時加入時每種聖誕襪只能有一人成功、四隊同步作答，以及連續兩輪搶答每輪只有一隊成功。
+- `node tests/xmas-solo-browser.mjs` 驗證單人版 20 題、逐題翻答案、鍵盤操作及手機／桌面版面。可用 `SOLO_TEST_URL` 改測正式網址。
