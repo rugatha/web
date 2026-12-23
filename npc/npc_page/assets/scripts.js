@@ -250,11 +250,18 @@ function toRelativePath(targetPath) {
 }
 
 const rootBase = new URL("../../../", window.location.href);
+// Load the graph and its appearance data from the same release as this module.
+const revision = new URL(import.meta.url).searchParams.get("v");
+function appearanceUrl(path) {
+  const url = new URL(path, rootBase);
+  if (revision) url.searchParams.set("v", revision);
+  return url.href;
+}
 const npcAppearanceUrls = {
-  mapping: new URL("campaigns/pages/npcs.json", rootBase).href,
-  config: new URL("shared/rugatha.config.js", rootBase).href,
-  chapterTitles: new URL("campaigns/data/chapter-titles.json", rootBase).href,
-  storyArcTitles: new URL("campaigns/data/story-arc-titles.json", rootBase).href
+  mapping: appearanceUrl("campaigns/pages/npcs.json"),
+  config: appearanceUrl("shared/rugatha.config.js"),
+  chapterTitles: appearanceUrl("campaigns/data/chapter-titles.json"),
+  storyArcTitles: appearanceUrl("campaigns/data/story-arc-titles.json")
 };
 const campaignSortOrder = ["rugatha-main", "plus", "lite", "wilds", "brown", "legends"];
 const appearanceCache = {
@@ -573,7 +580,7 @@ async function renderAppearances(npc) {
         npcAppearanceUrls.storyArcTitles,
         "Story arc title map"
       ),
-      appearanceImagesPromise ||= fetch(new URL("./appearance-images.json", import.meta.url))
+      appearanceImagesPromise ||= fetch(appearanceUrl("npc/npc_page/assets/appearance-images.json"))
         .then((response) => { if (!response.ok) throw new Error("Appearance images unavailable"); return response.json(); })
         .catch(() => ({}))
     ]);
@@ -739,7 +746,7 @@ function stripQuotes(str) {
 
 async function loadCharacters() {
   try {
-    const res = await fetch("../../data/characters.json?v=20261025-npc-cloud-only-1", { cache: "no-store" });
+    const res = await fetch(appearanceUrl("npc/data/characters.json"), { cache: "no-store" });
     const chars = await res.json();
     charactersCache = Array.isArray(chars) ? chars : [];
   } catch (err) {
