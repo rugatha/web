@@ -891,6 +891,16 @@
   {
     "type": "event",
     "era": "new-dranison",
+    "tag": "rugatha-plus",
+    "date": "15051.05.22",
+    "titleZh": "龍恩被封印，台北市議員的旅程落幕",
+    "titleEn": "Ron Is Sealed Away as the Taipei City Councilors’ Journey Ends",
+    "descZh": "喜利以歷代住持的舍利子將巫妖龍恩封印在尖頂寺。米多莉與瑪莉修女自願捨棄肉身，靈魂留在廳堂的玻璃球內，永遠看守龍恩。\n戰後，YHWH 南下大學城，喜利西行返鄉。薩梅爾唱完〈尾聲〉，與酷爆踏上旅途。波直到冬天才告別留在尖頂寺的蘿琳，動身前往娜塔莎港。",
+    "descEn": "Siri used the relics of past abbots to seal the lich Ron inside Peak Temple. Midori and Sister Mari willingly gave up their bodies. Their souls remain in the glass sphere in the hall, guarding Ron forever.\nIn the aftermath, YHWH headed south for the Great Citadel and Siri went west toward home. Samael sang “Epilogue” and took to the road with Kubao. Only in winter did Beau set out for Natasha Harbor, leaving Roline at Peak Temple."
+  },
+  {
+    "type": "event",
+    "era": "new-dranison",
     "titleZh": "抵達覆羽莊園",
     "titleEn": "Arriving the Feathered Estate",
     "tag": "rugatha-lite",

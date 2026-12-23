@@ -227,6 +227,15 @@
       parent: "plus"
     },
 
+    {
+      id: "plus-epilogue",
+      standalone: true,
+      label: "Epilogue",
+      title: "Epilogue 尾聲",
+      level: 3,
+      parent: "plus"
+    },
+
     // ===== Rugatha Lite =====
     {
       id: "lite",
@@ -680,6 +689,13 @@
         url: "../plus-c08/chpt08.html"
       }
     ],
+    "plus-epilogue": [
+      {
+        id: "plus-epilogue-chpt01",
+        title: "Epilogue",
+        url: "../epilogue/"
+      }
+    ],
     "lite-c05": [
       {
         id: "lite-c05-chpt01",
@@ -1129,6 +1145,7 @@
     "plus-c08-chpt01": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-01%2Fthumb-638bd2ad.webp?alt=media",
     "plus-c08-chpt06": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-06%2Fthumb-94a87d89.webp?alt=media",
     "plus-c08-chpt07": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-07%2Fthumb-a827fd70.webp?alt=media",
+    "plus-epilogue-chpt01": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fepilogue%2Fchapter-01%2Fthumb-e44b0664.webp?alt=media",
     "plus-c08-chpt08": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-08%2Fthumb-f423a195.webp?alt=media",
     "plus-c08-chpt05": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-05%2Fthumb-71bf8392.webp?alt=media",
     "plus-c08-chpt04": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fc08%2Fchapter-04%2Fthumb-2d912d2e.webp?alt=media",
@@ -1273,6 +1290,7 @@
     "plus-c06": "../rugatha-plus/plus-c06/",
     "plus-c07": "../rugatha-plus/plus-c07/",
     "plus-c08": "../rugatha-plus/plus-c08/",
+    "plus-epilogue": "../rugatha-plus/epilogue/",
     "lite-c06": "../rugatha-lite/lite-c06/",
     "lite-c07": "../rugatha-lite/lite-c07/",
     "lite-c08": "../rugatha-lite/lite-c08/",

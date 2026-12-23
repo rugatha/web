@@ -4,13 +4,19 @@ import { mkdtemp, symlink, rm, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { assetId, referenceCandidates, outsideDirectory, root, npcSourceFor, imageBucket, publicImageUrl, prepare, sha256, imageInfo } from '../scripts/image-assets.mjs';
+import { assetId, referenceCandidates, outsideDirectory, root, npcSourceFor, imageBucket, publicImageUrl, readableImageObject, prepare, sha256, imageInfo } from '../scripts/image-assets.mjs';
 
 test('resolve image references including encoded names, nested paths and shared runtime bases', () => {
   assert.deepEqual(referenceCandidates('https://rugatha.com/npc/individual_pics/Alfie%20Fuller.jpeg', 'npc/index.html'), ['npc/individual_pics/Alfie Fuller.jpeg']);
   assert.ok(referenceCandidates('../../../../campaigns/chapter-banners/rugatha-c01-chpt01.png', 'campaigns/pages/rugatha/rugatha-c01/chpt01.html').includes('campaigns/chapter-banners/rugatha-c01-chpt01.png'));
   assert.ok(referenceCandidates('../chapter-banners/rugatha-c01-chpt01.png', 'shared/rugatha.config.js').includes('campaigns/chapter-banners/rugatha-c01-chpt01.png'));
   assert.deepEqual(referenceCandidates('https://example.com/image.png', 'npc/index.html'), []);
+});
+
+test('a single-chapter epilogue has a readable Storage path', () => {
+  const id = assetId('campaigns/chapter-banners/plus-epilogue-chpt01.png');
+  assert.equal(readableImageObject('chapters', id, 'a'.repeat(64), 'reading'),
+    'public-images/chapters/plus/epilogue/chapter-01/reading-aaaaaaaa.webp');
 });
 
 test('stable asset IDs distinguish names that normalize to the same slug', () => {

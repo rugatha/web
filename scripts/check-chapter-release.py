@@ -114,7 +114,15 @@ console.log(JSON.stringify(ctx.RUGATHA_CONFIG.graph.data.filter(x => x.level ===
         path = file.relative_to(root).as_posix()
         url = f'{HOST}/{path}'
         canonical = url.removesuffix('index.html') if file.name == 'index.html' else url
-        cid = file.parent.name if file.name == 'index.html' else f'{file.parent.name}-{file.stem}'
+        arc_id = file.parent.name
+        cid = arc_id if file.name == 'index.html' else f'{arc_id}-{file.stem}'
+        # A standalone article may have distinct chapter, story arc and directory names.
+        if file.name == 'index.html' and doc.body.get('data-chapter-content-id'):
+            cid = doc.body['data-chapter-content-id']
+            arc_id = doc.body.get('data-arc') or arc_id
+            require(bodies.get(cid, {}).get('source') == path, path, f'wrong source page for {cid}')
+            require(urljoin(url, graph.get(cid, {}).get('url') or '') == canonical,
+                    path, f'standalone chapter {cid} must link to {canonical}')
         require(cid not in seen, path, f'duplicate chapter ID {cid}')
         seen[cid] = path
         require(bool(doc.title.strip()), path, 'missing HTML title')
@@ -161,10 +169,10 @@ console.log(JSON.stringify(ctx.RUGATHA_CONFIG.graph.data.filter(x => x.level ===
                 path, f'missing bilingual title record {cid}')
         require('/campaigns/scripts/chapter-nav.js' in scripts, path, 'missing chapter navigation loader')
         expected_arc = '/' + file.parent.relative_to(root).as_posix() + '/'
-        require(nav.get(cid, {}).get('story-arc', {}).get('id') == file.parent.name
+        require(nav.get(cid, {}).get('story-arc', {}).get('id') == arc_id
                 and nav.get(cid, {}).get('story-arc', {}).get('url') == expected_arc,
                 path, f'chapter-nav story arc must link to {expected_arc}')
-        require(graph.get(cid, {}).get('url') and graph[cid].get('parent') == file.parent.name,
+        require(graph.get(cid, {}).get('url') and graph[cid].get('parent') == arc_id,
                 path, 'chapter is not registered under its story arc in shared/rugatha.config.js')
         for role, mapping in cast.items():
             if cid in mapping:

@@ -14,7 +14,7 @@ export function readableImageObject(category, id, sha, variant, extension = 'web
   if (!/^[a-f0-9]{64}$/.test(sha)) throw new Error('Invalid image checksum');
   let parts;
   if (category === 'arcs' || category === 'chapters') {
-    const match = id.replace(/-[a-f0-9]{10}$/, '').match(/^([a-z]+)-([a-z]+\d+(?:-\d+)?)(?:-chpt([\d_-]+))?$/);
+    const match = id.replace(/-[a-f0-9]{10}$/, '').match(/^([a-z]+)-([a-z]+\d+(?:-\d+)?|epilogue)(?:-chpt([\d_-]+))?$/);
     if (!match || (category === 'chapters') !== !!match[3]) throw new Error(`Invalid campaign image ID: ${id}`);
     parts = [match[1], match[2], ...(match[3] ? [`chapter-${match[3]}`] : [])];
   } else if (category === 'npcs') parts = [id.replace(/-[a-f0-9]{10}$/, '')];

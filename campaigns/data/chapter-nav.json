@@ -875,6 +875,15 @@
       "url": "/campaigns/pages/rugatha-plus/plus-c08/"
     },
     "prev-chapter": "plus-c08-chpt07",
+    "next-chapter": "plus-epilogue-chpt01"
+  },
+  "plus-epilogue-chpt01": {
+    "story-arc": {
+      "id": "plus-epilogue",
+      "standalone": true,
+      "url": "/campaigns/pages/rugatha-plus/epilogue/"
+    },
+    "prev-chapter": "plus-c08-chpt08",
     "next-chapter": null
   }
 }

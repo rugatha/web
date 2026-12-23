@@ -142,10 +142,12 @@ def load_related_character_data() -> dict[str, object]:
     return _RELATED_CHARACTER_CACHE
 
 
-def chapter_key_from_path(relative_path: str) -> str | None:
+def chapter_key_from_path(relative_path: str, content: str) -> str | None:
     path = Path(relative_path)
     if not relative_path.startswith("campaigns/pages/"):
         return None
+    if path.name == "index.html":
+        return extract_match(content, r'<body\b[^>]*\bdata-chapter-content-id="([^"]+)"') or None
     if not re.match(r"chpt[^/]+\.html?$", path.name, flags=re.I):
         return None
     return f"{path.parent.name}-{path.stem.lower()}"
@@ -162,8 +164,8 @@ def arc_key_from_path(relative_path: str) -> str | None:
     return path.parent.name
 
 
-def related_character_names(relative_path: str) -> dict[str, list[str]]:
-    chapter_key = chapter_key_from_path(relative_path)
+def related_character_names(relative_path: str, content: str) -> dict[str, list[str]]:
+    chapter_key = chapter_key_from_path(relative_path, content)
     arc_key = arc_key_from_path(relative_path)
     if not chapter_key and not arc_key:
         return {"pcs": [], "guests": [], "npcs": [], "tags": []}
@@ -276,7 +278,7 @@ def summarize(value: str, max_length: int = 155) -> str:
 
 def infer_description(relative_path: str, content: str, title: str) -> str:
     page_name = get_page_name(relative_path, content, title)
-    related = related_character_names(relative_path)
+    related = related_character_names(relative_path, content)
     character_summary = related_character_summary(related)
 
     if relative_path == "index.html":
@@ -286,7 +288,7 @@ def infer_description(relative_path: str, content: str, title: str) -> str:
     if relative_path in {"campaigns/index.html", "campaigns/pages/index.html"}:
         return "Explore Rugatha campaigns, story arcs, and chapter records across the main line and side stories."
     if relative_path.startswith("campaigns/pages/"):
-        if re.search(r"/chpt[^/]+\.html$", relative_path, flags=re.I):
+        if chapter_key_from_path(relative_path, content):
             return f"Read {page_name}, a Rugatha chapter record with story content, chapter navigation, and related characters.{character_summary}"
         if "story arc" in clean_title(title).lower():
             return f"Explore {page_name}, a Rugatha story arc with overview, chapter navigation, and related campaign context.{character_summary}"
@@ -403,7 +405,7 @@ def normalize_html(file_path: Path) -> bool:
     description = infer_description(relative_path, content, title)
     canonical_url = f"{SITE_ORIGIN}{normalize_canonical_path(relative_path)}"
     has_alternate_locale = has_zh_tw_body_content(content)
-    related = related_character_names(relative_path)
+    related = related_character_names(relative_path, content)
 
     existing_og_image = (
         extract_match(content, r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\'][^>]*>')

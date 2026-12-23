@@ -135,6 +135,7 @@
     // Rugatha Plus
     "plus-c06": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Fplus%2Fc06%2Fthumb-176af930.webp?alt=media",
     "plus-c07": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Fplus%2Fc07%2Fthumb-478e24b8.webp?alt=media",
+    "plus-epilogue": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fepilogue%2Fchapter-01%2Fthumb-e44b0664.webp?alt=media",
     "plus-c08": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Fplus%2Fc08%2Fthumb-dda4ac83.webp?alt=media",
     // Rugatha Lite
     "lite-c06": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Farcs%2Flite%2Fc06%2Fthumb-c0c2b3dc.webp?alt=media",
@@ -943,7 +944,7 @@
   const renderRelatedNpcs = async () => {
     console.log("[NPC] init related NPC render");
     if (!isChapterPage && !arcSegment && !slugSegment) return;
-    const chapterId = isChapterPage && arcSegment ? `${arcSegment}-${lastSegment.replace(/\.html?$/i, "").toLowerCase()}` : null;
+    const chapterId = document.body.dataset.chapterContentId || currentChapterId;
     const npcKeyCandidates = [];
     if (chapterId) npcKeyCandidates.push(chapterId);
     if (arcSegment) npcKeyCandidates.push(arcSegment);
@@ -1077,8 +1078,8 @@
   };
 
   const renderRelatedGuests = async () => {
-    if (!isChapterPage || !arcSegment) return;
-    const chapterId = `${arcSegment}-${lastSegment.replace(/\.html?$/i, "").toLowerCase()}`;
+    const chapterId = document.body.dataset.chapterContentId || currentChapterId;
+    if (!chapterId) return;
     const campaignsPagesBase = campaignsBase
       ? new URL("pages/", campaignsBase).href
       : new URL("../../guest.json", window.location.href).href;

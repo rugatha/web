@@ -622,8 +622,8 @@ async function renderAppearances(npc) {
         resolveChapterUrl(arcEntry.arc, arcEntry.arc), imageUrl(arcImage), "appearance-arc-card"
       ));
 
-      // Legends one-shots stop at the story arc; Dragon's Orb has chapters.
-      if (campaignEntry.campaign.id === "legends" && arcEntry.arc.id !== "legends-os05") {
+      // Standalone stories link straight to the article.
+      if (arcEntry.arc.standalone || (campaignEntry.campaign.id === "legends" && arcEntry.arc.id !== "legends-os05")) {
         arcWrap.classList.add("appearance-arc--standalone");
         campaignBlock.appendChild(arcWrap);
         return;

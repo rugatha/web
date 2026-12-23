@@ -236,7 +236,7 @@
         item.appendChild(link);
         chapters.appendChild(item);
       });
-      card.appendChild(chapters);
+      if (arcEntry.chapters.length) card.appendChild(chapters);
 
       list.appendChild(card);
     });
@@ -436,6 +436,7 @@
           byArc.set(arcId, group);
           grouped.push(group);
         }
+        if (arcInfo.standalone) return;
         byArc.get(arcId).chapters.push({
           id: chapterId,
           url: resolveChapterUrl(chapterId),

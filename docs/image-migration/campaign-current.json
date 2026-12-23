@@ -7016,6 +7016,51 @@
           "cacheControl": "public, max-age=31536000, immutable"
         }
       }
+    },
+    {
+      "source": "campaigns/chapter-banners/plus-epilogue-chpt01.png",
+      "id": "plus-epilogue-chpt01-197003430f",
+      "category": "chapters",
+      "entityIds": [
+        "plus-epilogue-chpt01"
+      ],
+      "original": {
+        "bytes": 3163735,
+        "sha256": "f503ee337eb9b910157c486c461d80ec7dcd35ac2595ce8d14e0df63e0c93560",
+        "width": 1672,
+        "height": 941,
+        "archive": {
+          "object": "image-originals/chapters/plus/epilogue/chapter-01/original-f503ee33.png",
+          "sha256": "f503ee337eb9b910157c486c461d80ec7dcd35ac2595ce8d14e0df63e0c93560",
+          "bytes": 3163735,
+          "contentType": "image/png",
+          "cacheControl": "private, no-store",
+          "storageClass": "STANDARD",
+          "generation": "1798030312344174"
+        }
+      },
+      "variants": {
+        "thumb": {
+          "object": "public-images/chapters/plus/epilogue/chapter-01/thumb-e44b0664.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fepilogue%2Fchapter-01%2Fthumb-e44b0664.webp?alt=media",
+          "sha256": "e44b0664d845d5f16c253c55d54cb1f33697b8b394658076e381dc341f0f918c",
+          "bytes": 40326,
+          "width": 480,
+          "height": 270,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        },
+        "reading": {
+          "object": "public-images/chapters/plus/epilogue/chapter-01/reading-d1ebdcf9.webp",
+          "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fchapters%2Fplus%2Fepilogue%2Fchapter-01%2Freading-d1ebdcf9.webp?alt=media",
+          "sha256": "d1ebdcf943bfa96a979f856754814c18cde0c9ef5740ed920e1a43379dce93b7",
+          "bytes": 308470,
+          "width": 1600,
+          "height": 900,
+          "contentType": "image/webp",
+          "cacheControl": "public, max-age=31536000, immutable"
+        }
+      }
     }
   ]
 }

@@ -281,6 +281,19 @@
             }
           ],
           "url": "/campaigns/pages/rugatha-plus/plus-c08/"
+        },
+        {
+          "id": "plus-epilogue",
+          "title": "尾聲",
+          "chapters": 1,
+          "chapterList": [
+            {
+              "id": "plus-epilogue-chpt01",
+              "title": "尾聲",
+              "url": "/campaigns/pages/rugatha-plus/epilogue/"
+            }
+          ],
+          "url": "/campaigns/pages/rugatha-plus/epilogue/"
         }
       ]
     },

@@ -58,7 +58,7 @@
       );
     if (alreadyLoaded) return;
     const script = document.createElement("script");
-    script.src = new URL("../../../scripts/detail.js?v=20261104-plus-c08-2", window.location.href).href;
+    script.src = versionedUrl("scripts/detail.js", campaignsBase);
     script.defer = true;
     script.dataset.name = "campaign-detail-loader";
     document.head.appendChild(script);
@@ -162,6 +162,7 @@
       prev: { zh: "上一章節", en: "Last Chapter" },
       next: { zh: "下一章節", en: "Next Chapter" },
       arc: { zh: "故事弧", en: "Story Arc" },
+      arcs: { zh: "故事弧列表", en: "Story Arcs" },
       noChapter: { zh: "沒有章節", en: "No chapter" }
     };
     const getLocalizedTitle = (item) => {
@@ -185,7 +186,7 @@
 
     const pathParts = window.location.pathname.split("/").filter(Boolean);
     const pagesIdx = pathParts.indexOf("pages");
-    const arcIdFromPath = pagesIdx >= 0 ? pathParts[pagesIdx + 2] : "";
+    const arcIdFromPath = document.body.dataset.arc || (pagesIdx >= 0 ? pathParts[pagesIdx + 2] : "");
     if (!arcIdFromPath) return;
 
     // Skip nav for Rugatha Legends chapters except legends-os05
@@ -214,7 +215,9 @@
 
     const lastSegment = pathParts[pathParts.length - 1] || "";
     const chapterFromPath = lastSegment.match(/^(chpt[^/.]+)\.html?$/i);
-    const chapterIdFromPath = chapterFromPath ? `${targetArc.id}-${chapterFromPath[1].toLowerCase()}` : null;
+    const chapterIdFromPath = document.body.dataset.chapterContentId ||
+      (chapterFromPath ? `${targetArc.id}-${chapterFromPath[1].toLowerCase()}` : null);
+    const standalone = targetArc.standalone;
     const currentPath = normalizePath(window.location.href);
 
     let currentChapter =
@@ -310,7 +313,8 @@
       const displayArc = primaryMeta?.arc || fallbackArc;
 
       const hasMultiple = !isArc && list.length > 1;
-      const arcHref = isArc ? "./" : "../";
+      // A standalone chapter is its own arc landing page. Return to the series instead.
+      const arcHref = standalone ? "../" : "./";
       const href = isArc
         ? arcHref
         : !hasMultiple && list[0]
@@ -326,8 +330,7 @@
 
       const eyebrow = document.createElement("div");
       eyebrow.className = "chapter-nav__eyebrow";
-      eyebrow.textContent =
-        type === "prev" ? i18n.prev[lang] : type === "next" ? i18n.next[lang] : i18n.arc[lang];
+      eyebrow.textContent = i18n[isArc && standalone ? "arcs" : type][lang];
       wrapper.appendChild(eyebrow);
 
       const meta = document.createElement("div");
@@ -342,7 +345,7 @@
           meta.appendChild(campaignLine);
         }
 
-        if (displayArc) {
+        if (displayArc && !displayArc.standalone) {
           const arcLine = document.createElement("span");
           arcLine.className = "chapter-nav__line";
           arcLine.textContent = getLocalizedArcTitle(displayArc);
@@ -407,7 +410,7 @@
     nav.dataset.role = "chapter-nav";
     nav.appendChild(buildItem("prev", prevChapter, targetArc, campaign));
     nav.appendChild(buildItem("arc", null, targetArc, campaign));
-    nav.appendChild(buildItem("next", nextChapter, targetArc, campaign));
+    if (nextChapter || !standalone) nav.appendChild(buildItem("next", nextChapter, targetArc, campaign));
 
     const placeNav = () => {
       const explicitTarget = document.querySelector("[data-role='chapter-nav-container']");

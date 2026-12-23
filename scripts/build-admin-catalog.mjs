@@ -6,22 +6,30 @@ vm.runInNewContext(await readFile('shared/rugatha.config.js', 'utf8'), { window,
 const titles = JSON.parse(await readFile('campaigns/data/story-arc-titles.json', 'utf8'));
 const chapterTitles = JSON.parse(await readFile('campaigns/data/chapter-titles.json', 'utf8'));
 const campaigns = [];
+const arcOrder = new Map(window.RUGATHA_CONFIG.graph.data
+  .filter(node => node.level === 3).map((node, index) => [node.id, index]));
 for (const campaign of window.RUGATHA_CONFIG.campaigns) {
   const directory = 'campaigns/' + campaign.page.replace(/^\.\//, '').replace(/index.html$/, '');
   const arcs = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (!entry.isDirectory() || !titles[entry.name]) continue;
+    if (!entry.isDirectory()) continue;
     const files = await readdir(directory + entry.name);
     if (!files.includes('index.html')) continue;
     const html = await readFile(directory + entry.name + '/index.html', 'utf8');
+    const arcId = html.match(/<body\b[^>]*\bdata-arc="([^"]+)"/)?.[1] || entry.name;
+    if (!titles[arcId]) continue;
     const chapterFiles = files.filter(file => /^chpt[^/]+\.html$/.test(file)).sort((a,b) => a.localeCompare(b, 'en', { numeric:true }));
     const chapterList = chapterFiles.map(file => {
       const id = entry.name + '-' + file.replace(/\.html$/, '');
       return { id, title: chapterTitles[id]?.zh || chapterTitles[id]?.en || file, url: '/' + directory + entry.name + '/' + file };
     });
-    if (!chapterList.length && html.includes('data-role="chapter-content"')) chapterList.push({ id:entry.name, title:chapterTitles[entry.name]?.zh || titles[entry.name].zh, url:'/' + directory + entry.name + '/' });
-    arcs.push({ id:entry.name, title:titles[entry.name].zh, chapters:chapterList.length, chapterList, url:'/' + directory + entry.name + '/' });
+    if (!chapterList.length && html.includes('data-role="chapter-content"')) {
+      const id = html.match(/\bdata-chapter-content-id="([^"]+)"/)?.[1] || arcId;
+      chapterList.push({ id, title:chapterTitles[id]?.zh || titles[arcId].zh, url:'/' + directory + entry.name + '/' });
+    }
+    arcs.push({ id:arcId, title:titles[arcId].zh, chapters:chapterList.length, chapterList, url:'/' + directory + entry.name + '/' });
   }
+  arcs.sort((a, b) => (arcOrder.get(a.id) ?? arcOrder.size) - (arcOrder.get(b.id) ?? arcOrder.size));
   campaigns.push({ name: campaign.name, status: campaign.nextSession_en === 'Campaign Ended' ? 'closed' : 'active', arcs });
 }
 const result = JSON.stringify({ campaigns }, null, 2) + '\n';
