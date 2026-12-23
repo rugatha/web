@@ -17,7 +17,7 @@ test('Plus opens its bilingual epilogue directly and ends navigation there', asy
   await last.getByText('尾聲').click();
   await expect(page).toHaveURL(epilogue);
   const content = page.locator('[data-role="chapter-content"]');
-  await expect(content.locator('h2:visible')).toHaveText(['YHWH', '喜利', '薩梅爾', '波']);
+  await expect(content.locator('h2:visible')).toHaveText(['YHWH', '喜利', '薩邁爾', '波']);
   await expect(page.locator('.related-pcs__card')).toHaveCount(5);
   await expect(page.locator('.related-npcs__card')).toHaveCount(5);
   await expect(page.locator('#password-gate, .chapter-nav__item--next')).toHaveCount(0);
