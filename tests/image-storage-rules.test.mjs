@@ -9,6 +9,8 @@ const path = `public-images/arcs/rugatha-c01-test/${hash}/reading.webp`;
 const original = `image-originals/arcs/rugatha-c01-test/${hash}/original.png`;
 const signature = `public-images/signatures/sora/${hash}/signature.png`;
 const readable = [
+  'public-images/weapons/longsword/thumb-1234abcd.webp',
+  'public-images/weapons/longsword/reading-1234abcd.webp',
   'public-images/arcs/rugatha/c01/reading-1234abcd.webp',
   'public-images/chapters/rugatha/c01/chapter-01/thumb-1234abcd.webp',
   'public-images/npcs/sora/reading-1234abcd.webp',
@@ -64,6 +66,9 @@ test('public variants are anonymous read-only; listing and app-admin writes fail
 
 test('readable editorial paths allow get but deny list and writes', async () => {
   const storage = environment.unauthenticatedContext().storage();
+  await assertFails(listAll(ref(storage, 'public-images/weapons')));
+  await assertFails(getBytes(ref(storage, 'image-originals/weapons/longsword/original-1234abcd.png')));
+  await assertFails(getBytes(ref(storage, 'public-images/weapons/longsword/original-1234abcd.png')));
   for (const object of readable) {
     await assertSucceeds(getBytes(ref(storage, object)));
     await assertFails(uploadString(ref(storage, object), 'replacement'));

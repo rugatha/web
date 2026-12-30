@@ -20,8 +20,8 @@
       page_title: 'D&D 武器表 | Rugatha'
     });
   </script>
-  <title>D&amp;D 武器表 | Rugatha</title>
-  <meta name="description" content="採用 D&amp;D 5e 玩家手冊（2014）武器資料 僅供遊玩使用，請勿外流">
+  <title>龍與地下城武器表</title>
+  <meta name="description" content="採用《龍與地下城》第五版玩家手冊（2014）的武器資料 僅供遊玩使用，請勿外流">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://rugatha.com/toolbox/weapons/">
   <meta property="og:type" content="website">
@@ -29,22 +29,22 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_TW">
   <meta property="og:title" content="D&amp;D 武器表 | Rugatha">
-  <meta property="og:description" content="採用 D&amp;D 5e 玩家手冊（2014）武器資料 僅供遊玩使用，請勿外流">
+  <meta property="og:description" content="採用《龍與地下城》第五版玩家手冊（2014）的武器資料 僅供遊玩使用，請勿外流">
   <meta property="og:url" content="https://rugatha.com/toolbox/weapons/">
   <meta property="og:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="D&amp;D 武器表 | Rugatha">
-  <meta name="twitter:description" content="採用 D&amp;D 5e 玩家手冊（2014）武器資料 僅供遊玩使用，請勿外流">
+  <meta name="twitter:description" content="採用《龍與地下城》第五版玩家手冊（2014）的武器資料 僅供遊玩使用，請勿外流">
   <meta name="twitter:image" content="https://rugatha.com/assets/banner/rugatha-banner-preview.png">
 <link rel="icon" type="image/png" href="../../assets/logo/rugatha-favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/logo/rugatha-favicon-32.png">
   <link rel="stylesheet" href="../../shared/styles/theme.css">
   <script src="../../shared/language-toggle.js"></script>
+  <script src="images.js?v=20261230"></script>
   <style>
     :root {
       --weapon-ink: #1f2a24;
       --weapon-muted: #d1ded6;
-      --weapon-table-muted: #607066;
       --weapon-line: rgba(68, 95, 86, 0.24);
       --weapon-panel: #eef3ea;
       --weapon-panel-strong: #d3dfd2;
@@ -61,10 +61,11 @@
     }
 
     .page { min-height: 100vh; }
-    .banner { margin: 20px 0 10px; }
+    .banner { margin: 15px 0 0; }
+    .banner-link { width: 174px; }
 
     .language-toggle {
-      position: fixed;
+      position: absolute;
       top: 16px;
       left: 16px;
       z-index: 10;
@@ -108,7 +109,7 @@
       display: grid;
       justify-items: center;
       gap: 12px;
-      padding: 18px 0 14px;
+      padding: 10px 0 14px;
       text-align: center;
       color: var(--text);
       border-bottom: 1px solid rgba(236, 242, 237, 0.28);
@@ -116,7 +117,7 @@
 
     .title-copy h1 {
       margin: 0;
-      font-size: clamp(2rem, 4vw, 3.8rem);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
       line-height: 0.95;
     }
 
@@ -126,14 +127,6 @@
       color: var(--weapon-muted);
       font-size: 1rem;
       line-height: 1.6;
-    }
-
-    .title-divider {
-      width: min(320px, 72vw);
-      height: 1px;
-      margin: 12px auto 2px;
-      border: 0;
-      background: rgba(236, 242, 237, 0.32);
     }
 
     .result-count {
@@ -275,28 +268,11 @@
 
     .col-proficiency { width: 110px; }
     .col-range { width: 100px; }
-    .col-name { width: 180px; }
+    .col-name { width: 220px; }
     .col-bonus { width: 150px; }
     .col-damage { width: 120px; }
-    .col-type { width: 92px; }
+    .col-type { width: 128px; }
     .col-properties { width: 250px; }
-
-    .name-cell {
-      display: grid;
-      gap: 3px;
-    }
-
-    .name-zh {
-      color: #17382f;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .name-en {
-      color: var(--weapon-table-muted);
-      font-size: 0.82rem;
-      line-height: 1.25;
-    }
 
     .tag-list {
       display: flex;
@@ -320,48 +296,206 @@
 
     .empty-state {
       padding: 28px;
-      color: var(--weapon-table-muted);
+      color: var(--weapon-ink);
+      background: var(--weapon-panel);
+      border-radius: 8px;
       text-align: center;
     }
 
-    @media (max-width: 1080px) {
-      .toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .toolbar .control:first-child { grid-column: 1 / -1; }
+    #filters { display: contents; }
+    #toggleFilters { display: none; }
+    .results-bar, .view-options, .sort-options, .view-options button, .card-stats, .preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-
-    @media (max-width: 680px) {
-      .weapons-shell { width: min(100vw - 20px, 1320px); }
-      .language-toggle { top: 8px; left: 8px; }
-      .language-toggle button { width: 58px; height: 58px; }
-      .toolbar { grid-template-columns: 1fr 1fr; }
-      .toolbar .control:first-child,
-      .toolbar button { grid-column: 1 / -1; }
-      .title-copy p { font-size: 0.92rem; }
-      .rule-note { font-size: 0.86rem; }
+    .results-bar { gap: 16px; margin: 16px 0; }
+    .view-options { border-radius: 9px; padding: 3px; gap: 2px; background: #253f39; }
+    .view-options svg { width: 15px; fill: currentColor; }
+    .view-options button { min-height: 38px; background: transparent; border: 0; color: #d7e5de; }
+    .view-options button[aria-pressed=true] { background: #f9f4e6; color: #25473d; }
+    .sort-options { margin-left: auto; gap: 5px; }
+    #sortField { width: auto; }
+    #reverseSort { font-size: 1.2rem; width: 42px; padding: 0; }
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
+      gap: 16px;
+    }
+    .weapon-card, .weapon-link {
+      display: grid;
+      align-items: center;
+      background: #fffdf6;
+      border: 0;
+      padding: 0;
+      color: var(--weapon-ink);
+      text-align: left;
+      cursor: zoom-in;
+      font-weight: 400;
+    }
+    .weapon-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px #12271e21;
+      grid-template-rows: auto 1fr auto;
+    }
+    .weapon-card:hover { background: #fffdf6; box-shadow: 0 0 0 2px #e4c284; }
+    .art {
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at center, #fffcf1, #eee5d3);
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.32;
+    }
+    .art img { width: 89%; height: 89%; object-fit: contain; position: absolute; }
+    .weapon-card .art::after {
+      content: "";
+      width: 19px;
+      height: 19px;
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c735b' stroke-width='1.7'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M6 10h8M10 6v8'/%3E%3C/svg%3E");
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .weapon-card img { transition: transform 180ms ease; }
+      .weapon-card:hover img { transform: scale(1.055); }
+    }
+    .weapon-card .weapon-name { padding: 14px 16px 10px; align-self: start; }
+    .weapon-name { color: #193e32; font-size: 1.22rem; line-height: 1.25; }
+    .card-stats {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin: 0 16px;
+      padding: 11px 0 13px;
+      border-top: 1px solid #e6e0d3;
+      color: #59695e;
+      font-size: .82rem;
+      line-height: 1.3;
+    }
+    .card-stats b { color: #255949; font-size: .9rem; }
+    .weapon-link { grid-template-columns: 54px 1fr; gap: 10px; width: 100%; }
+    .weapon-link, .weapon-link:hover { background: transparent; }
+    .weapon-link:hover strong { text-decoration: underline; }
+    .weapon-link .weapon-name { font-size: 1rem; }
+    .weapon-link .art { aspect-ratio: 1; border-radius: 6px; }
+    .image-error { color: #695a40; font-size: .85rem; text-align: center; }
+    .weapon-link .image-error { font-size: .7rem; }
+    .traits:empty::after { content: "—"; }
+    .table-wrap td { vertical-align: middle; padding-block: 7px; }
+    button:focus-visible { outline: 3px solid #e5b96d; outline-offset: 2px; }
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog {
+      width: min(960px, 94vw);
+      max-width: none;
+      max-height: 92dvh;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: #fffdf6;
+      color: var(--weapon-ink);
+    }
+    dialog::backdrop { background: #0a1916cf; }
+    .preview-bar { background: #1f4036; color: #fffdf6; padding: 10px 14px; position: sticky; top: 0; z-index: 1; }
+    .preview-bar button { font-size: 1.4rem; width: 44px; padding: 0; background: transparent; border: 1px solid #ffffff70; }
+    .preview-bar button:disabled { opacity: .36; cursor: default; }
+    .preview-bar button:enabled:hover { background: #436a60; }
+    #closePreview { margin-left: auto; }
+    #position { text-align: center; min-width: 74px; }
+    .preview-content { display: grid; grid-template-columns: 1fr 320px; align-items: center; }
+    #previewArt .art { height: min(64dvh, 640px); aspect-ratio: auto; }
+    .preview-details { padding: 26px; }
+    #previewCategory { color: #476b5c; font-size: .9rem; }
+    #previewName { font: 700 2rem/1.25 var(--font-title); margin: 8px 0 2px; }
+    #stats { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding-top: 16px; border-top: 1px solid var(--weapon-line); }
+    #stats dt { color: #52685a; }
+    #stats dd { margin: 0; text-align: right; font-weight: 700; }
+    .preview-details .tag { white-space: normal; }
+    @media (max-width: 1080px) {
+      .toolbar { grid-template-columns: minmax(0, 1fr) auto auto; }
+      #toggleFilters { display: block; }
+      #filters { display: grid; grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      #toggleFilters[aria-expanded=false] + #filters { display: none; }
+    }
+    @media (max-width: 1220px) {
+      table, tbody { display: block; min-width: 0; }
+      thead { display: none; }
+      tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "name damage" "name type" "category ability" "properties properties";
+        gap: 4px 8px;
+        align-items: center;
+        border-bottom: 1px solid var(--weapon-line);
+        padding: 12px;
+      }
+      .table-wrap td { padding: 0; border: 0; font-size: .88rem; }
+      .table-wrap .item-name { grid-area: name; }
+      .weapon-link .weapon-name { overflow-wrap: anywhere; }
+      .table-wrap .base { grid-area: damage; font-weight: bold; font-size: 1rem; }
+      .type, .base, .ability { text-align: right; }
+      .type { grid-area: type; }
+      .ability { grid-area: ability; }
+      .category { grid-area: category; }
+      .category, .ability, .type { color: #456354; }
+      .traits { grid-area: properties; }
+      .traits .tag { white-space: normal; }
+      .bonus, .range, .traits:empty { display: none; }
+      .category::after { content: " · " attr(data-range); }
+      .ability::before { content: attr(data-label) " "; }
+    }
+    @media (max-width: 760px) {
+      .preview-content { display: block; }
+      #previewArt .art { height: min(40dvh, 84vw); }
+      .preview-details { padding: 16px 20px; }
+      #previewName { font-size: 1.6rem; }
+      #stats { font-size: .9rem; gap: 6px; margin: 12px 0; padding-top: 12px; }
+      #filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .weapons-shell { width: calc(100% - 24px); }
+      .toolbar, .results-bar { gap: 6px; }
+      .banner { margin-top: 4px; }
+      .toolbar button, .view-options button { padding: 0 10px; }
+      .toolbar input { min-width: 0; }
+      .title-copy p { font-size: .84rem; }
+      .rule-note { font-size: .86rem; }
+      .results-bar { flex-wrap: wrap; margin: 12px 0; }
+      .result-count { width: 100%; order: 3; font-size: .83rem; }
+      #sortField { max-width: 32vw; padding: 0 4px; font-size: .87rem; }
+      .weapon-card .weapon-name { padding: 11px 12px 8px; }
+      .weapon-name { font-size: 1.06rem; }
+      .card-stats { margin: 0 12px; padding: 8px 0 10px; flex-direction: column; align-items: start; gap: 4px; }
+      .weapon-card .art { aspect-ratio: 1.1; }
+      .weapon-card .art::after { width: 15px; height: 15px; bottom: 6px; right: 6px; }
+      .banner-link { width: min(138px, 45vw); }
+      .weapon-link { grid-template-columns: 46px 1fr; gap: 7px; }
+    }
+    @media (max-width: 410px) {
+      .view-options svg { display: none; }
+      .view-options button, .toolbar button { padding: 0 7px; font-size: .9rem; }
     }
   </style>
   <link rel="stylesheet" href="../standard-controls.css?v=20261104-standard-controls-1">
 </head>
 <body>
-  <div class="language-toggle" role="group" aria-label="Language">
+  <div class="language-toggle" role="group" data-i18n-aria="language" aria-label="語言">
     <button type="button" data-lang="zh" aria-pressed="true" aria-label="目前語言：中文" data-lang-toggle></button>
   </div>
 
   <div class="page">
-    <header class="banner" aria-label="Rugatha banner image">
-      <a href="../../index.html" class="banner-link" aria-label="Back to Rugatha home">
-        <img src="https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Flocations%2Fatlas-cover-firebase%2Freading-c565780a.png?alt=media" alt="Rugatha banner" class="banner-logo" loading="lazy">
+    <header class="banner">
+      <a href="../../index.html" class="banner-link" data-i18n-aria="home" aria-label="回到首頁">
+        <img src="https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Flocations%2Fatlas-cover-firebase%2Freading-c565780a.png?alt=media" alt="" class="banner-logo" loading="lazy">
       </a>
     </header>
 
     <main class="weapons-shell">
       <section class="title-bar">
         <div class="title-copy">
-          <h1 data-i18n="title">D&amp;D 武器表</h1>
-          <p><span data-i18n="subtitle">採用 D&amp;D 5e 玩家手冊（2014）武器資料</span><br><span data-i18n="notice">僅供遊玩使用，請勿外流</span></p>
-          <hr class="title-divider" aria-hidden="true">
+          <h1 data-i18n="title">武器表</h1>
+          <p><span data-i18n="subtitle">採用《龍與地下城》第五版玩家手冊（2014）的武器資料</span><br><span data-i18n="notice">僅供遊玩使用，請勿外流</span></p>
         </div>
-        <div class="result-count" id="resultCount" aria-live="polite"></div>
       </section>
 
       <section class="toolbar" aria-label="武器篩選工具" data-i18n-aria="filterAria">
@@ -369,55 +503,75 @@
           <label for="searchInput" data-i18n="search">搜尋</label>
           <input id="searchInput" type="search" placeholder="中文、英文名稱或武器屬性" data-i18n-placeholder="searchPlaceholder">
         </div>
-        <div class="control">
-          <label for="proficiencyFilter" data-i18n="weaponCategory">武器分類</label>
-          <select id="proficiencyFilter">
-            <option value="" data-i18n="all">全部</option>
-            <option value="簡易" data-i18n="simpleWeapons">簡易武器</option>
-            <option value="軍用" data-i18n="martialWeapons">軍用武器</option>
-          </select>
-        </div>
-        <div class="control">
-          <label for="rangeFilter" data-i18n="attackMode">攻擊方式</label>
-          <select id="rangeFilter">
-            <option value="" data-i18n="all">全部</option>
-            <option value="近戰" data-i18n="melee">近戰</option>
-            <option value="遠程" data-i18n="ranged">遠程</option>
-          </select>
-        </div>
-        <div class="control">
-          <label for="damageTypeFilter" data-i18n="damageType">傷害類型</label>
-          <select id="damageTypeFilter">
-            <option value="" data-i18n="all">全部</option>
-            <option value="鈍擊" data-i18n="bludgeoning">鈍擊</option>
-            <option value="穿刺" data-i18n="piercing">穿刺</option>
-            <option value="揮砍" data-i18n="slashing">揮砍</option>
-            <option value="無" data-i18n="none">無</option>
-          </select>
-        </div>
-        <div class="control">
-          <label for="abilityFilter" data-i18n="ability">使用屬性</label>
-          <select id="abilityFilter">
-            <option value="" data-i18n="all">全部</option>
-            <option value="力量" data-i18n="strength">力量</option>
-            <option value="敏捷" data-i18n="dexterity">敏捷</option>
-            <option value="力量或敏捷" data-i18n="strengthOrDexterity">力量或敏捷</option>
-          </select>
+        <button id="toggleFilters" aria-expanded="false" aria-controls="filters" type="button"><span data-i18n="filters">篩選</span><span id="activeFilters"></span></button>
+        <div id="filters">
+          <div class="control">
+            <label for="proficiencyFilter" data-i18n="weaponCategory">武器分類</label>
+            <select id="proficiencyFilter">
+              <option value="" data-i18n="all">全部</option>
+              <option value="簡易" data-i18n="simpleWeapons">簡易武器</option>
+              <option value="軍用" data-i18n="martialWeapons">軍用武器</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="rangeFilter" data-i18n="attackMode">攻擊方式</label>
+            <select id="rangeFilter">
+              <option value="" data-i18n="all">全部</option>
+              <option value="近戰" data-i18n="melee">近戰</option>
+              <option value="遠程" data-i18n="ranged">遠程</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="damageTypeFilter" data-i18n="damageType">傷害類型</label>
+            <select id="damageTypeFilter">
+              <option value="" data-i18n="all">全部</option>
+              <option value="鈍擊" data-i18n="bludgeoning">鈍擊</option>
+              <option value="穿刺" data-i18n="piercing">穿刺</option>
+              <option value="揮砍" data-i18n="slashing">揮砍</option>
+              <option value="無" data-i18n="none">無</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="abilityFilter" data-i18n="ability">使用屬性</label>
+            <select id="abilityFilter">
+              <option value="" data-i18n="all">全部</option>
+              <option value="力量" data-i18n="strength">力量</option>
+              <option value="敏捷" data-i18n="dexterity">敏捷</option>
+              <option value="力量或敏捷" data-i18n="strengthOrDexterity">力量或敏捷</option>
+            </select>
+          </div>
         </div>
         <button id="resetButton" type="button" data-i18n="reset">重設</button>
       </section>
 
-      <aside class="rule-note">
-        <strong data-i18n="calculationTitle">計算方式：</strong><span data-i18n="calculation">命中加值＝使用屬性調整值＋熟練加值（須熟練該武器）；傷害加值＝使用屬性調整值。魔法武器加值、戰鬥風格及其他角色能力需另外計入。</span>
-      </aside>
+      <div class="results-bar">
+        <div class="view-options" role="group" data-i18n-aria="view">
+          <button type="button" data-view="gallery" aria-pressed="true">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>
+            <span data-i18n="gallery">圖鑑</span>
+          </button>
+          <button type="button" data-view="table" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h14v3H1zM1 6h14v3H1zM1 11h14v3H1z"/></svg>
+            <span data-i18n="table">表格</span>
+          </button>
+        </div>
+        <div class="result-count" id="resultCount" aria-live="polite"></div>
+        <div class="sort-options">
+          <select id="sortField" data-i18n-aria="sort">
+            <option value="order" data-i18n="defaultOrder">預設順序</option>
+          </select>
+          <button id="reverseSort" type="button">↑</button>
+        </div>
+      </div>
+      <section id="gallery" data-i18n-aria="gallery"></section>
 
-      <section class="table-wrap" aria-live="polite">
+      <section class="table-wrap" hidden>
         <table>
           <thead>
             <tr>
+              <th class="col-name"><button type="button" data-sort="nameZh"><span data-i18n="name">名稱</span> <span data-sort-icon aria-hidden="true"></span></button></th>
               <th class="col-proficiency"><button type="button" data-sort="proficiency"><span data-i18n="weaponCategory">武器分類</span> <span data-sort-icon aria-hidden="true"></span></button></th>
               <th class="col-range"><button type="button" data-sort="rangeType"><span data-i18n="attackMode">攻擊方式</span> <span data-sort-icon aria-hidden="true"></span></button></th>
-              <th class="col-name"><button type="button" data-sort="nameZh"><span data-i18n="name">名稱</span> <span data-sort-icon aria-hidden="true"></span></button></th>
               <th class="col-bonus"><button type="button" data-sort="hitBonus"><span data-i18n="hitBonus">命中加值</span> <span data-sort-icon aria-hidden="true"></span></button></th>
               <th class="col-damage"><button type="button" data-sort="damage"><span data-i18n="baseDamage">基礎傷害</span> <span data-sort-icon aria-hidden="true"></span></button></th>
               <th class="col-bonus"><button type="button" data-sort="damageBonus"><span data-i18n="damageBonus">傷害加值</span> <span data-sort-icon aria-hidden="true"></span></button></th>
@@ -427,23 +581,48 @@
           </thead>
           <tbody id="weaponRows"></tbody>
         </table>
-        <div class="empty-state" id="emptyState" hidden data-i18n="empty">沒有符合條件的武器</div>
       </section>
-    <p class="rule-note" data-i18n="specialRules">特殊武器：長槍攻擊 5 呎內的目標時具有劣勢，未騎乘時須雙手使用。網不造成傷害；對大型以下、非無形體生物命中時使其束縛。脫困須用動作通過 DC 10 力量檢定，或對網造成 5 點揮砍傷害（AC 10）。用網進行攻擊時，該動作、附贈動作或反應只能攻擊一次。表內投擲與遠程距離皆以呎為單位，依序為正常／最大射程。</p>
+      <div class="empty-state" id="emptyState" hidden data-i18n="empty">沒有符合條件的武器</div>
+      <aside class="rule-note">
+        <strong data-i18n="calculationTitle"></strong><span data-i18n="calculation"></span>
+      </aside>
+      <p class="rule-note" data-i18n="specialRules"></p>
     </main>
   </div>
+
+  <dialog id="preview" aria-labelledby="previewName">
+    <div class="preview-bar">
+      <button id="previous" type="button" data-i18n-aria="previous">←</button>
+      <span id="position"></span>
+      <button id="next" type="button" data-i18n-aria="next">→</button>
+      <button id="closePreview" type="button" data-i18n-aria="close" autofocus>×</button>
+    </div>
+    <div class="preview-content">
+      <div id="previewArt"></div>
+      <div class="preview-details" aria-live="polite">
+        <div id="previewCategory"></div>
+        <h2 id="previewName"></h2>
+        <dl id="stats"></dl>
+        <div id="previewProperties"></div>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     const translations = {
       zh: {
-        specialRules: "特殊武器：長槍攻擊 5 呎內的目標時具有劣勢，未騎乘時須雙手使用。網不造成傷害；對大型以下、非無形體生物命中時使其束縛。脫困須用動作通過 DC 10 力量檢定，或對網造成 5 點揮砍傷害（AC 10）。用網進行攻擊時，該動作、附贈動作或反應只能攻擊一次。表內投擲與遠程距離皆以呎為單位，依序為正常／最大射程。",
-        browserTitle: "D&D 武器表 | Rugatha",
-        title: "D&D 武器表",
-        subtitle: "採用 D&D 5e 玩家手冊（2014）武器資料",
+        language: "語言", home: "回到首頁",
+        gallery: "圖鑑", table: "表格", view: "檢視模式", filters: "篩選", sort: "排序欄位", defaultOrder: "預設順序",
+        ascending: "改為升冪排序", descending: "改為降冪排序", previous: "上一件武器", next: "下一件武器", close: "關閉",
+        unavailable: "圖片暫時無法顯示", details: "查看武器詳情",
+        specialRules: "特殊武器：騎槍攻擊 5 呎內的目標時具有劣勢，未騎乘時須雙手使用。捕網不造成傷害；對大型以下、非無形體生物命中時使其束縛。脫困須用動作通過難度等級 10 的力量檢定，或對網造成 5 點揮砍傷害（護甲等級 10）。用網進行攻擊時，該動作、附贈動作或反應只能攻擊一次。表內投擲與遠程距離皆以呎為單位，依序為正常／最大射程。",
+        browserTitle: "龍與地下城武器表",
+        title: "武器表",
+        subtitle: "採用《龍與地下城》第五版玩家手冊（2014）的武器資料",
         notice: "僅供遊玩使用，請勿外流",
         filterAria: "武器篩選工具",
         search: "搜尋",
-        searchPlaceholder: "中文、英文名稱或武器屬性",
+        searchPlaceholder: "中英文名稱、傷害或屬性",
         weaponCategory: "武器分類",
         attackMode: "攻擊方式",
         damageType: "傷害類型",
@@ -474,6 +653,10 @@
         aria: "目前語言：中文"
       },
       en: {
+        language: "Language", home: "Back to home",
+        gallery: "Gallery", table: "Table", view: "View", filters: "Filters", sort: "Sort by", defaultOrder: "Default order",
+        ascending: "Sort ascending", descending: "Sort descending", previous: "Previous weapon", next: "Next weapon", close: "Close",
+        unavailable: "Image unavailable", details: "View weapon details",
         specialRules: "Special weapons: A lance has disadvantage against a target within 5 feet and requires two hands when you are not mounted. A net deals no damage; a hit restrains a Large or smaller creature that is not formless. Escaping requires an action and a DC 10 Strength check, or dealing 5 slashing damage to the net (AC 10). When you attack with a net, that action, bonus action, or reaction allows only one attack. All thrown and ranged distances in the table are in feet, listed as normal/long range.",
         browserTitle: "D&D Weapons | Rugatha",
         title: "D&D Weapons",
@@ -481,7 +664,7 @@
         notice: "For gameplay use only. Please do not redistribute.",
         filterAria: "Weapon filters",
         search: "Search",
-        searchPlaceholder: "Name, damage type, or weapon property",
+        searchPlaceholder: "Name, damage or property",
         weaponCategory: "Category",
         attackMode: "Attack Mode",
         damageType: "Damage Type",
@@ -598,6 +781,7 @@
     ].map(([nameZh, nameEn, proficiency, rangeType, ability, damage, damageType, properties], index) => ({
       nameZh,
       nameEn,
+      id: nameEn.toLowerCase().replaceAll(" ", "-"),
       proficiency,
       rangeType,
       ability,
@@ -607,17 +791,26 @@
       hitBonus: ability,
       damageBonus: damageType === "無" ? "—" : ability,
       order: index,
-      searchText: `${nameZh} ${nameEn} ${proficiency} ${rangeType} ${ability} ${abilityNamesEn[ability]} ${damageType} ${damageTypeNamesEn[damageType]} ${properties.join(" ")} ${properties.map(propertyToEnglish).join(" ")}`.toLocaleLowerCase("zh-Hant")
+      searchText: `${nameZh} ${nameEn} ${damage} ${proficiency} ${rangeType} ${ability} ${abilityNamesEn[ability]} ${damageType} ${damageTypeNamesEn[damageType]} ${properties.join(" ")} ${properties.map(propertyToEnglish).join(" ")}`.toLocaleLowerCase("zh-Hant")
     }));
 
     const state = {
       filtered: [...weapons],
+      view: "gallery",
+      index: 0,
       sortKey: "order",
       sortDirection: "asc",
       language: "zh"
     };
 
     const elements = {
+      gallery: document.getElementById("gallery"),
+      table: document.querySelector(".table-wrap"),
+      sort: document.getElementById("sortField"),
+      reverse: document.getElementById("reverseSort"),
+      preview: document.getElementById("preview"),
+      previous: document.getElementById("previous"),
+      next: document.getElementById("next"),
       search: document.getElementById("searchInput"),
       proficiency: document.getElementById("proficiencyFilter"),
       range: document.getElementById("rangeFilter"),
@@ -679,7 +872,8 @@
       } catch (error) {
         // The page still works when storage is unavailable.
       }
-      renderWeapons();
+      sortWeapons();
+      window.dispatchEvent(new CustomEvent("rugatha:language-changed", { detail: { language: state.language } }));
     }
 
     function filterWeapons() {
@@ -691,77 +885,199 @@
         (!elements.damageType.value || weapon.damageType === elements.damageType.value) &&
         (!elements.ability.value || weapon.ability === elements.ability.value)
       );
+      const active = Array.from(document.querySelectorAll("#filters select")).filter(select => select.value).length;
+      document.getElementById("activeFilters").textContent = active ? " (" + active + ")" : "";
       sortWeapons();
     }
 
     function sortWeapons() {
       const direction = state.sortDirection === "asc" ? 1 : -1;
+      const key = state.sortKey === "nameZh" && state.language === "en" ? "nameEn" : state.sortKey;
       state.filtered.sort((a, b) => {
         if (state.sortKey === "order") return (a.order - b.order) * direction;
-        return collator.compare(String(a[state.sortKey]), String(b[state.sortKey])) * direction || a.order - b.order;
+        return collator.compare(String(a[key]), String(b[key])) * direction || a.order - b.order;
       });
       renderWeapons();
     }
 
+    function node(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function describe(w) {
+      const zh = state.language === "zh";
+      return {
+        name: zh ? w.nameZh : w.nameEn,
+        category: zh ? w.proficiency : (w.proficiency === "簡易" ? "Simple" : "Martial"),
+        range: t(w.rangeType === "近戰" ? "melee" : "ranged"),
+        ability: localizedAbility(w.ability),
+        bonus: w.damageType === "無" ? "—" : localizedAbility(w.ability),
+        type: localizedDamageType(w.damageType),
+        damage: w.damageType === "無" ? "—" : w.damage + " " + localizedDamageType(w.damageType)
+      };
+    }
+
+    function properties(w) {
+      const list = node("span", "tag-list");
+      for (const property of w.properties) {
+        list.append(node("span", "tag", state.language === "zh" ? property : propertyToEnglish(property)));
+      }
+      return list;
+    }
+
+    function artwork(w, large = false) {
+      const frame = node("span", "art");
+      const asset = window.weaponImages?.[w.id];
+      const url = kind => "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2F"
+        + w.id + "%2F" + kind + "-" + asset[kind] + ".webp?alt=media";
+      const unavailable = () => frame.replaceChildren(node("span", "image-error", t("unavailable")));
+      if (!asset) {
+        unavailable();
+        return frame;
+      }
+      const img = new Image();
+      img.alt = large ? describe(w).name : "";
+      img.loading = large ? "eager" : "lazy";
+      img.decoding = "async";
+      img.crossOrigin = "anonymous";
+      let full = large;
+      function fallback() {
+        if (!full) return unavailable();
+        full = false;
+        img.src = url("thumb");
+      }
+      img.onerror = fallback;
+      // The offline worker can supply a site icon instead of a missing image.
+      img.onload = () => { if (img.naturalWidth === 192) fallback(); };
+      img.src = url(large ? "reading" : "thumb");
+      frame.append(img);
+      return frame;
+    }
+
+    function weaponButton(w, index, gallery) {
+      const info = describe(w);
+      const button = node("button", gallery ? "weapon-card" : "weapon-link");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.append(artwork(w), node("strong", "weapon-name", info.name));
+      if (gallery) {
+        const stats = node("span", "card-stats");
+        stats.append(node("span", "", info.category + " · " + info.range), node("b", "", info.damage));
+        button.append(stats);
+      }
+      button.title = t("details") + " · " + info.name;
+      button.addEventListener("click", () => {
+        showWeapon(index);
+        elements.preview.showModal();
+      });
+      return button;
+    }
+
+    function weaponRow(w, index) {
+      const info = describe(w);
+      const row = node("tr");
+      const name = node("td", "item-name");
+      name.append(weaponButton(w, index, false));
+      row.append(name);
+      const category = node("td", "category", info.category);
+      category.dataset.range = info.range;
+      const ability = node("td", "ability", info.ability);
+      ability.dataset.label = t("ability");
+      const traits = node("td", "traits");
+      if (w.properties.length) traits.append(properties(w));
+      row.append(category, node("td", "range", info.range), ability, node("td", "base", w.damage),
+        node("td", "bonus", info.bonus), node("td", "type", info.type), traits);
+      return row;
+    }
+
+    function showWeapon(index) {
+      const w = state.filtered[index];
+      if (!w) return;
+      state.index = index;
+      const info = describe(w);
+      const get = id => document.getElementById(id);
+      get("position").textContent = (index + 1) + " / " + state.filtered.length;
+      elements.previous.disabled = index === 0;
+      elements.next.disabled = index === state.filtered.length - 1;
+      get("previewArt").replaceChildren(artwork(w, true));
+      get("previewName").textContent = info.name;
+      get("previewCategory").textContent = info.category + " · " + info.range;
+      get("stats").replaceChildren();
+      for (const [key, value] of [["baseDamage", info.damage], ["hitBonus", info.ability], ["damageBonus", info.bonus]]) {
+        get("stats").append(node("dt", "", t(key)), node("dd", "", value));
+      }
+      get("previewProperties").replaceChildren(properties(w));
+      elements.preview.scrollTop = 0;
+    }
+
     function renderWeapons() {
-      elements.rows.replaceChildren(...state.filtered.map((weapon) => {
-        const row = document.createElement("tr");
-        const proficiency = document.createElement("td");
-        proficiency.textContent = state.language === "zh"
-          ? weapon.proficiency
-          : (weapon.proficiency === "簡易" ? "Simple" : "Martial");
-
-        const rangeType = document.createElement("td");
-        rangeType.textContent = state.language === "zh"
-          ? weapon.rangeType
-          : (weapon.rangeType === "近戰" ? "Melee" : "Ranged");
-
-        const name = document.createElement("td");
-        name.className = "name-zh";
-        name.textContent = state.language === "zh" ? weapon.nameZh : weapon.nameEn;
-
-        const hit = document.createElement("td");
-        hit.textContent = localizedAbility(weapon.ability);
-        const damage = document.createElement("td");
-        damage.textContent = weapon.damage;
-        const damageBonus = document.createElement("td");
-        damageBonus.textContent = weapon.damageType === "無" ? "—" : localizedAbility(weapon.ability);
-        const type = document.createElement("td");
-        type.textContent = localizedDamageType(weapon.damageType);
-
-        const properties = document.createElement("td");
-        if (weapon.properties.length) {
-          const list = document.createElement("div");
-          list.className = "tag-list";
-          weapon.properties.forEach((property) => {
-            const tag = document.createElement("span");
-            tag.className = "tag";
-            tag.textContent = state.language === "zh" ? property : propertyToEnglish(property);
-            list.append(tag);
-          });
-          properties.append(list);
-        } else {
-          properties.textContent = "—";
-        }
-
-        row.append(proficiency, rangeType, name, hit, damage, damageBonus, type, properties);
-        return row;
-      }));
-
+      const gallery = state.view === "gallery";
+      elements.gallery.hidden = !gallery;
+      elements.table.hidden = gallery || !state.filtered.length;
+      document.querySelectorAll("[data-view]").forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.view === state.view);
+      });
+      elements.gallery.replaceChildren(...(gallery ? state.filtered.map((w, i) => weaponButton(w, i, true)) : []));
+      elements.rows.replaceChildren(...(gallery ? [] : state.filtered.map(weaponRow)));
       elements.empty.hidden = state.filtered.length !== 0;
       elements.count.textContent = `${state.filtered.length} / ${weapons.length} ${t("countUnit")}`;
       updateSortIndicators();
     }
 
     function updateSortIndicators() {
-      document.querySelectorAll("[data-sort]").forEach((button) => {
-        const icon = button.querySelector("[data-sort-icon]");
-        icon.textContent = button.dataset.sort === state.sortKey
-          ? (state.sortDirection === "asc" ? "▲" : "▼")
-          : "";
-        button.setAttribute("aria-sort", button.dataset.sort === state.sortKey ? state.sortDirection : "none");
+      const ascending = state.sortDirection === "asc";
+      elements.sort.value = state.sortKey;
+      elements.reverse.textContent = ascending ? "↑" : "↓";
+      elements.reverse.title = t(ascending ? "descending" : "ascending");
+      elements.reverse.setAttribute("aria-label", elements.reverse.title);
+      document.querySelectorAll("[data-sort]").forEach(button => {
+        const selected = button.dataset.sort === state.sortKey;
+        button.querySelector("[data-sort-icon]").textContent = selected ? (ascending ? "▲" : "▼") : "";
+        button.closest("th").setAttribute("aria-sort", selected ? (ascending ? "ascending" : "descending") : "none");
       });
     }
+
+    document.querySelectorAll("[data-view]").forEach(button => {
+      button.addEventListener("click", () => {
+        state.view = button.dataset.view;
+        try { localStorage.setItem("rugatha-weapons-view", state.view); } catch {}
+        renderWeapons();
+      });
+    });
+    try {
+      if (localStorage.getItem("rugatha-weapons-view") === "table") state.view = "table";
+    } catch {}
+
+    document.getElementById("toggleFilters").addEventListener("click", event => {
+      const button = event.currentTarget;
+      button.setAttribute("aria-expanded", button.getAttribute("aria-expanded") !== "true");
+    });
+    elements.sort.addEventListener("change", () => {
+      state.sortKey = elements.sort.value;
+      state.sortDirection = "asc";
+      sortWeapons();
+    });
+    elements.reverse.addEventListener("click", () => {
+      state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+      sortWeapons();
+    });
+    elements.previous.onclick = () => showWeapon(state.index - 1);
+    elements.next.onclick = () => showWeapon(state.index + 1);
+    document.getElementById("closePreview").onclick = () => elements.preview.close();
+    elements.preview.addEventListener("close", () => {
+      document.getElementById("previewArt").replaceChildren();
+    });
+    elements.preview.addEventListener("keydown", event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === "ArrowLeft") showWeapon(state.index - 1);
+      if (event.key === "ArrowRight") showWeapon(state.index + 1);
+    });
+    elements.preview.addEventListener("click", event => {
+      if (event.target === elements.preview) elements.preview.close();
+    });
 
     [elements.search, elements.proficiency, elements.range, elements.damageType, elements.ability].forEach((control) => {
       control.addEventListener(control === elements.search ? "input" : "change", filterWeapons);
@@ -779,6 +1095,9 @@
     });
 
     document.querySelectorAll("[data-sort]").forEach((button) => {
+      const option = new Option("", button.dataset.sort);
+      option.dataset.i18n = button.querySelector("[data-i18n]").dataset.i18n;
+      elements.sort.add(option);
       button.addEventListener("click", () => {
         if (state.sortKey === button.dataset.sort) {
           state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";

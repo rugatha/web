@@ -1,5 +1,9 @@
 # 公開圖片遷移紀錄
 
+2026-12-30：武器表的 37 張透明 PNG 已備份至私人 `image-originals/weapons/`。圖鑑與表格共用 360px 寬縮圖，開啟詳情才載入原尺寸 WebP。兩種展示圖均使用 `public-images/weapons/{id}/{thumb|reading}-{hash}.webp`。已核對 111 個物件的 checksum、快取設定、匿名讀取範圍及公開圖片 CORS。見 [武器圖片清單](weapons.json)。
+
+更新武器圖時，將所有定稿 PNG 放在 repo 外，檔名用英文名轉小寫並以連字號取代空格。用 `node scripts/weapon-images.mjs <來源目錄> <repo 外輸出目錄>` 檢查預覽清單，指定 `--publish` 會建立並驗證雲端物件。驗證完成後，將輸出的 `weapons.json` 與 `images.js` 分別更新至 `docs/image-migration/` 與 `toolbox/weapons/`，同步更新頁面引用的版本參數。發布工具沿用原有的 Firebase CLI 身分，既有物件只讀回驗證。
+
 2026-12-06：種族與職業頁的 31 枚徽章已移至 Firebase Storage。公開雲端副本保留原始 PNG 與完整 bytes，私人原稿也已備份。頁面使用含內容 hash 的公開網址，本機徽章副本和審查預覽已清理。清單見 [種族與職業徽章 manifest](race-class-emblems-2026-12-06.json)。
 
 2026-12-03 更新：《尋找亞伊爾》海報已產生並發布縮圖與閱讀版，私人原稿亦已備份；checksum、公開匿名下載、CORS、immutable 快取及原稿匿名拒絕驗證通過。清單見 [體驗團海報 manifest](experience-yair-2026-12-03.json)。體驗團介紹、報名頁、首頁行事曆及分享圖片引用已在本機更新，尚未部署網站；已重新讀回驗證全部三個雲端物件後，移除地端 `assets/TheSearchForYair.jpg`；網站執行檔已無地端引用，並同步加入 Git 忽略與部署打包排除規則。

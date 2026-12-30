@@ -1,0 +1,1080 @@
+{
+  "bucket": "rugatha-87e15.firebasestorage.app",
+  "encoder": "1.6.0\nlibsharpyuv: 0.4.2",
+  "images": [
+    {
+      "id": "club",
+      "archive": {
+        "object": "image-originals/weapons/club/original-5766ea5f.png",
+        "sha256": "5766ea5f8330fa072f0534e1b77ba43cd130e64c6859a3ed6a59f5bd8c6f06e9",
+        "bytes": 818259,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630866101874"
+      },
+      "thumb": {
+        "object": "public-images/weapons/club/thumb-5e6b748a.webp",
+        "sha256": "5e6b748aa65cd879108f5ce1ba6a5b1d91409916337002ddb8d9003bd15efd06",
+        "bytes": 15936,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fclub%2Fthumb-5e6b748a.webp?alt=media",
+        "generation": "1798630865430634"
+      },
+      "reading": {
+        "object": "public-images/weapons/club/reading-e720d66c.webp",
+        "sha256": "e720d66cc56222d7c815dd0eff5242dae690a63dfe50becdd8180126a0c9be8e",
+        "bytes": 167052,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fclub%2Freading-e720d66c.webp?alt=media",
+        "generation": "1798630865768750"
+      }
+    },
+    {
+      "id": "dagger",
+      "archive": {
+        "object": "image-originals/weapons/dagger/original-4b6dde22.png",
+        "sha256": "4b6dde22e649381b620744b4aae5e9a1c5e04eb992eef490a244e719ce232b4f",
+        "bytes": 743068,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630866065242"
+      },
+      "thumb": {
+        "object": "public-images/weapons/dagger/thumb-a519c714.webp",
+        "sha256": "a519c7142d65484ca4aa47992509e485158920f36aea14b4c5b43e59839e7412",
+        "bytes": 13050,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fdagger%2Fthumb-a519c714.webp?alt=media",
+        "generation": "1798630868557448"
+      },
+      "reading": {
+        "object": "public-images/weapons/dagger/reading-84c40631.webp",
+        "sha256": "84c40631633978fa081b5ae3a26f1d96489d527d5e38dbb43bc3b1cd5a428947",
+        "bytes": 136940,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fdagger%2Freading-84c40631.webp?alt=media",
+        "generation": "1798630869368211"
+      }
+    },
+    {
+      "id": "greatclub",
+      "archive": {
+        "object": "image-originals/weapons/greatclub/original-7a1ee6ab.png",
+        "sha256": "7a1ee6abbd16af4d8298428c03e1473e4a9f902d6b620175dd7031378895aaf4",
+        "bytes": 1113727,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630870541425"
+      },
+      "thumb": {
+        "object": "public-images/weapons/greatclub/thumb-a05115df.webp",
+        "sha256": "a05115df54d85cbf24ec81c5674319d764345050cb0ac9bb6184bdd339311097",
+        "bytes": 20588,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fgreatclub%2Fthumb-a05115df.webp?alt=media",
+        "generation": "1798630870528153"
+      },
+      "reading": {
+        "object": "public-images/weapons/greatclub/reading-1d026baf.webp",
+        "sha256": "1d026baf78a9771733bf89993c72b429a1611b3f38e4c9e7a75415a73cfb0709",
+        "bytes": 231244,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fgreatclub%2Freading-1d026baf.webp?alt=media",
+        "generation": "1798630871771582"
+      }
+    },
+    {
+      "id": "handaxe",
+      "archive": {
+        "object": "image-originals/weapons/handaxe/original-138bd1a0.png",
+        "sha256": "138bd1a0dd5300ae9de00deeabb1dadcd05b42025208ad10eeb63c89b6313909",
+        "bytes": 922136,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630872653235"
+      },
+      "thumb": {
+        "object": "public-images/weapons/handaxe/thumb-5bb3afa4.webp",
+        "sha256": "5bb3afa4fdac4a6eb0a65c78d1998ee29364094b97bcc6d7635a12892ff05f31",
+        "bytes": 16958,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fhandaxe%2Fthumb-5bb3afa4.webp?alt=media",
+        "generation": "1798630872588777"
+      },
+      "reading": {
+        "object": "public-images/weapons/handaxe/reading-b7e62d8c.webp",
+        "sha256": "b7e62d8c3ba3143217649a2b4ca5acb17ebd9e471492a1c4f9cc1c383ba0036f",
+        "bytes": 181262,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fhandaxe%2Freading-b7e62d8c.webp?alt=media",
+        "generation": "1798630873333473"
+      }
+    },
+    {
+      "id": "javelin",
+      "archive": {
+        "object": "image-originals/weapons/javelin/original-af0550af.png",
+        "sha256": "af0550aff7cc3412e19bfb54d55023af7284cd10ad67746cb009c367d7ea6749",
+        "bytes": 324526,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630874975569"
+      },
+      "thumb": {
+        "object": "public-images/weapons/javelin/thumb-2e093ec3.webp",
+        "sha256": "2e093ec3cd1bf753a496db2e4fc99a02873a7b076b561e5327cb8485b23228f3",
+        "bytes": 9486,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fjavelin%2Fthumb-2e093ec3.webp?alt=media",
+        "generation": "1798630874886299"
+      },
+      "reading": {
+        "object": "public-images/weapons/javelin/reading-4ad2dd72.webp",
+        "sha256": "4ad2dd728a671b2ab6d016d5844fbe492f68c8048666162f712e82506db98065",
+        "bytes": 84712,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fjavelin%2Freading-4ad2dd72.webp?alt=media",
+        "generation": "1798630875403998"
+      }
+    },
+    {
+      "id": "light-hammer",
+      "archive": {
+        "object": "image-originals/weapons/light-hammer/original-13cd9448.png",
+        "sha256": "13cd9448984141c47e55ff5614b12d1d1bda16e8080ca3a6124b2bcf6733348c",
+        "bytes": 768708,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630876702054"
+      },
+      "thumb": {
+        "object": "public-images/weapons/light-hammer/thumb-526ce36d.webp",
+        "sha256": "526ce36d25a23aae88b43ce92ebf4d72ed987ca44edf031b5eea9c23c9731de6",
+        "bytes": 14420,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flight-hammer%2Fthumb-526ce36d.webp?alt=media",
+        "generation": "1798630877602913"
+      },
+      "reading": {
+        "object": "public-images/weapons/light-hammer/reading-90b92878.webp",
+        "sha256": "90b928782e87ba9f5fe607ef9a34ee95355f1241935fcfe82d21e8b67b1831e3",
+        "bytes": 151782,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flight-hammer%2Freading-90b92878.webp?alt=media",
+        "generation": "1798630878042356"
+      }
+    },
+    {
+      "id": "mace",
+      "archive": {
+        "object": "image-originals/weapons/mace/original-afc2c92e.png",
+        "sha256": "afc2c92e2eda26629d19494bdb2ae022b914159423dc55144462bd8ef6b302ff",
+        "bytes": 691849,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630879084361"
+      },
+      "thumb": {
+        "object": "public-images/weapons/mace/thumb-7d6a2ec1.webp",
+        "sha256": "7d6a2ec10a022062980f9936b3a98a9aa47ae7565949a2ae4587626bcda4441a",
+        "bytes": 13034,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fmace%2Fthumb-7d6a2ec1.webp?alt=media",
+        "generation": "1798630878571439"
+      },
+      "reading": {
+        "object": "public-images/weapons/mace/reading-101c926a.webp",
+        "sha256": "101c926af798c5fcbd5bf7f7814d6d06b9d9daeb8b5ff6fcbda05a409bd18e66",
+        "bytes": 132954,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fmace%2Freading-101c926a.webp?alt=media",
+        "generation": "1798630880534861"
+      }
+    },
+    {
+      "id": "quarterstaff",
+      "archive": {
+        "object": "image-originals/weapons/quarterstaff/original-4765a0f9.png",
+        "sha256": "4765a0f954ed4c396fd39cd71f17f06128d974cd916249e94f311d8faf6d44f9",
+        "bytes": 349901,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630881016470"
+      },
+      "thumb": {
+        "object": "public-images/weapons/quarterstaff/thumb-22d873dc.webp",
+        "sha256": "22d873dc26da0552e9b5dbd1ac9b83dd992b1532f0e1554d346926e70900ca8c",
+        "bytes": 9196,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fquarterstaff%2Fthumb-22d873dc.webp?alt=media",
+        "generation": "1798630880691781"
+      },
+      "reading": {
+        "object": "public-images/weapons/quarterstaff/reading-bb8a7adf.webp",
+        "sha256": "bb8a7adfbc90f2a3d0e94d27e051e2330cc0dd27d9a475ece8c0b5bfba935752",
+        "bytes": 80358,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fquarterstaff%2Freading-bb8a7adf.webp?alt=media",
+        "generation": "1798630880955269"
+      }
+    },
+    {
+      "id": "sickle",
+      "archive": {
+        "object": "image-originals/weapons/sickle/original-c19f4f02.png",
+        "sha256": "c19f4f027c7fcb6d61c3333a3e1b1c0dbc50a849342a4f1bc852f33d15ace49f",
+        "bytes": 780976,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630883242809"
+      },
+      "thumb": {
+        "object": "public-images/weapons/sickle/thumb-fc336c5b.webp",
+        "sha256": "fc336c5b734246d9b68872faf06543036c10780333b2c79cfa2ba06a829ae5dd",
+        "bytes": 14688,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fsickle%2Fthumb-fc336c5b.webp?alt=media",
+        "generation": "1798630883251633"
+      },
+      "reading": {
+        "object": "public-images/weapons/sickle/reading-92def6b9.webp",
+        "sha256": "92def6b9cd89a4ca7377c0032d6fbb866a1029fe826910668307c4d5ae343db6",
+        "bytes": 153560,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fsickle%2Freading-92def6b9.webp?alt=media",
+        "generation": "1798630884564974"
+      }
+    },
+    {
+      "id": "spear",
+      "archive": {
+        "object": "image-originals/weapons/spear/original-08bd9cc8.png",
+        "sha256": "08bd9cc88ce6811df10acc96aac770647deeb0e3ddaa9a4c3ef596a51c720d5b",
+        "bytes": 401259,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630884938803"
+      },
+      "thumb": {
+        "object": "public-images/weapons/spear/thumb-e9b23a73.webp",
+        "sha256": "e9b23a737249a84e60b5997b449f99d024ae57f3c8341bbcd2b46e640c89279d",
+        "bytes": 9772,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fspear%2Fthumb-e9b23a73.webp?alt=media",
+        "generation": "1798630885034225"
+      },
+      "reading": {
+        "object": "public-images/weapons/spear/reading-4fa029a6.webp",
+        "sha256": "4fa029a68a10b45ad67c2b52f75c1b030b46422e8ccde2d40f80fa649beaee09",
+        "bytes": 88420,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fspear%2Freading-4fa029a6.webp?alt=media",
+        "generation": "1798630885650932"
+      }
+    },
+    {
+      "id": "light-crossbow",
+      "archive": {
+        "object": "image-originals/weapons/light-crossbow/original-c7dff2d6.png",
+        "sha256": "c7dff2d61b9fc148e641638ea2a892343d2d2c159bd35c2e12c581ca8880286b",
+        "bytes": 1077532,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630887608855"
+      },
+      "thumb": {
+        "object": "public-images/weapons/light-crossbow/thumb-09ae7ad4.webp",
+        "sha256": "09ae7ad49e9c7a3658cc208f728692392710ae3001458a4a1f1acaef9a33503a",
+        "bytes": 25022,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flight-crossbow%2Fthumb-09ae7ad4.webp?alt=media",
+        "generation": "1798630887749609"
+      },
+      "reading": {
+        "object": "public-images/weapons/light-crossbow/reading-70b85ce7.webp",
+        "sha256": "70b85ce765d987d6530f0eb550289d6dbdf58972a30eada8edba51b85f1c6aa2",
+        "bytes": 248840,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flight-crossbow%2Freading-70b85ce7.webp?alt=media",
+        "generation": "1798630887777909"
+      }
+    },
+    {
+      "id": "dart",
+      "archive": {
+        "object": "image-originals/weapons/dart/original-9092bb05.png",
+        "sha256": "9092bb05224a98b12554d100602b37898d7bb0833428d373706da8de351f2485",
+        "bytes": 675815,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630889087278"
+      },
+      "thumb": {
+        "object": "public-images/weapons/dart/thumb-3acfec09.webp",
+        "sha256": "3acfec09359ed9fbeb031c9063a777f357505f6529f82fdc382bbaba7cfeb797",
+        "bytes": 13596,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fdart%2Fthumb-3acfec09.webp?alt=media",
+        "generation": "1798630889499158"
+      },
+      "reading": {
+        "object": "public-images/weapons/dart/reading-c11213ee.webp",
+        "sha256": "c11213ee880172520db30cae6c76c6fbf2dbe9bd4d2f667f7df81ab79d9c92aa",
+        "bytes": 144300,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fdart%2Freading-c11213ee.webp?alt=media",
+        "generation": "1798630891269510"
+      }
+    },
+    {
+      "id": "shortbow",
+      "archive": {
+        "object": "image-originals/weapons/shortbow/original-a21dfebb.png",
+        "sha256": "a21dfebbe137d7d6239d2412af581c78b60e32a4a9427b9e90c952d5821f8429",
+        "bytes": 1130679,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630891782194"
+      },
+      "thumb": {
+        "object": "public-images/weapons/shortbow/thumb-5189495f.webp",
+        "sha256": "5189495f164e2d3570f11a39f94c959f45cbb4280e66bc3b3b86780f2f3f907a",
+        "bytes": 27768,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fshortbow%2Fthumb-5189495f.webp?alt=media",
+        "generation": "1798630891327315"
+      },
+      "reading": {
+        "object": "public-images/weapons/shortbow/reading-c71e5dc1.webp",
+        "sha256": "c71e5dc1956626295476299f503391bbc0cd24bd1abe7eee5fe050e9d06dbb77",
+        "bytes": 318070,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fshortbow%2Freading-c71e5dc1.webp?alt=media",
+        "generation": "1798630891912799"
+      }
+    },
+    {
+      "id": "sling",
+      "archive": {
+        "object": "image-originals/weapons/sling/original-53571806.png",
+        "sha256": "53571806ceffe1ad602cc89666543b1926993a26edd68cf1f645f70e0b4236a1",
+        "bytes": 1111920,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630894187481"
+      },
+      "thumb": {
+        "object": "public-images/weapons/sling/thumb-8ab31344.webp",
+        "sha256": "8ab31344745ee2136ec066d5cbc630d7e217f95516e8c46753f8b5c8cf581011",
+        "bytes": 31960,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fsling%2Fthumb-8ab31344.webp?alt=media",
+        "generation": "1798630893986761"
+      },
+      "reading": {
+        "object": "public-images/weapons/sling/reading-05f9275a.webp",
+        "sha256": "05f9275aa03c8144faa05986aa8289f9ce79e30076cf973e2dc53bd49ca43447",
+        "bytes": 310640,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fsling%2Freading-05f9275a.webp?alt=media",
+        "generation": "1798630895282346"
+      }
+    },
+    {
+      "id": "battleaxe",
+      "archive": {
+        "object": "image-originals/weapons/battleaxe/original-fb095d9a.png",
+        "sha256": "fb095d9a85a9dc0b0b4b2ea71c00831720b250a35473528e629e245e91bbbb63",
+        "bytes": 781012,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630895417626"
+      },
+      "thumb": {
+        "object": "public-images/weapons/battleaxe/thumb-e2ee5f05.webp",
+        "sha256": "e2ee5f0503d17f249f0ef6d8edf7197ffce39706acf9d4bb4a366295d4e641ab",
+        "bytes": 15904,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fbattleaxe%2Fthumb-e2ee5f05.webp?alt=media",
+        "generation": "1798630896219068"
+      },
+      "reading": {
+        "object": "public-images/weapons/battleaxe/reading-d4e249f3.webp",
+        "sha256": "d4e249f3491cf268fe764d416662ca7a44d9dedd48768e24f4060b72318be876",
+        "bytes": 158108,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fbattleaxe%2Freading-d4e249f3.webp?alt=media",
+        "generation": "1798630897297040"
+      }
+    },
+    {
+      "id": "flail",
+      "archive": {
+        "object": "image-originals/weapons/flail/original-9cddf194.png",
+        "sha256": "9cddf194ef305263a203f1fe7d01232d8d5601a248cb8a35d0020e0d0086f913",
+        "bytes": 1539016,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630898628615"
+      },
+      "thumb": {
+        "object": "public-images/weapons/flail/thumb-b69776e7.webp",
+        "sha256": "b69776e7a0103ef093d6daaa721c951fa6a9461d6e6e0629f94a42211c06b726",
+        "bytes": 30858,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fflail%2Fthumb-b69776e7.webp?alt=media",
+        "generation": "1798630898066515"
+      },
+      "reading": {
+        "object": "public-images/weapons/flail/reading-a8198e11.webp",
+        "sha256": "a8198e1166d67d506125a5ada3aa6a5505d762891b76f823925f9ff7284fbee6",
+        "bytes": 327892,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fflail%2Freading-a8198e11.webp?alt=media",
+        "generation": "1798630899219385"
+      }
+    },
+    {
+      "id": "glaive",
+      "archive": {
+        "object": "image-originals/weapons/glaive/original-d7078073.png",
+        "sha256": "d7078073a670739713cf51ecbbd1296b315c34eea2151b0acbd35fbabc837afe",
+        "bytes": 349706,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630900980510"
+      },
+      "thumb": {
+        "object": "public-images/weapons/glaive/thumb-712cb7f5.webp",
+        "sha256": "712cb7f5f0416d57258e01595d9d2b68e9e2462fa069535a23cb2d8a100e4a74",
+        "bytes": 8866,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fglaive%2Fthumb-712cb7f5.webp?alt=media",
+        "generation": "1798630900500405"
+      },
+      "reading": {
+        "object": "public-images/weapons/glaive/reading-8ea3f4ab.webp",
+        "sha256": "8ea3f4abd355deead389ae71a24d06e152dd34e850261b54f770e04f6801348d",
+        "bytes": 81298,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fglaive%2Freading-8ea3f4ab.webp?alt=media",
+        "generation": "1798630901188501"
+      }
+    },
+    {
+      "id": "greataxe",
+      "archive": {
+        "object": "image-originals/weapons/greataxe/original-369ad749.png",
+        "sha256": "369ad7497f9f921a4357fffcc2af9876861ccb436586500f8a45b782eae3e684",
+        "bytes": 795313,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630902526531"
+      },
+      "thumb": {
+        "object": "public-images/weapons/greataxe/thumb-e7e6e075.webp",
+        "sha256": "e7e6e0758598c1a000c6afb44b3564f845f9388d0cad770dc776aee3d25539bc",
+        "bytes": 17064,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fgreataxe%2Fthumb-e7e6e075.webp?alt=media",
+        "generation": "1798630902758924"
+      },
+      "reading": {
+        "object": "public-images/weapons/greataxe/reading-8e5a38ed.webp",
+        "sha256": "8e5a38ed2ce97242ed250dacbb4f7af8072282ad24dffa9b335e6f318362f603",
+        "bytes": 169510,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fgreataxe%2Freading-8e5a38ed.webp?alt=media",
+        "generation": "1798630903267255"
+      }
+    },
+    {
+      "id": "greatsword",
+      "archive": {
+        "object": "image-originals/weapons/greatsword/original-83e596ae.png",
+        "sha256": "83e596aef99be5e23fb729ff5fe6bbc2904405b93a4e28372069782a35a73b6a",
+        "bytes": 470776,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630904364802"
+      },
+      "thumb": {
+        "object": "public-images/weapons/greatsword/thumb-52dc0be1.webp",
+        "sha256": "52dc0be1e06eb3e874a6c608414147db7ebadf66ff82b4cea062fbca91a73647",
+        "bytes": 12284,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fgreatsword%2Fthumb-52dc0be1.webp?alt=media",
+        "generation": "1798630904958422"
+      },
+      "reading": {
+        "object": "public-images/weapons/greatsword/reading-5f51d521.webp",
+        "sha256": "5f51d521efe11a1cc02f78620f1c0d95ae710652dac19b5dcbdd9c2ac50592fd",
+        "bytes": 112760,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fgreatsword%2Freading-5f51d521.webp?alt=media",
+        "generation": "1798630906014253"
+      }
+    },
+    {
+      "id": "halberd",
+      "archive": {
+        "object": "image-originals/weapons/halberd/original-8f86e16a.png",
+        "sha256": "8f86e16a31b84e983c63db4786abdfc72c3f0c91533bd5eb8ffb37225655f29b",
+        "bytes": 437345,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630906332296"
+      },
+      "thumb": {
+        "object": "public-images/weapons/halberd/thumb-6f95c19a.webp",
+        "sha256": "6f95c19ac9959af1f853fb852bb5ae43b43fcdbd9f11e86408fb34a687ce1f3a",
+        "bytes": 12060,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fhalberd%2Fthumb-6f95c19a.webp?alt=media",
+        "generation": "1798630906131354"
+      },
+      "reading": {
+        "object": "public-images/weapons/halberd/reading-f8a84009.webp",
+        "sha256": "f8a840090f5a59cff45a14769b1caba7d920b1d463797f1f1307012517fbf9fd",
+        "bytes": 112332,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fhalberd%2Freading-f8a84009.webp?alt=media",
+        "generation": "1798630907374066"
+      }
+    },
+    {
+      "id": "lance",
+      "archive": {
+        "object": "image-originals/weapons/lance/original-ba76516d.png",
+        "sha256": "ba76516dfc839259038bcd5e2dd200f1b73e840d7854a08045483c4a04fa34b4",
+        "bytes": 420045,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630908086270"
+      },
+      "thumb": {
+        "object": "public-images/weapons/lance/thumb-cca0cceb.webp",
+        "sha256": "cca0ccebc7aa998091110b6e03b85adf15226a1c038fb51235a2790941112cbe",
+        "bytes": 10538,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flance%2Fthumb-cca0cceb.webp?alt=media",
+        "generation": "1798630908192949"
+      },
+      "reading": {
+        "object": "public-images/weapons/lance/reading-8274b179.webp",
+        "sha256": "8274b179855c941303c5c550054aee3a85ced1c5b97b9388a5c8802a1920138a",
+        "bytes": 95028,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flance%2Freading-8274b179.webp?alt=media",
+        "generation": "1798630909296393"
+      }
+    },
+    {
+      "id": "longsword",
+      "archive": {
+        "object": "image-originals/weapons/longsword/original-1436fcac.png",
+        "sha256": "1436fcac25327610682149026b8ed5c43af86fabe3f40b0ec0a969ef58d0cd30",
+        "bytes": 463173,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630911213391"
+      },
+      "thumb": {
+        "object": "public-images/weapons/longsword/thumb-d16b9022.webp",
+        "sha256": "d16b9022364197c02cc4328bbc8bce381ba135e012d1091ee944442cc2d33025",
+        "bytes": 11406,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flongsword%2Fthumb-d16b9022.webp?alt=media",
+        "generation": "1798630910550651"
+      },
+      "reading": {
+        "object": "public-images/weapons/longsword/reading-c27e4daa.webp",
+        "sha256": "c27e4daa8a58bc232530abb30dc2da38e270e39a586f393263a683c8552e2b7b",
+        "bytes": 101498,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flongsword%2Freading-c27e4daa.webp?alt=media",
+        "generation": "1798630911030468"
+      }
+    },
+    {
+      "id": "maul",
+      "archive": {
+        "object": "image-originals/weapons/maul/original-6458067d.png",
+        "sha256": "6458067d04713c360fdae3dfb1d75beea1e1fabcf861f53c5c0baa8849bf7d0c",
+        "bytes": 962802,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630913205041"
+      },
+      "thumb": {
+        "object": "public-images/weapons/maul/thumb-4bfe9d32.webp",
+        "sha256": "4bfe9d32e5e3828ad380a130947fee0e18283d1a92d8791c721033b222e08e2a",
+        "bytes": 17488,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fmaul%2Fthumb-4bfe9d32.webp?alt=media",
+        "generation": "1798630912183979"
+      },
+      "reading": {
+        "object": "public-images/weapons/maul/reading-34e8ce83.webp",
+        "sha256": "34e8ce83ac2d4d260010d8bceb00d0fd892644249214d18e687790f49c8d4a67",
+        "bytes": 184232,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fmaul%2Freading-34e8ce83.webp?alt=media",
+        "generation": "1798630913720586"
+      }
+    },
+    {
+      "id": "morningstar",
+      "archive": {
+        "object": "image-originals/weapons/morningstar/original-ec282027.png",
+        "sha256": "ec28202775d51c403a797dff550b1e758530d0177bbd2edc433fd5aeb6b26869",
+        "bytes": 800045,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630915447033"
+      },
+      "thumb": {
+        "object": "public-images/weapons/morningstar/thumb-2b0195b0.webp",
+        "sha256": "2b0195b0d6a774758cac676ea1ce26d1481d2fc7c0c30c48e4185083ff2d6e1c",
+        "bytes": 16996,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fmorningstar%2Fthumb-2b0195b0.webp?alt=media",
+        "generation": "1798630914105919"
+      },
+      "reading": {
+        "object": "public-images/weapons/morningstar/reading-a721e83e.webp",
+        "sha256": "a721e83e95e134572c8417eb1ba58f67488703cb7300b51a242b0012242b22df",
+        "bytes": 165432,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fmorningstar%2Freading-a721e83e.webp?alt=media",
+        "generation": "1798630915803178"
+      }
+    },
+    {
+      "id": "pike",
+      "archive": {
+        "object": "image-originals/weapons/pike/original-a86302ee.png",
+        "sha256": "a86302ee4854cff60963db74d6aaae318e2cd0012d4676418cc96ecf88876776",
+        "bytes": 240074,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630916854811"
+      },
+      "thumb": {
+        "object": "public-images/weapons/pike/thumb-bb02ef20.webp",
+        "sha256": "bb02ef20258e5dced20a564dc7191bf0873aad3a0342c4025d4d9b640add7f33",
+        "bytes": 7172,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fpike%2Fthumb-bb02ef20.webp?alt=media",
+        "generation": "1798630917114422"
+      },
+      "reading": {
+        "object": "public-images/weapons/pike/reading-22576daa.webp",
+        "sha256": "22576daa1c56df61df68d59cfacff2f54ebd1d674287344f30aa6143a731e851",
+        "bytes": 64364,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fpike%2Freading-22576daa.webp?alt=media",
+        "generation": "1798630918287301"
+      }
+    },
+    {
+      "id": "rapier",
+      "archive": {
+        "object": "image-originals/weapons/rapier/original-fa2ab09e.png",
+        "sha256": "fa2ab09e7564cceeb491429ce237bc5059f9c9351946989ba99ba337b3ad0d3c",
+        "bytes": 519621,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630918902035"
+      },
+      "thumb": {
+        "object": "public-images/weapons/rapier/thumb-817cf680.webp",
+        "sha256": "817cf680c210cc46d15b37c287a797f0432101fd9286e372e741af7c4c9d98ba",
+        "bytes": 16558,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Frapier%2Fthumb-817cf680.webp?alt=media",
+        "generation": "1798630918953466"
+      },
+      "reading": {
+        "object": "public-images/weapons/rapier/reading-ad17eb58.webp",
+        "sha256": "ad17eb58bb3e575b826189e5b4acb90671bf942f5be07c5cc64bc7a28d6045b2",
+        "bytes": 151754,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Frapier%2Freading-ad17eb58.webp?alt=media",
+        "generation": "1798630920113776"
+      }
+    },
+    {
+      "id": "scimitar",
+      "archive": {
+        "object": "image-originals/weapons/scimitar/original-75ef6c94.png",
+        "sha256": "75ef6c94eff85895b97f511812748a36bea74c9683e5abae041b55478d2a5d37",
+        "bytes": 604360,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630921050991"
+      },
+      "thumb": {
+        "object": "public-images/weapons/scimitar/thumb-c1055bb7.webp",
+        "sha256": "c1055bb79237d97fd215765115b9f0d871bb2cca6d89b6b21a2efe15a00ff775",
+        "bytes": 12680,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fscimitar%2Fthumb-c1055bb7.webp?alt=media",
+        "generation": "1798630921095672"
+      },
+      "reading": {
+        "object": "public-images/weapons/scimitar/reading-f3de59c0.webp",
+        "sha256": "f3de59c02732c6008e15383927fcfa717d3458d4cc88cf7a811717d74d53dc00",
+        "bytes": 124764,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fscimitar%2Freading-f3de59c0.webp?alt=media",
+        "generation": "1798630921784578"
+      }
+    },
+    {
+      "id": "shortsword",
+      "archive": {
+        "object": "image-originals/weapons/shortsword/original-fa582291.png",
+        "sha256": "fa582291a37350e7c59f7476da1dcd3f8c63fc62c050c0b525c1910c402a503b",
+        "bytes": 722514,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630923285787"
+      },
+      "thumb": {
+        "object": "public-images/weapons/shortsword/thumb-add9c1b9.webp",
+        "sha256": "add9c1b93d8c6000e12dd9c0708a84ced386c4b4b7bc33682c4ba39ff950cc11",
+        "bytes": 11988,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fshortsword%2Fthumb-add9c1b9.webp?alt=media",
+        "generation": "1798630922792673"
+      },
+      "reading": {
+        "object": "public-images/weapons/shortsword/reading-23083023.webp",
+        "sha256": "23083023d672bcc710f8ae93c5755553a6160e77f71153f4b41d568f98d162c0",
+        "bytes": 128840,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fshortsword%2Freading-23083023.webp?alt=media",
+        "generation": "1798630924058881"
+      }
+    },
+    {
+      "id": "trident",
+      "archive": {
+        "object": "image-originals/weapons/trident/original-86947b50.png",
+        "sha256": "86947b50af3b0fb861012849e876a3453cdc5b14776a4df33eef89565dc39d73",
+        "bytes": 403945,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630924505049"
+      },
+      "thumb": {
+        "object": "public-images/weapons/trident/thumb-af96efa7.webp",
+        "sha256": "af96efa7c983f722481995b3092b38ddf5227a0f089fb884d2ed2d6dcd47c8e3",
+        "bytes": 11608,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Ftrident%2Fthumb-af96efa7.webp?alt=media",
+        "generation": "1798630925024444"
+      },
+      "reading": {
+        "object": "public-images/weapons/trident/reading-f3d4c89e.webp",
+        "sha256": "f3d4c89ed06ac26d1b42dc76e926cd876b4bba31455bd6d2ded6f63bc9437b0f",
+        "bytes": 103356,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Ftrident%2Freading-f3d4c89e.webp?alt=media",
+        "generation": "1798630926055441"
+      }
+    },
+    {
+      "id": "war-pick",
+      "archive": {
+        "object": "image-originals/weapons/war-pick/original-97c1ad0f.png",
+        "sha256": "97c1ad0fb67cfdaf0e1b4d6a63af58f19f64270f0a86a1dda150610b0f659caa",
+        "bytes": 524807,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630926969591"
+      },
+      "thumb": {
+        "object": "public-images/weapons/war-pick/thumb-febd2cfe.webp",
+        "sha256": "febd2cfe7fc292a5b5da979a2a7b832dc9992f7ce1b2e4b369a63112f7c0a0c9",
+        "bytes": 12000,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fwar-pick%2Fthumb-febd2cfe.webp?alt=media",
+        "generation": "1798630926640563"
+      },
+      "reading": {
+        "object": "public-images/weapons/war-pick/reading-40b2be68.webp",
+        "sha256": "40b2be68256288311e1000f781ca0a8f38e5636f4e4b981eb5fbd5c23a07bc38",
+        "bytes": 115782,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fwar-pick%2Freading-40b2be68.webp?alt=media",
+        "generation": "1798630926672245"
+      }
+    },
+    {
+      "id": "warhammer",
+      "archive": {
+        "object": "image-originals/weapons/warhammer/original-207fb1b3.png",
+        "sha256": "207fb1b3a5480b07cb86372a4a5a71b8b50508dfffd8ba24cb961c1206307ce9",
+        "bytes": 723109,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630928990464"
+      },
+      "thumb": {
+        "object": "public-images/weapons/warhammer/thumb-9b0e335f.webp",
+        "sha256": "9b0e335f8c457f374bce04fd8c68a0f14e5185aba45d488c1f096fabcf189735",
+        "bytes": 14536,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fwarhammer%2Fthumb-9b0e335f.webp?alt=media",
+        "generation": "1798630928522531"
+      },
+      "reading": {
+        "object": "public-images/weapons/warhammer/reading-05919263.webp",
+        "sha256": "059192636bd122cbce374c1bbe34b3d04dac34822a26d80ccf47c9e239f9aab0",
+        "bytes": 147486,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fwarhammer%2Freading-05919263.webp?alt=media",
+        "generation": "1798630929610632"
+      }
+    },
+    {
+      "id": "whip",
+      "archive": {
+        "object": "image-originals/weapons/whip/original-7948c3fb.png",
+        "sha256": "7948c3fb58db22bf21f78887fe7b9380a4be31adfaddc088372c0a9edc574dd6",
+        "bytes": 704973,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630930750330"
+      },
+      "thumb": {
+        "object": "public-images/weapons/whip/thumb-298df7a3.webp",
+        "sha256": "298df7a3476cc43f3e2761d425a5a910be3fea141c829de90d69268fdb82e8de",
+        "bytes": 22310,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fwhip%2Fthumb-298df7a3.webp?alt=media",
+        "generation": "1798630930432492"
+      },
+      "reading": {
+        "object": "public-images/weapons/whip/reading-9827f1e0.webp",
+        "sha256": "9827f1e050d8d5a724f56227e8a34e3c961abba9c1ba25446c7f75e8bcbaa7b4",
+        "bytes": 189332,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fwhip%2Freading-9827f1e0.webp?alt=media",
+        "generation": "1798630932330019"
+      }
+    },
+    {
+      "id": "blowgun",
+      "archive": {
+        "object": "image-originals/weapons/blowgun/original-4399f739.png",
+        "sha256": "4399f73939d0aa368d90b3ba132991b9a6aaf006e53cbc343c1476e23fa18970",
+        "bytes": 442185,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630932512334"
+      },
+      "thumb": {
+        "object": "public-images/weapons/blowgun/thumb-9bd44a2b.webp",
+        "sha256": "9bd44a2b72b048d87847c1c2ce9f0fff3e41b002c28ae10b21190e1484ec298d",
+        "bytes": 11992,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fblowgun%2Fthumb-9bd44a2b.webp?alt=media",
+        "generation": "1798630931968511"
+      },
+      "reading": {
+        "object": "public-images/weapons/blowgun/reading-becbb609.webp",
+        "sha256": "becbb609e593dcc1ef4d9a9cf42f0433b7e16007f91ad87d7fb0ed6c88e4480d",
+        "bytes": 103660,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fblowgun%2Freading-becbb609.webp?alt=media",
+        "generation": "1798630933598754"
+      }
+    },
+    {
+      "id": "hand-crossbow",
+      "archive": {
+        "object": "image-originals/weapons/hand-crossbow/original-721b1c75.png",
+        "sha256": "721b1c7535bd90224b79a3e7946f0f17b23e7ba345d7be84b9044b2bda128cab",
+        "bytes": 1365858,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630935305644"
+      },
+      "thumb": {
+        "object": "public-images/weapons/hand-crossbow/thumb-86e8c2fe.webp",
+        "sha256": "86e8c2fea8034cf448a1cfa8e36d1f3bdb7c4c84937e9184c3bd8f4a7f2f55aa",
+        "bytes": 30756,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fhand-crossbow%2Fthumb-86e8c2fe.webp?alt=media",
+        "generation": "1798630934562923"
+      },
+      "reading": {
+        "object": "public-images/weapons/hand-crossbow/reading-cbc7bf75.webp",
+        "sha256": "cbc7bf75476495580e9caa87302fc921821c2da45896ef5f19fb0236aa7e3531",
+        "bytes": 299586,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fhand-crossbow%2Freading-cbc7bf75.webp?alt=media",
+        "generation": "1798630935802950"
+      }
+    },
+    {
+      "id": "heavy-crossbow",
+      "archive": {
+        "object": "image-originals/weapons/heavy-crossbow/original-08fe91e0.png",
+        "sha256": "08fe91e03b7e4dbfe33ee16c89efddd29716bcc2e9e17c148f539688b804e99f",
+        "bytes": 1581655,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630937312924"
+      },
+      "thumb": {
+        "object": "public-images/weapons/heavy-crossbow/thumb-f4c30a10.webp",
+        "sha256": "f4c30a1088ce41a1715a8af77db45abb0dedcc61344cc91ffab7deecaf131658",
+        "bytes": 31542,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fheavy-crossbow%2Fthumb-f4c30a10.webp?alt=media",
+        "generation": "1798630936296158"
+      },
+      "reading": {
+        "object": "public-images/weapons/heavy-crossbow/reading-af12785d.webp",
+        "sha256": "af12785d95a704cbea92964bd002fcf23aac277434bb9d434c346c674010c52c",
+        "bytes": 326134,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fheavy-crossbow%2Freading-af12785d.webp?alt=media",
+        "generation": "1798630938246796"
+      }
+    },
+    {
+      "id": "longbow",
+      "archive": {
+        "object": "image-originals/weapons/longbow/original-dbbc8f27.png",
+        "sha256": "dbbc8f2788d87cf8aa850e149100b9c628fb43b3ba89854edd20cc1664d6a2d6",
+        "bytes": 340916,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630938733558"
+      },
+      "thumb": {
+        "object": "public-images/weapons/longbow/thumb-0d684134.webp",
+        "sha256": "0d6841346e7e6fb33a036d08ffb1be4e20ff704343bd09c018346e55792e012d",
+        "bytes": 12912,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flongbow%2Fthumb-0d684134.webp?alt=media",
+        "generation": "1798630938467893"
+      },
+      "reading": {
+        "object": "public-images/weapons/longbow/reading-8b2a6633.webp",
+        "sha256": "8b2a66334d5de8d6210beeeb5913a3a1b20a781d6f8a735f4111a3d479be38a9",
+        "bytes": 110642,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Flongbow%2Freading-8b2a6633.webp?alt=media",
+        "generation": "1798630940223229"
+      }
+    },
+    {
+      "id": "net",
+      "archive": {
+        "object": "image-originals/weapons/net/original-36bd7c61.png",
+        "sha256": "36bd7c619584de5929dc98b19446249d74cb336f7a9d95f8526bb81435860275",
+        "bytes": 2161344,
+        "contentType": "image/png",
+        "cacheControl": "private, no-store",
+        "generation": "1798630940965401"
+      },
+      "thumb": {
+        "object": "public-images/weapons/net/thumb-62af3087.webp",
+        "sha256": "62af3087b28636c8f3fa168a6a4fd9e52fa4a6268e0d6677cdd9870c5b736582",
+        "bytes": 81050,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fnet%2Fthumb-62af3087.webp?alt=media",
+        "generation": "1798630940532595"
+      },
+      "reading": {
+        "object": "public-images/weapons/net/reading-5dbfe6e5.webp",
+        "sha256": "5dbfe6e59c9b88eb93f46704d568e17322392ff3e79a9fff48f16249b8e3ab83",
+        "bytes": 707198,
+        "contentType": "image/webp",
+        "cacheControl": "public, max-age=31536000, immutable",
+        "url": "https://firebasestorage.googleapis.com/v0/b/rugatha-87e15.firebasestorage.app/o/public-images%2Fweapons%2Fnet%2Freading-5dbfe6e5.webp?alt=media",
+        "generation": "1798630942184445"
+      }
+    }
+  ],
+  "verifiedAt": "2026-12-30T11:42:24.590Z"
+}

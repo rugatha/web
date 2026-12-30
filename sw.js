@@ -1,4 +1,4 @@
-const CACHE_VERSION = "rugatha-pwa-v61";
+const CACHE_VERSION = "rugatha-pwa-v62";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const IMAGE_CACHE = `${CACHE_VERSION}-public-images`;
@@ -88,7 +88,8 @@ const isPublicImage = (request) => {
   if (isSiteImage(request)) return true;
   try {
     const path = decodeURIComponent(url.pathname);
-    return /^\/v0\/b\/rugatha-87e15\.firebasestorage\.app\/o\/public-images\/(arcs|chapters|npcs)\/[a-z0-9_-]+\/[a-f0-9]{64}\/(thumb|reading)\.webp$/.test(path)
+    return /^\/v0\/b\/rugatha-87e15\.firebasestorage\.app\/o\/public-images\/weapons\/[a-z0-9-]+\/(thumb|reading)-[a-f0-9]{8}\.webp$/.test(path)
+      || /^\/v0\/b\/rugatha-87e15\.firebasestorage\.app\/o\/public-images\/(arcs|chapters|npcs)\/[a-z0-9_-]+\/[a-f0-9]{64}\/(thumb|reading)\.webp$/.test(path)
       || /^\/v0\/b\/rugatha-87e15\.firebasestorage\.app\/o\/public-images\/(?:arcs\/[a-z0-9_-]+\/[a-z0-9_-]+|chapters\/[a-z0-9_-]+\/[a-z0-9_-]+\/chapter-[a-z0-9_-]+|npcs\/[a-z0-9_-]+)\/(thumb|reading)-[a-f0-9]{8}\.webp$/.test(path);
   } catch (_) { return false; }
 };

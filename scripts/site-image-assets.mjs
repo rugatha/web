@@ -52,7 +52,7 @@ async function verify(client, image, kind) {
   } else if (response.status !== 200 || anonymous.length !== image.bytes || sha256(anonymous) !== image.sha256 || !response.headers.get('content-type')?.startsWith(item.contentType) || response.headers.get('cache-control') !== item.cacheControl || !['*', 'https://rugatha.com'].includes(response.headers.get('access-control-allow-origin'))) throw Error(`Anonymous verification failed: ${item.object}`);
   return metadata.generation;
 }
-async function publishObject(client, image, kind, bytes) {
+export async function publishObject(client, image, kind, bytes) {
   const item = image[kind], endpoint = `/storage/v1/b/${imageBucket}/o/${encodeURIComponent(item.object)}`;
   let present;
   try { present = (await client.get(endpoint, { skipLog: { resBody: true } })).body; }

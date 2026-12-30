@@ -113,6 +113,12 @@ service firebase.storage {
       allow list, write: if false;
     }
 
+    match /public-images/weapons/{weapon}/{fileName} {
+      allow get: if weapon.matches('[a-z0-9-]+')
+        && fileName.matches('(thumb|reading)-[a-f0-9]{8}\\.webp');
+      allow list, write: if false;
+    }
+
     // Existing public website art, preserved without resizing or recompression.
     match /public-images/site/{collection}/{assetId}/{fileName} {
       allow get: if collection in ['pc-portraits', 'pc-three-views', 'pc-player-art',

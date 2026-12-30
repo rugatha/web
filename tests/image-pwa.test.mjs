@@ -81,6 +81,17 @@ test('full-resolution site images retain bounded offline caching and validate th
   assert.equal([...wrongType.stores.values()][0].size, 0);
 });
 
+test('weapon previews and detail images are cached, originals are excluded', async () => {
+  const w = worker();
+  const image = kind => base + encodeURIComponent('public-images/weapons/war-pick/' + kind + '-1234abcd.webp') + '?alt=media';
+  for (const kind of ['thumb', 'reading']) assert.ok((await w.fetch(image(kind))).ok);
+  w.offline(true);
+  for (const kind of ['thumb', 'reading']) assert.ok((await w.fetch(image(kind))).ok);
+  assert.equal(w.calls, 2);
+  assert.equal(await w.fetch(image('original')), undefined);
+  assert.equal(await w.fetch(image('thumb') + '&token=secret'), undefined);
+});
+
 test('race and class emblems remain available offline after moving to Storage', async () => {
   const emblem = `${base}${encodeURIComponent('public-images/site/race-class/race-halfling-0123456789/image-1234abcd.png')}?alt=media`;
   const w = worker({ contentType: 'image/png' });

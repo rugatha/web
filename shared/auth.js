@@ -14,8 +14,8 @@ const getAuthLanguage = () =>
 const getAuthCopy = () => {
   const language = getAuthLanguage();
   return language === "zh"
-    ? { signIn: "登入", signOut: "登出", greeting: "你好，" }
-    : { signIn: "Sign in", signOut: "Sign out", greeting: "Hi, " };
+    ? { signIn: "登入", signOut: "登出" }
+    : { signIn: "Sign in", signOut: "Sign out" };
 };
 
 const markLoginPending = () => {
@@ -237,59 +237,77 @@ const setupAuth = async () => {
     return `https://rugatha-87e15.firebaseapp.com/__/auth/handler?${params.toString()}`;
   };
 
-  const showAuthStatus = (message) => {
-    if (!statusEl) return;
-    statusEl.hidden = !message;
-    statusEl.textContent = message;
+  if (!loginButton || !logoutButton || !statusEl) return;
+
+  // Keep the selected message, including fallback states before Firebase loads.
+  let status = { zh: "", en: "" };
+  const showAuthStatus = (zh = "", en = "") => {
+    status = { zh, en };
+    statusEl.textContent = status[getAuthLanguage()];
+    statusEl.hidden = !statusEl.textContent;
   };
+  const localizeAuth = () => {
+    const copy = getAuthCopy();
+    const chinese = getAuthLanguage() === "zh";
+    loginButton.closest(".auth-entry")?.setAttribute("aria-label", chinese ? "帳號" : "Account");
+    loginButton.setAttribute("aria-label", chinese ? "登入" : "Sign in with Google");
+    logoutButton.setAttribute("aria-label", copy.signOut);
+    for (const [button, text] of [[loginButton, copy.signIn], [logoutButton, copy.signOut]]) {
+      const label = button.querySelector(".auth-label");
+      if (label) label.textContent = text;
+    }
+    statusEl.textContent = status[getAuthLanguage()];
+  };
+  localizeAuth();
+  window.addEventListener("rugatha:language-changed", localizeAuth);
 
   const showAuthError = (error) => {
     if (!statusEl) return;
     const code = error?.code || "auth/unknown";
-    statusEl.hidden = false;
-    statusEl.textContent = `Auth error: ${code}`;
+    showAuthStatus("登入失敗，請稍後再試。", `Auth error: ${code}`);
   };
 
-  if (!loginButton || !logoutButton || !statusEl) {
-    return;
-  }
-
   if (inAppBrowser) {
-    const chinese = getAuthLanguage() === 'zh';
+    let link, field;
     const externalUrl = externalBrowserUrl(window.location).href;
     loginButton.hidden = true;
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'auth-button';
-    copy.textContent = chinese ? '複製網址' : 'Copy page URL';
+    const localizeBrowserHelp = () => {
+      const chinese = getAuthLanguage() === 'zh';
+      copy.textContent = chinese ? '複製網址' : 'Copy page URL';
+      if (link) link.textContent = chinese ? '在外部瀏覽器開啟' : 'Open in browser';
+      if (field) field.setAttribute('aria-label', chinese ? '請複製這個網址' : 'Copy this URL');
+    };
+    window.addEventListener("rugatha:language-changed", localizeBrowserHelp);
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(externalUrl);
-        statusEl.textContent = chinese ? '已複製網址，請貼到 Safari 或 Chrome 開啟後登入。' : 'URL copied. Open it in Safari or Chrome to sign in.';
+        showAuthStatus('已複製網址，請貼到 Safari 或 Chrome 開啟後登入。', 'URL copied. Open it in Safari or Chrome to sign in.');
       } catch {
-        const field = document.createElement('input');
+        field = document.createElement('input');
         field.type = 'text';
         field.readOnly = true;
         field.value = externalUrl;
-        field.setAttribute('aria-label', chinese ? '請複製這個網址' : 'Copy this URL');
+        localizeBrowserHelp();
         copy.replaceWith(field);
         field.focus();
         field.select();
-        statusEl.textContent = chinese ? '請複製選取的網址，貼到 Safari 或 Chrome 開啟。' : 'Copy the selected URL and open it in Safari or Chrome.';
+        showAuthStatus('請複製選取的網址，貼到 Safari 或 Chrome 開啟。', 'Copy the selected URL and open it in Safari or Chrome.');
       }
     });
     if (inAppBrowser === 'line') {
-      const link = document.createElement('a');
+      link = document.createElement('a');
       link.className = 'auth-button';
       link.href = lineExternalBrowserUrl(window.location).href;
-      link.textContent = chinese ? '在外部瀏覽器開啟' : 'Open in browser';
       loginButton.after(link, copy);
-      statusEl.textContent = chinese ? '請先用外部瀏覽器開啟，再使用 Google 登入。' : 'Open in a browser before signing in with Google.';
+      showAuthStatus('請先用外部瀏覽器開啟，再使用 Google 登入。', 'Open in a browser before signing in with Google.');
     } else {
       loginButton.after(copy);
-      statusEl.textContent = chinese ? '請用頁面選單「在瀏覽器開啟」，或複製網址貼到 Safari／Chrome，再使用 Google 登入。' : 'Use the menu to open this page in a browser, or copy its URL into Safari or Chrome, then sign in.';
+      showAuthStatus('請用頁面選單「在瀏覽器開啟」，或複製網址貼到 Safari／Chrome，再使用 Google 登入。', 'Use the menu to open this page in a browser, or copy its URL into Safari or Chrome, then sign in.');
     }
-    statusEl.hidden = false;
+    localizeBrowserHelp();
     statusEl.style.maxWidth = '360px';
     return;
   }
@@ -309,7 +327,8 @@ const setupAuth = async () => {
     });
     logoutButton.disabled = true;
     logoutButton.setAttribute("aria-disabled", "true");
-    statusEl.textContent = firebaseDisabled ? "Login disabled" : "Tap to sign in";
+    if (firebaseDisabled) showAuthStatus("登入功能已停用", "Login disabled");
+    else showAuthStatus("點此登入", "Tap to sign in");
     if (!firebaseDisabled && !firebaseConfig) {
       console.warn("Missing window.RUGATHA_FIREBASE_CONFIG");
     }
@@ -334,11 +353,10 @@ const setupAuth = async () => {
     });
     logoutButton.disabled = true;
     logoutButton.setAttribute("aria-disabled", "true");
-    showAuthStatus("Tap to sign in");
+    showAuthStatus("點此登入", "Tap to sign in");
     return;
   }
 
-  const labelEl = loginButton.querySelector(".auth-label");
   const setVisibility = (element, isVisible) => {
     if (!element) return;
     element.hidden = !isVisible;
@@ -582,13 +600,9 @@ const setupAuth = async () => {
   const setSignedOut = () => {
     publishAuthState(false);
     hidePageBookmark();
-    if (labelEl) {
-      labelEl.textContent = getAuthCopy().signIn;
-    }
     setVisibility(loginButton, true);
     setVisibility(logoutButton, false);
-    setVisibility(statusEl, false);
-    statusEl.textContent = "";
+    showAuthStatus();
     loginButton.disabled = false;
     loginButton.removeAttribute("aria-disabled");
     logoutButton.disabled = true;
@@ -598,27 +612,15 @@ const setupAuth = async () => {
 
   const setSignedIn = (user) => {
     publishAuthState(true);
-    const fallback = user?.displayName || user?.email || "friend";
+    const name = user?.displayName || user?.email;
     setVisibility(loginButton, false);
     setVisibility(logoutButton, true);
-    setVisibility(statusEl, true);
-    statusEl.textContent = `${getAuthCopy().greeting}${fallback}`;
+    showAuthStatus(`你好，${name || "冒險者"}`, `Hi, ${name || "friend"}`);
     loginButton.disabled = true;
     loginButton.setAttribute("aria-disabled", "true");
     logoutButton.disabled = false;
     logoutButton.removeAttribute("aria-disabled");
   };
-
-  window.addEventListener("rugatha:language-changed", () => {
-    const copy = getAuthCopy();
-    const logoutLabel = logoutButton.querySelector(".auth-label");
-    if (logoutLabel) logoutLabel.textContent = copy.signOut;
-    if (!loginButton.hidden && labelEl) labelEl.textContent = copy.signIn;
-    if (!statusEl.hidden && statusEl.textContent) {
-      const name = statusEl.textContent.replace(/^(Hi, |你好，)/, "");
-      statusEl.textContent = `${copy.greeting}${name}`;
-    }
-  });
 
   loginButton.addEventListener("click", async () => {
     markLoginPending();
@@ -627,14 +629,14 @@ const setupAuth = async () => {
     };
     try {
       await persistenceReady;
-      showAuthStatus("Auth: redirecting...");
+      showAuthStatus("正在轉至登入頁面…", "Redirecting to sign in…");
       try {
-        showAuthStatus("Auth: opening popup...");
+        showAuthStatus("正在開啟登入視窗…", "Opening sign-in window…");
         await signInWithPopup(auth, provider);
       } catch (popupError) {
         const code = popupError?.code || "";
         if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user") {
-          showAuthStatus("Auth: popup blocked, redirecting...");
+          showAuthStatus("登入視窗遭封鎖，正在轉址…", "Popup blocked. Redirecting…");
           try {
             await signInWithRedirect(auth, provider);
           } catch (redirectError) {
@@ -656,7 +658,7 @@ const setupAuth = async () => {
       await auth.signOut();
     } catch (error) {
       console.error("Sign-out failed", error);
-      statusEl.textContent = "Sign-out failed";
+      showAuthStatus("登出失敗", "Sign-out failed");
     }
   });
 
@@ -665,7 +667,6 @@ const setupAuth = async () => {
       authResolved = true;
       signedIn = true;
       trackSuccessfulLogin();
-      showAuthStatus(`Auth: signed in (${user.uid})`);
       setSignedIn(user);
       setupPageBookmark({ memberId: user.uid, db, database: firebase.database });
       resolveMemberId(user).then((resolved) => {
@@ -681,7 +682,6 @@ const setupAuth = async () => {
     }
     authResolved = true;
     signedIn = false;
-    showAuthStatus("Auth: signed out");
     setSignedOut();
   });
 
@@ -691,7 +691,6 @@ const setupAuth = async () => {
         authResolved = true;
         signedIn = true;
         trackSuccessfulLogin();
-        showAuthStatus(`Auth: redirect user (${result.user.uid})`);
         setSignedIn(result.user);
         setupPageBookmark({ memberId: result.user.uid, db, database: firebase.database });
         resolveMemberId(result.user).then((resolved) => {
@@ -703,7 +702,7 @@ const setupAuth = async () => {
           maybeAwardVisitAchievement();
         });
       } else if (!signedIn && !authResolved) {
-        showAuthStatus("Auth: no redirect result");
+        showAuthStatus();
       }
     })
     .catch((error) => {
